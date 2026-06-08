@@ -20,7 +20,7 @@ datasets/checkpoints existed on the cluster.
 ├── results/           # collected metric CSV/JSON files
 ├── tensorboard_logs/  # TensorBoard event files from training runs
 ├── reports/           # LaTeX/PDF report and proposal artifacts
-├── notebooks/         # reference notebooks, including Yambda homework pipeline
+├── notebooks/         # Yambda homework notebook used to derive preprocessing
 ├── metadata/          # manifests for omitted datasets/checkpoints
 └── requirements.txt   # Python packages installed on the cluster
 ```
