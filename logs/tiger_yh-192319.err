@@ -1,0 +1,60 @@
+/scratch/fomenkoaa/tiger_project/scripts/preprocess_yambda_homework.py:16: RuntimeWarning: overflow encountered in scalar multiply
+  x *= np.uint64(0xBF58476D1CE4E5B9)
+/scratch/fomenkoaa/tiger_project/scripts/preprocess_yambda_homework.py:18: RuntimeWarning: overflow encountered in scalar multiply
+  x *= np.uint64(0x94D049BB133111EB)
+/scratch/fomenkoaa/tiger_project/scripts/preprocess_yambda_homework.py:14: RuntimeWarning: overflow encountered in scalar multiply
+  x = np.uint64(value) + np.uint64(0x9E3779B97F4A7C15) * np.uint64(salt + 1)
+[2026-06-08 14:35:22] [DEBUG]: DDP config:
+{
+  "experiment_name": "tiger_yambda_hash_homework_likes_ddp",
+  "dataset": {
+    "data_dir": "../data/Yambda/homework_likes",
+    "index_json_path": "../data/Yambda/homework_likes/index_hash.json",
+    "num_codebooks": 4,
+    "max_sequence_length": 100
+  },
+  "dataloader": {
+    "train_batch_size": 64,
+    "validation_batch_size": 64,
+    "num_workers": 2
+  },
+  "model": {
+    "embedding_dim": 128,
+    "codebook_size": 256,
+    "num_positions": 100,
+    "user_ids_count": 2000,
+    "num_heads": 6,
+    "num_encoder_layers": 4,
+    "num_decoder_layers": 4,
+    "dim_feedforward": 1024,
+    "d_kv": 64,
+    "dropout": 0.1,
+    "activation": "relu",
+    "num_beams": 100,
+    "top_k": 100,
+    "layer_norm_eps": 1e-06,
+    "initializer_range": 0.02
+  },
+  "optimizer": {
+    "lr": 0.0003
+  },
+  "train": {
+    "max_epochs": 100,
+    "save_every_epochs": 10
+  }
+}
+[2026-06-08 14:35:22] [DEBUG]: World size: 8
+[2026-06-08 14:35:27] [DEBUG]: Train samples: 426,960
+[2026-06-08 14:35:27] [DEBUG]: Validation disabled during training
+[2026-06-08 14:35:27] [DEBUG]: Start DDP training
+[2026-06-08 14:42:14] [DEBUG]: Saved epoch checkpoint ../checkpoints/tiger_yambda_hash_homework_likes_ddp_epoch_010_state.pth
+[2026-06-08 14:48:58] [DEBUG]: Saved epoch checkpoint ../checkpoints/tiger_yambda_hash_homework_likes_ddp_epoch_020_state.pth
+[2026-06-08 14:55:40] [DEBUG]: Saved epoch checkpoint ../checkpoints/tiger_yambda_hash_homework_likes_ddp_epoch_030_state.pth
+[2026-06-08 15:02:23] [DEBUG]: Saved epoch checkpoint ../checkpoints/tiger_yambda_hash_homework_likes_ddp_epoch_040_state.pth
+[2026-06-08 15:09:06] [DEBUG]: Saved epoch checkpoint ../checkpoints/tiger_yambda_hash_homework_likes_ddp_epoch_050_state.pth
+[2026-06-08 15:15:49] [DEBUG]: Saved epoch checkpoint ../checkpoints/tiger_yambda_hash_homework_likes_ddp_epoch_060_state.pth
+[2026-06-08 15:22:32] [DEBUG]: Saved epoch checkpoint ../checkpoints/tiger_yambda_hash_homework_likes_ddp_epoch_070_state.pth
+[2026-06-08 15:29:14] [DEBUG]: Saved epoch checkpoint ../checkpoints/tiger_yambda_hash_homework_likes_ddp_epoch_080_state.pth
+[2026-06-08 15:35:55] [DEBUG]: Saved epoch checkpoint ../checkpoints/tiger_yambda_hash_homework_likes_ddp_epoch_090_state.pth
+[2026-06-08 15:42:37] [DEBUG]: Saved epoch checkpoint ../checkpoints/tiger_yambda_hash_homework_likes_ddp_epoch_100_state.pth
+[2026-06-08 15:42:37] [DEBUG]: Saved final checkpoint ../checkpoints/tiger_yambda_hash_homework_likes_ddp_final_state.pth

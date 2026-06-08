@@ -1,0 +1,43 @@
+{
+  "experiment_name": "tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k",
+  "dataset": {
+    "inter_json_path": "../data/Yambda/time_top50000/inter.json",
+    "index_json_path": "../data/Yambda/time_top50000/index_rqkmeans.json",
+    "num_codebooks": 4,
+    "max_sequence_length": 20,
+    "sampler_type": "tiger"
+  },
+  "dataloader": {
+    "train_batch_size": 32,
+    "validation_batch_size": 128,
+    "eval_batch_size": 128,
+    "num_workers": 4
+  },
+  "model": {
+    "embedding_dim": 128,
+    "codebook_size": 256,
+    "num_positions": 20,
+    "user_ids_count": 2000,
+    "num_heads": 6,
+    "num_encoder_layers": 4,
+    "num_decoder_layers": 4,
+    "dim_feedforward": 1024,
+    "d_kv": 64,
+    "dropout": 0.1,
+    "activation": "relu",
+    "num_beams": 100,
+    "top_k": 20,
+    "layer_norm_eps": 1e-06,
+    "initializer_range": 0.02
+  },
+  "optimizer": {
+    "lr": 0.0003
+  },
+  "train": {
+    "max_epochs": 1000,
+    "max_steps": 80000,
+    "save_every_steps": 1000,
+    "validate_every_steps": 10000,
+    "final_eval": true
+  }
+}

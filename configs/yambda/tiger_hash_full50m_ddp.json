@@ -1,0 +1,40 @@
+{
+  "experiment_name": "tiger_yambda_hash_full50m_ddp",
+  "dataset": {
+    "data_dir": "../data/Yambda/full50m_time_hash",
+    "index_json_path": "../data/Yambda/full50m_time_hash/index_hash.json",
+    "num_codebooks": 4,
+    "max_sequence_length": 20
+  },
+  "dataloader": {
+    "train_batch_size": 256,
+    "validation_batch_size": 128,
+    "num_workers": 4
+  },
+  "model": {
+    "embedding_dim": 128,
+    "codebook_size": 256,
+    "num_positions": 20,
+    "user_ids_count": 2000,
+    "num_heads": 6,
+    "num_encoder_layers": 4,
+    "num_decoder_layers": 4,
+    "dim_feedforward": 1024,
+    "d_kv": 64,
+    "dropout": 0.1,
+    "activation": "relu",
+    "num_beams": 100,
+    "top_k": 20,
+    "layer_norm_eps": 1e-6,
+    "initializer_range": 0.02
+  },
+  "optimizer": {
+    "lr": 0.0003
+  },
+  "train": {
+    "max_epochs": 50,
+    "save_every_steps": 1000,
+    "validate_every_steps": 5000,
+    "validation_batches": 100
+  }
+}

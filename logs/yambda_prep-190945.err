@@ -1,0 +1,8 @@
+WARNING: Error parsing dependencies of devscripts: Invalid version: '2.22.1ubuntu1'
+WARNING: Error parsing dependencies of mlnx-tools: Invalid version: '-5.8.0-'
+/scratch/fomenkoaa/tiger_project/scripts/preprocess_yambda.py:13: RuntimeWarning: overflow encountered in scalar multiply
+  x *= np.uint64(0xBF58476D1CE4E5B9)
+/scratch/fomenkoaa/tiger_project/scripts/preprocess_yambda.py:15: RuntimeWarning: overflow encountered in scalar multiply
+  x *= np.uint64(0x94D049BB133111EB)
+/scratch/fomenkoaa/tiger_project/scripts/preprocess_yambda.py:11: RuntimeWarning: overflow encountered in scalar multiply
+  x = np.uint64(value) + np.uint64(0x9E3779B97F4A7C15) * np.uint64(salt + 1)

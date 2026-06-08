@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/scratch/fomenkoaa/tiger_project/tiger/../scripts/analyze_semantic_id_utilization.py", line 13, in <module>
+    from modeling import utils
+ModuleNotFoundError: No module named 'modeling'

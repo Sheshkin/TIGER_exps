@@ -1,0 +1,689 @@
+[2026-06-08 10:29:14] [DEBUG]: DDP config:
+{
+  "experiment_name": "tiger_yambda_random_time_top50000_ddp_gbs256_80k",
+  "dataset": {
+    "inter_json_path": "../data/Yambda/time_top50000/inter.json",
+    "index_json_path": "../data/Yambda/time_top50000/index_random.json",
+    "num_codebooks": 4,
+    "max_sequence_length": 20,
+    "sampler_type": "tiger"
+  },
+  "dataloader": {
+    "train_batch_size": 32,
+    "validation_batch_size": 128,
+    "eval_batch_size": 128,
+    "num_workers": 4
+  },
+  "model": {
+    "embedding_dim": 128,
+    "codebook_size": 256,
+    "num_positions": 20,
+    "user_ids_count": 2000,
+    "num_heads": 6,
+    "num_encoder_layers": 4,
+    "num_decoder_layers": 4,
+    "dim_feedforward": 1024,
+    "d_kv": 64,
+    "dropout": 0.1,
+    "activation": "relu",
+    "num_beams": 100,
+    "top_k": 20,
+    "layer_norm_eps": 1e-06,
+    "initializer_range": 0.02
+  },
+  "optimizer": {
+    "lr": 0.0003
+  },
+  "train": {
+    "max_epochs": 1000,
+    "max_steps": 80000,
+    "save_every_steps": 1000,
+    "validate_every_steps": 10000,
+    "final_eval": true
+  }
+}
+[2026-06-08 10:29:14] [DEBUG]: World size: 8
+[2026-06-08 10:29:16] [INFO]: Train dataset size: 355232
+[2026-06-08 10:29:16] [INFO]: Validation dataset size: 7419
+[2026-06-08 10:29:16] [INFO]: Test dataset size: 7419
+[2026-06-08 10:29:16] [INFO]: Max item id: 49998
+[2026-06-08 10:29:16] [INFO]: Train dataset size: 355232
+[2026-06-08 10:29:16] [INFO]: Validation dataset size: 7419
+[2026-06-08 10:29:16] [INFO]: Test dataset size: 7419
+[2026-06-08 10:29:16] [INFO]: Max item id: 49998
+[2026-06-08 10:29:16] [INFO]: Train dataset size: 355232
+[2026-06-08 10:29:16] [INFO]: Validation dataset size: 7419
+[2026-06-08 10:29:16] [INFO]: Test dataset size: 7419
+[2026-06-08 10:29:16] [INFO]: Max item id: 49998
+[2026-06-08 10:29:16] [INFO]: Train dataset size: 355232
+[2026-06-08 10:29:16] [INFO]: Validation dataset size: 7419
+[2026-06-08 10:29:16] [INFO]: Test dataset size: 7419
+[2026-06-08 10:29:16] [INFO]: Max item id: 49998
+[2026-06-08 10:29:16] [INFO]: Train dataset size: 355232
+[2026-06-08 10:29:16] [INFO]: Validation dataset size: 7419
+[2026-06-08 10:29:16] [INFO]: Test dataset size: 7419
+[2026-06-08 10:29:16] [INFO]: Max item id: 49998
+[2026-06-08 10:29:16] [INFO]: Train dataset size: 355232
+[2026-06-08 10:29:16] [INFO]: Validation dataset size: 7419
+[2026-06-08 10:29:16] [INFO]: Test dataset size: 7419
+[2026-06-08 10:29:16] [INFO]: Max item id: 49998
+[2026-06-08 10:29:16] [INFO]: Train dataset size: 355232
+[2026-06-08 10:29:16] [INFO]: Validation dataset size: 7419
+[2026-06-08 10:29:16] [INFO]: Test dataset size: 7419
+[2026-06-08 10:29:16] [INFO]: Max item id: 49998
+[2026-06-08 10:29:17] [INFO]: Train dataset size: 355232
+[2026-06-08 10:29:17] [INFO]: Validation dataset size: 7419
+[2026-06-08 10:29:17] [INFO]: Test dataset size: 7419
+[2026-06-08 10:29:17] [INFO]: Max item id: 49998
+[2026-06-08 10:29:21] [DEBUG]: Train samples: 355,232
+[2026-06-08 10:29:21] [DEBUG]: Start DDP training
+[2026-06-08 10:29:57] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 10:30:11] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 0
+[2026-06-08 10:30:32] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 10:30:58] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 1
+[2026-06-08 10:31:06] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 10:31:41] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 10:31:46] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 2
+[2026-06-08 10:32:15] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 10:32:33] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 3
+[2026-06-08 10:32:49] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 10:33:21] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 4
+[2026-06-08 10:33:23] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 10:33:58] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 10:34:09] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 5
+[2026-06-08 10:34:32] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 10:34:56] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 6
+[2026-06-08 10:36:01] [DEBUG]: step=10000 validation={'ndcg@5': 0.006220490692407074, 'ndcg@10': 0.0079423068090018, 'ndcg@20': 0.010191954695434482, 'recall@5': 0.009435233859010649, 'recall@10': 0.01482679606415959, 'recall@20': 0.023722873702655346} best_ndcg20=0.0
+[2026-06-08 10:36:01] [DEBUG]: Saved best checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_best_state.pth
+[2026-06-08 10:36:01] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 10:36:35] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 10:36:39] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 7
+[2026-06-08 10:37:10] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 10:37:27] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 8
+[2026-06-08 10:37:44] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 10:38:14] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 9
+[2026-06-08 10:38:19] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 10:38:53] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 10:39:02] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 10
+[2026-06-08 10:39:28] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 10:39:50] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 11
+[2026-06-08 10:40:02] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 10:40:36] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 10:40:37] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 12
+[2026-06-08 10:41:10] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 10:41:24] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 13
+[2026-06-08 10:42:39] [DEBUG]: step=20000 validation={'ndcg@5': 0.006410303800667468, 'ndcg@10': 0.008499361443092181, 'ndcg@20': 0.010740167120264972, 'recall@5': 0.009704811969268095, 'recall@10': 0.016174686615446826, 'recall@20': 0.02507076425394258} best_ndcg20=0.010191954695434482
+[2026-06-08 10:42:39] [DEBUG]: Saved best checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_best_state.pth
+[2026-06-08 10:42:39] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 10:43:07] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 14
+[2026-06-08 10:43:14] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 10:43:47] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 10:43:54] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 15
+[2026-06-08 10:44:22] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 10:44:41] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 16
+[2026-06-08 10:44:55] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 10:45:28] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 17
+[2026-06-08 10:45:29] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 10:46:03] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 10:46:15] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 18
+[2026-06-08 10:46:37] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 10:47:02] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 19
+[2026-06-08 10:47:11] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 10:47:45] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 10:47:49] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 20
+[2026-06-08 10:49:14] [DEBUG]: step=30000 validation={'ndcg@5': 0.006060233510139898, 'ndcg@10': 0.008380889085155723, 'ndcg@20': 0.010085705170124942, 'recall@5': 0.008896077638495753, 'recall@10': 0.016039897560318102, 'recall@20': 0.02277935031675428} best_ndcg20=0.010740167120264972
+[2026-06-08 10:49:14] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 10:49:31] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 21
+[2026-06-08 10:49:48] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 10:50:19] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 22
+[2026-06-08 10:50:22] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 10:50:56] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 10:51:06] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 23
+[2026-06-08 10:51:30] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 10:51:53] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 24
+[2026-06-08 10:52:04] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 10:52:38] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 10:52:40] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 25
+[2026-06-08 10:53:12] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 10:53:27] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 26
+[2026-06-08 10:53:46] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 10:54:14] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 27
+[2026-06-08 10:54:20] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 10:55:49] [DEBUG]: step=40000 validation={'ndcg@5': 0.006330298797382726, 'ndcg@10': 0.00828973840294959, 'ndcg@20': 0.010353496245721518, 'recall@5': 0.009570022914139371, 'recall@10': 0.015770319450060657, 'recall@20': 0.02399245181291279} best_ndcg20=0.010740167120264972
+[2026-06-08 10:55:49] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 10:55:57] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 28
+[2026-06-08 10:56:24] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 10:56:45] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 29
+[2026-06-08 10:56:58] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 10:57:32] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 30
+[2026-06-08 10:57:32] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 10:58:07] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 10:58:20] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 31
+[2026-06-08 10:58:41] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 10:59:07] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 32
+[2026-06-08 10:59:15] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 10:59:49] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 10:59:55] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 33
+[2026-06-08 11:00:24] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 11:00:42] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 34
+[2026-06-08 11:00:58] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 11:01:30] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 35
+[2026-06-08 11:02:27] [DEBUG]: step=50000 validation={'ndcg@5': 0.006822178283138149, 'ndcg@10': 0.008502566182945983, 'ndcg@20': 0.01065561391864123, 'recall@5': 0.00983960102439682, 'recall@10': 0.015096374174417037, 'recall@20': 0.02358808464752662} best_ndcg20=0.010740167120264972
+[2026-06-08 11:02:27] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 11:03:01] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 11:03:12] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 36
+[2026-06-08 11:03:35] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 11:03:59] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 37
+[2026-06-08 11:04:09] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 11:04:43] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 11:04:46] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 38
+[2026-06-08 11:05:17] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 11:05:34] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 39
+[2026-06-08 11:05:52] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 11:06:21] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 40
+[2026-06-08 11:06:26] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 11:07:00] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 11:07:09] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 41
+[2026-06-08 11:07:34] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 11:07:56] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 42
+[2026-06-08 11:09:03] [DEBUG]: step=60000 validation={'ndcg@5': 0.005903489940939992, 'ndcg@10': 0.00786614620086237, 'ndcg@20': 0.00985872445843711, 'recall@5': 0.008626499528238307, 'recall@10': 0.01482679606415959, 'recall@20': 0.02277935031675428} best_ndcg20=0.010740167120264972
+[2026-06-08 11:09:03] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 11:09:37] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 11:09:38] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 43
+[2026-06-08 11:10:11] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 11:10:25] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 44
+[2026-06-08 11:10:45] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 11:11:13] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 45
+[2026-06-08 11:11:20] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 11:11:54] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 11:12:00] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 46
+[2026-06-08 11:12:27] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 11:12:47] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 47
+[2026-06-08 11:13:01] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 11:13:34] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 48
+[2026-06-08 11:13:35] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 11:14:10] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 11:14:22] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 49
+[2026-06-08 11:15:38] [DEBUG]: step=70000 validation={'ndcg@5': 0.006457002894996327, 'ndcg@10': 0.007945378838338723, 'ndcg@20': 0.00995552763372985, 'recall@5': 0.010109179134654266, 'recall@10': 0.014692007009030866, 'recall@20': 0.022644561261625555} best_ndcg20=0.010740167120264972
+[2026-06-08 11:15:38] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 11:16:04] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 50
+[2026-06-08 11:16:13] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 11:16:47] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 11:16:52] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 51
+[2026-06-08 11:17:21] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 11:17:39] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 52
+[2026-06-08 11:17:56] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 11:18:26] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 53
+[2026-06-08 11:18:30] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 11:19:05] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 11:19:15] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 54
+[2026-06-08 11:19:39] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 11:20:02] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 55
+[2026-06-08 11:20:14] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 11:20:48] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 11:20:50] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 56
+[2026-06-08 11:21:21] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 57
+[2026-06-08 11:23:10] [DEBUG]: final_validation={'ndcg@5': 0.007008627227799142, 'ndcg@10': 0.009068167126071084, 'ndcg@20': 0.011198281468543616, 'recall@5': 0.010917913465426607, 'recall@10': 0.017387788111605337, 'recall@20': 0.02587949858471492}
+[2026-06-08 11:23:10] [DEBUG]: final_eval={'ndcg@5': 0.007528632835069907, 'ndcg@10': 0.008780889332591723, 'ndcg@20': 0.010843100019471153, 'recall@5': 0.011322280630812778, 'recall@10': 0.015231163229545762, 'recall@20': 0.023318506537269173}
+[2026-06-08 11:23:10] [DEBUG]: Saved best checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_best_state.pth
+[2026-06-08 11:23:11] [DEBUG]: Saved final checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_final_state.pth
+[2026-06-08 11:23:11] [DEBUG]: Removed latest checkpoint ../checkpoints/tiger_yambda_random_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 11:23:24] [DEBUG]: DDP config:
+{
+  "experiment_name": "tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k",
+  "dataset": {
+    "inter_json_path": "../data/Yambda/time_top50000/inter.json",
+    "index_json_path": "../data/Yambda/time_top50000/index_content_lsh.json",
+    "num_codebooks": 4,
+    "max_sequence_length": 20,
+    "sampler_type": "tiger"
+  },
+  "dataloader": {
+    "train_batch_size": 32,
+    "validation_batch_size": 128,
+    "eval_batch_size": 128,
+    "num_workers": 4
+  },
+  "model": {
+    "embedding_dim": 128,
+    "codebook_size": 256,
+    "num_positions": 20,
+    "user_ids_count": 2000,
+    "num_heads": 6,
+    "num_encoder_layers": 4,
+    "num_decoder_layers": 4,
+    "dim_feedforward": 1024,
+    "d_kv": 64,
+    "dropout": 0.1,
+    "activation": "relu",
+    "num_beams": 100,
+    "top_k": 20,
+    "layer_norm_eps": 1e-06,
+    "initializer_range": 0.02
+  },
+  "optimizer": {
+    "lr": 0.0003
+  },
+  "train": {
+    "max_epochs": 1000,
+    "max_steps": 80000,
+    "save_every_steps": 1000,
+    "validate_every_steps": 10000,
+    "final_eval": true
+  }
+}
+[2026-06-08 11:23:24] [DEBUG]: World size: 8
+[2026-06-08 11:23:26] [INFO]: Train dataset size: 355232
+[2026-06-08 11:23:26] [INFO]: Validation dataset size: 7419
+[2026-06-08 11:23:26] [INFO]: Test dataset size: 7419
+[2026-06-08 11:23:26] [INFO]: Max item id: 49998
+[2026-06-08 11:23:26] [INFO]: Train dataset size: 355232
+[2026-06-08 11:23:26] [INFO]: Validation dataset size: 7419
+[2026-06-08 11:23:26] [INFO]: Test dataset size: 7419
+[2026-06-08 11:23:26] [INFO]: Max item id: 49998
+[2026-06-08 11:23:26] [INFO]: Train dataset size: 355232
+[2026-06-08 11:23:26] [INFO]: Validation dataset size: 7419
+[2026-06-08 11:23:26] [INFO]: Test dataset size: 7419
+[2026-06-08 11:23:26] [INFO]: Max item id: 49998
+[2026-06-08 11:23:26] [INFO]: Train dataset size: 355232
+[2026-06-08 11:23:26] [INFO]: Validation dataset size: 7419
+[2026-06-08 11:23:26] [INFO]: Test dataset size: 7419
+[2026-06-08 11:23:26] [INFO]: Max item id: 49998
+[2026-06-08 11:23:26] [INFO]: Train dataset size: 355232
+[2026-06-08 11:23:26] [INFO]: Validation dataset size: 7419
+[2026-06-08 11:23:26] [INFO]: Test dataset size: 7419
+[2026-06-08 11:23:26] [INFO]: Max item id: 49998
+[2026-06-08 11:23:26] [INFO]: Train dataset size: 355232
+[2026-06-08 11:23:26] [INFO]: Validation dataset size: 7419
+[2026-06-08 11:23:26] [INFO]: Test dataset size: 7419
+[2026-06-08 11:23:26] [INFO]: Max item id: 49998
+[2026-06-08 11:23:26] [INFO]: Train dataset size: 355232
+[2026-06-08 11:23:26] [INFO]: Validation dataset size: 7419
+[2026-06-08 11:23:26] [INFO]: Test dataset size: 7419
+[2026-06-08 11:23:26] [INFO]: Max item id: 49998
+[2026-06-08 11:23:26] [INFO]: Train dataset size: 355232
+[2026-06-08 11:23:26] [INFO]: Validation dataset size: 7419
+[2026-06-08 11:23:26] [INFO]: Test dataset size: 7419
+[2026-06-08 11:23:26] [INFO]: Max item id: 49998
+[2026-06-08 11:23:30] [DEBUG]: Train samples: 355,232
+[2026-06-08 11:23:30] [DEBUG]: Start DDP training
+[2026-06-08 11:24:08] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 11:24:22] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 0
+[2026-06-08 11:24:44] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 11:25:11] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 1
+[2026-06-08 11:25:19] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 11:25:53] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 11:25:58] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 2
+[2026-06-08 11:26:27] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 11:26:46] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 3
+[2026-06-08 11:27:01] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 11:27:33] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 4
+[2026-06-08 11:27:36] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 11:28:10] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 11:28:20] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 5
+[2026-06-08 11:28:44] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 11:29:08] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 6
+[2026-06-08 11:30:15] [DEBUG]: step=10000 validation={'ndcg@5': 0.007944723468438074, 'ndcg@10': 0.010693683029265558, 'ndcg@20': 0.013911597082228942, 'recall@5': 0.01253538212697129, 'recall@10': 0.021161881655209595, 'recall@20': 0.033966841892438336} best_ndcg20=0.0
+[2026-06-08 11:30:15] [DEBUG]: Saved best checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_best_state.pth
+[2026-06-08 11:30:15] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 11:30:49] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 11:30:53] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 7
+[2026-06-08 11:31:23] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 11:31:40] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 8
+[2026-06-08 11:31:58] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 11:32:28] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 9
+[2026-06-08 11:32:32] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 11:33:06] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 11:33:15] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 10
+[2026-06-08 11:33:41] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 11:34:03] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 11
+[2026-06-08 11:34:16] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 11:34:50] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 11:34:51] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 12
+[2026-06-08 11:35:24] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 11:35:39] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 13
+[2026-06-08 11:36:55] [DEBUG]: step=20000 validation={'ndcg@5': 0.007171622576265583, 'ndcg@10': 0.009872508749580717, 'ndcg@20': 0.01419666761986601, 'recall@5': 0.011861436851327673, 'recall@10': 0.020353147324437257, 'recall@20': 0.037740935436042594} best_ndcg20=0.013911597082228942
+[2026-06-08 11:36:56] [DEBUG]: Saved best checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_best_state.pth
+[2026-06-08 11:36:56] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 11:37:23] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 14
+[2026-06-08 11:37:29] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 11:38:04] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 11:38:10] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 15
+[2026-06-08 11:38:38] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 11:38:58] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 16
+[2026-06-08 11:39:12] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 11:39:45] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 17
+[2026-06-08 11:39:46] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 11:40:20] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 11:40:32] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 18
+[2026-06-08 11:40:55] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 11:41:20] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 19
+[2026-06-08 11:41:29] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 11:42:04] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 11:42:08] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 20
+[2026-06-08 11:43:35] [DEBUG]: step=30000 validation={'ndcg@5': 0.007734886573835724, 'ndcg@10': 0.011178098670201315, 'ndcg@20': 0.014842484209122627, 'recall@5': 0.012670171182100013, 'recall@10': 0.023453295592397897, 'recall@20': 0.03814530260142877} best_ndcg20=0.01419666761986601
+[2026-06-08 11:43:35] [DEBUG]: Saved best checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_best_state.pth
+[2026-06-08 11:43:35] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 11:43:52] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 21
+[2026-06-08 11:44:09] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 11:44:40] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 22
+[2026-06-08 11:44:43] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 11:45:17] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 11:45:27] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 23
+[2026-06-08 11:45:52] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 11:46:15] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 24
+[2026-06-08 11:46:26] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 11:47:01] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 11:47:03] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 25
+[2026-06-08 11:47:35] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 11:47:51] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 26
+[2026-06-08 11:48:09] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 11:48:38] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 27
+[2026-06-08 11:48:43] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 11:50:15] [DEBUG]: step=40000 validation={'ndcg@5': 0.008526529636259654, 'ndcg@10': 0.0110300082910702, 'ndcg@20': 0.014427095135438633, 'recall@5': 0.012804960237228737, 'recall@10': 0.020622725434694702, 'recall@20': 0.03423642000269578} best_ndcg20=0.014842484209122627
+[2026-06-08 11:50:15] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 11:50:22] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 28
+[2026-06-08 11:50:49] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 11:51:10] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 29
+[2026-06-08 11:51:23] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 11:51:57] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 30
+[2026-06-08 11:51:58] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 11:52:32] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 11:52:45] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 31
+[2026-06-08 11:53:06] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 11:53:32] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 32
+[2026-06-08 11:53:40] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 11:54:15] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 11:54:20] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 33
+[2026-06-08 11:54:49] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 11:55:08] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 34
+[2026-06-08 11:55:23] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 11:55:55] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 35
+[2026-06-08 11:56:55] [DEBUG]: step=50000 validation={'ndcg@5': 0.006747446985382294, 'ndcg@10': 0.009261730880103578, 'ndcg@20': 0.01285653138862882, 'recall@5': 0.01064833535516916, 'recall@10': 0.018466100552635124, 'recall@20': 0.032753740396279825} best_ndcg20=0.014842484209122627
+[2026-06-08 11:56:55] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 11:57:29] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 11:57:40] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 36
+[2026-06-08 11:58:03] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 11:58:27] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 37
+[2026-06-08 11:58:38] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 11:59:12] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 11:59:15] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 38
+[2026-06-08 11:59:45] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 12:00:02] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 39
+[2026-06-08 12:00:20] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 12:00:49] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 40
+[2026-06-08 12:00:54] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 12:01:28] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 12:01:37] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 41
+[2026-06-08 12:02:02] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 12:02:24] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 42
+[2026-06-08 12:03:33] [DEBUG]: step=60000 validation={'ndcg@5': 0.008068255135145032, 'ndcg@10': 0.011169800553172083, 'ndcg@20': 0.014098350887093556, 'recall@5': 0.01334411645774363, 'recall@10': 0.023048928427011728, 'recall@20': 0.034775576223210675} best_ndcg20=0.014842484209122627
+[2026-06-08 12:03:34] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 12:04:08] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 12:04:09] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 43
+[2026-06-08 12:04:42] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 12:04:56] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 44
+[2026-06-08 12:05:17] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 12:05:44] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 45
+[2026-06-08 12:05:51] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 12:06:25] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 12:06:31] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 46
+[2026-06-08 12:06:58] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 12:07:18] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 47
+[2026-06-08 12:07:32] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 12:08:05] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 48
+[2026-06-08 12:08:06] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 12:08:41] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 12:08:53] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 49
+[2026-06-08 12:10:12] [DEBUG]: step=70000 validation={'ndcg@5': 0.007794606868814853, 'ndcg@10': 0.010466303067285106, 'ndcg@20': 0.013444110889739467, 'recall@5': 0.01253538212697129, 'recall@10': 0.02089230354495215, 'recall@20': 0.032753740396279825} best_ndcg20=0.014842484209122627
+[2026-06-08 12:10:12] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 12:10:36] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 50
+[2026-06-08 12:10:46] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 12:11:20] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 12:11:24] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 51
+[2026-06-08 12:11:54] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 12:12:11] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 52
+[2026-06-08 12:12:28] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 12:12:58] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 53
+[2026-06-08 12:13:02] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 12:13:36] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 12:13:45] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 54
+[2026-06-08 12:14:10] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 12:14:33] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 55
+[2026-06-08 12:14:44] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 12:15:19] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 12:15:21] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 56
+[2026-06-08 12:15:53] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 57
+[2026-06-08 12:17:47] [DEBUG]: final_validation={'ndcg@5': 0.007203550669105408, 'ndcg@10': 0.010507844110305843, 'ndcg@20': 0.013389044589536147, 'recall@5': 0.011591858741070224, 'recall@10': 0.021835826930853213, 'recall@20': 0.033292896616794715}
+[2026-06-08 12:17:47] [DEBUG]: final_eval={'ndcg@5': 0.0050539423841272565, 'ndcg@10': 0.007540834060109261, 'ndcg@20': 0.009444480629072691, 'recall@5': 0.008491710473109584, 'recall@10': 0.01630947567057555, 'recall@20': 0.02399245181291279}
+[2026-06-08 12:17:47] [DEBUG]: Saved final checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_final_state.pth
+[2026-06-08 12:17:47] [DEBUG]: Removed latest checkpoint ../checkpoints/tiger_yambda_content_lsh_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 12:18:02] [DEBUG]: DDP config:
+{
+  "experiment_name": "tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k",
+  "dataset": {
+    "inter_json_path": "../data/Yambda/time_top50000/inter.json",
+    "index_json_path": "../data/Yambda/time_top50000/index_rqkmeans.json",
+    "num_codebooks": 4,
+    "max_sequence_length": 20,
+    "sampler_type": "tiger"
+  },
+  "dataloader": {
+    "train_batch_size": 32,
+    "validation_batch_size": 128,
+    "eval_batch_size": 128,
+    "num_workers": 4
+  },
+  "model": {
+    "embedding_dim": 128,
+    "codebook_size": 256,
+    "num_positions": 20,
+    "user_ids_count": 2000,
+    "num_heads": 6,
+    "num_encoder_layers": 4,
+    "num_decoder_layers": 4,
+    "dim_feedforward": 1024,
+    "d_kv": 64,
+    "dropout": 0.1,
+    "activation": "relu",
+    "num_beams": 100,
+    "top_k": 20,
+    "layer_norm_eps": 1e-06,
+    "initializer_range": 0.02
+  },
+  "optimizer": {
+    "lr": 0.0003
+  },
+  "train": {
+    "max_epochs": 1000,
+    "max_steps": 80000,
+    "save_every_steps": 1000,
+    "validate_every_steps": 10000,
+    "final_eval": true
+  }
+}
+[2026-06-08 12:18:02] [DEBUG]: World size: 8
+[2026-06-08 12:18:03] [INFO]: Train dataset size: 355232
+[2026-06-08 12:18:03] [INFO]: Validation dataset size: 7419
+[2026-06-08 12:18:03] [INFO]: Test dataset size: 7419
+[2026-06-08 12:18:03] [INFO]: Max item id: 49998
+[2026-06-08 12:18:04] [INFO]: Train dataset size: 355232
+[2026-06-08 12:18:04] [INFO]: Validation dataset size: 7419
+[2026-06-08 12:18:04] [INFO]: Test dataset size: 7419
+[2026-06-08 12:18:04] [INFO]: Max item id: 49998
+[2026-06-08 12:18:04] [INFO]: Train dataset size: 355232
+[2026-06-08 12:18:04] [INFO]: Validation dataset size: 7419
+[2026-06-08 12:18:04] [INFO]: Test dataset size: 7419
+[2026-06-08 12:18:04] [INFO]: Max item id: 49998
+[2026-06-08 12:18:04] [INFO]: Train dataset size: 355232
+[2026-06-08 12:18:04] [INFO]: Validation dataset size: 7419
+[2026-06-08 12:18:04] [INFO]: Test dataset size: 7419
+[2026-06-08 12:18:04] [INFO]: Max item id: 49998
+[2026-06-08 12:18:04] [INFO]: Train dataset size: 355232
+[2026-06-08 12:18:04] [INFO]: Validation dataset size: 7419
+[2026-06-08 12:18:04] [INFO]: Test dataset size: 7419
+[2026-06-08 12:18:04] [INFO]: Max item id: 49998
+[2026-06-08 12:18:04] [INFO]: Train dataset size: 355232
+[2026-06-08 12:18:04] [INFO]: Validation dataset size: 7419
+[2026-06-08 12:18:04] [INFO]: Test dataset size: 7419
+[2026-06-08 12:18:04] [INFO]: Max item id: 49998
+[2026-06-08 12:18:04] [INFO]: Train dataset size: 355232
+[2026-06-08 12:18:04] [INFO]: Validation dataset size: 7419
+[2026-06-08 12:18:04] [INFO]: Test dataset size: 7419
+[2026-06-08 12:18:04] [INFO]: Max item id: 49998
+[2026-06-08 12:18:04] [INFO]: Train dataset size: 355232
+[2026-06-08 12:18:04] [INFO]: Validation dataset size: 7419
+[2026-06-08 12:18:04] [INFO]: Test dataset size: 7419
+[2026-06-08 12:18:04] [INFO]: Max item id: 49998
+[2026-06-08 12:18:08] [DEBUG]: Train samples: 355,232
+[2026-06-08 12:18:08] [DEBUG]: Start DDP training
+[2026-06-08 12:18:45] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 12:18:59] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 0
+[2026-06-08 12:19:20] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 12:19:47] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 1
+[2026-06-08 12:19:55] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 12:20:29] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 12:20:34] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 2
+[2026-06-08 12:21:03] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 12:21:22] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 3
+[2026-06-08 12:21:38] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 12:22:10] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 4
+[2026-06-08 12:22:12] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 12:22:47] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 12:22:58] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 5
+[2026-06-08 12:23:21] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 12:23:45] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 6
+[2026-06-08 12:24:50] [DEBUG]: step=10000 validation={'ndcg@5': 0.00933350015480349, 'ndcg@10': 0.012267848072805275, 'ndcg@20': 0.015841942123364754, 'recall@5': 0.014961585119288313, 'recall@10': 0.024127240868041515, 'recall@20': 0.03854966976681493} best_ndcg20=0.0
+[2026-06-08 12:24:50] [DEBUG]: Saved best checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_best_state.pth
+[2026-06-08 12:24:50] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 12:25:24] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 12:25:28] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 7
+[2026-06-08 12:25:59] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 12:26:16] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 8
+[2026-06-08 12:26:33] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 12:27:03] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 9
+[2026-06-08 12:27:08] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 12:27:42] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 12:27:51] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 10
+[2026-06-08 12:28:17] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 12:28:39] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 11
+[2026-06-08 12:28:51] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 12:29:25] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 12:29:26] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 12
+[2026-06-08 12:29:59] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 12:30:13] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 13
+[2026-06-08 12:31:28] [DEBUG]: step=20000 validation={'ndcg@5': 0.009758781745662295, 'ndcg@10': 0.012985582167062016, 'ndcg@20': 0.016650977325433025, 'recall@5': 0.014018061733387249, 'recall@10': 0.02399245181291279, 'recall@20': 0.03854966976681493} best_ndcg20=0.015841942123364754
+[2026-06-08 12:31:28] [DEBUG]: Saved best checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_best_state.pth
+[2026-06-08 12:31:28] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 12:31:56] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 14
+[2026-06-08 12:32:02] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 12:32:37] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 12:32:43] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 15
+[2026-06-08 12:33:11] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 12:33:31] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 16
+[2026-06-08 12:33:45] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 12:34:18] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 17
+[2026-06-08 12:34:20] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 12:34:54] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 12:35:06] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 18
+[2026-06-08 12:35:28] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 12:35:53] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 19
+[2026-06-08 12:36:02] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 12:36:37] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 12:36:41] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 20
+[2026-06-08 12:38:05] [DEBUG]: step=30000 validation={'ndcg@5': 0.009451925031482282, 'ndcg@10': 0.012413996335935972, 'ndcg@20': 0.015873252361317917, 'recall@5': 0.015365952284674484, 'recall@10': 0.024531608033427684, 'recall@20': 0.03854966976681493} best_ndcg20=0.016650977325433025
+[2026-06-08 12:38:05] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 12:38:23] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 21
+[2026-06-08 12:38:40] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 12:39:11] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 22
+[2026-06-08 12:39:14] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 12:39:49] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 12:39:58] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 23
+[2026-06-08 12:40:23] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 12:40:46] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 24
+[2026-06-08 12:40:57] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 12:41:32] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 12:41:34] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 25
+[2026-06-08 12:42:06] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 12:42:21] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 26
+[2026-06-08 12:42:40] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 12:43:09] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 27
+[2026-06-08 12:43:15] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 12:44:44] [DEBUG]: step=40000 validation={'ndcg@5': 0.009652584891609143, 'ndcg@10': 0.012747211189728925, 'ndcg@20': 0.016530976195527562, 'recall@5': 0.015096374174417037, 'recall@10': 0.02466639708855641, 'recall@20': 0.039762771262973444} best_ndcg20=0.016650977325433025
+[2026-06-08 12:44:44] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 12:44:51] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 28
+[2026-06-08 12:45:18] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 12:45:39] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 29
+[2026-06-08 12:45:52] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 12:46:26] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 30
+[2026-06-08 12:46:27] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 12:47:01] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 12:47:14] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 31
+[2026-06-08 12:47:35] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 12:48:01] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 32
+[2026-06-08 12:48:09] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 12:48:43] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 12:48:48] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 33
+[2026-06-08 12:49:17] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 12:49:36] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 34
+[2026-06-08 12:49:51] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 12:50:23] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 35
+[2026-06-08 12:51:20] [DEBUG]: step=50000 validation={'ndcg@5': 0.009378940168296669, 'ndcg@10': 0.012138765525715035, 'ndcg@20': 0.015668785677298108, 'recall@5': 0.015365952284674484, 'recall@10': 0.02399245181291279, 'recall@20': 0.03814530260142877} best_ndcg20=0.016650977325433025
+[2026-06-08 12:51:20] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 12:51:54] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 12:52:05] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 36
+[2026-06-08 12:52:28] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 12:52:52] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 37
+[2026-06-08 12:53:03] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 12:53:37] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 12:53:40] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 38
+[2026-06-08 12:54:11] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 12:54:27] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 39
+[2026-06-08 12:54:45] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 12:55:15] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 40
+[2026-06-08 12:55:20] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 12:55:54] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 12:56:02] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 41
+[2026-06-08 12:56:28] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 12:56:49] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 42
+[2026-06-08 12:57:56] [DEBUG]: step=60000 validation={'ndcg@5': 0.008449311067769109, 'ndcg@10': 0.011155274120330296, 'ndcg@20': 0.014539151960007986, 'recall@5': 0.013748483623129802, 'recall@10': 0.022240194096239386, 'recall@20': 0.03571909960911174} best_ndcg20=0.016650977325433025
+[2026-06-08 12:57:56] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 12:58:31] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 12:58:32] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 43
+[2026-06-08 12:59:05] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 12:59:19] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 44
+[2026-06-08 12:59:39] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 13:00:06] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 45
+[2026-06-08 13:00:13] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 13:00:47] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 13:00:53] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 46
+[2026-06-08 13:01:21] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 13:01:41] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 47
+[2026-06-08 13:01:55] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 13:02:28] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 48
+[2026-06-08 13:02:29] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 13:03:04] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 13:03:16] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 49
+[2026-06-08 13:04:33] [DEBUG]: step=70000 validation={'ndcg@5': 0.009432680411775215, 'ndcg@10': 0.01211637448936737, 'ndcg@20': 0.015784094586400014, 'recall@5': 0.015096374174417037, 'recall@10': 0.023453295592397897, 'recall@20': 0.03814530260142877} best_ndcg20=0.016650977325433025
+[2026-06-08 13:04:33] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 13:04:57] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 50
+[2026-06-08 13:05:06] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 13:05:39] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 13:05:43] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 51
+[2026-06-08 13:06:13] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 13:06:30] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 52
+[2026-06-08 13:06:47] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 13:07:18] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 53
+[2026-06-08 13:07:22] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 13:07:55] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 13:08:05] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 54
+[2026-06-08 13:08:29] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 13:08:52] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 55
+[2026-06-08 13:09:03] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 13:09:38] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth
+[2026-06-08 13:09:40] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 56
+[2026-06-08 13:10:12] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth after epoch 57
+[2026-06-08 13:12:02] [DEBUG]: final_validation={'ndcg@5': 0.009121102992054073, 'ndcg@10': 0.012091948242421451, 'ndcg@20': 0.01564246990325911, 'recall@5': 0.014557217953902144, 'recall@10': 0.023857662757784066, 'recall@20': 0.03801051354630004}
+[2026-06-08 13:12:02] [DEBUG]: final_eval={'ndcg@5': 0.00575664695309635, 'ndcg@10': 0.0077744418197058015, 'ndcg@20': 0.010696452616649041, 'recall@5': 0.009030866693624478, 'recall@10': 0.015365952284674484, 'recall@20': 0.027092600080873434}
+[2026-06-08 13:12:02] [DEBUG]: Saved final checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_final_state.pth
+[2026-06-08 13:12:02] [DEBUG]: Removed latest checkpoint ../checkpoints/tiger_yambda_rqkmeans_time_top50000_ddp_gbs256_80k_latest_state.pth

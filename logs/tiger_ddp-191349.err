@@ -1,0 +1,201 @@
+[2026-06-07 14:51:22] [DEBUG]: DDP config:
+{
+  "experiment_name": "tiger_sport_rqvae_ddp",
+  "dataset": {
+    "inter_json_path": "../data/Sport/inter.json",
+    "index_json_path": "../data/Sport/index_rqvae.json",
+    "num_codebooks": 4,
+    "max_sequence_length": 20,
+    "sampler_type": "tiger"
+  },
+  "dataloader": {
+    "train_batch_size": 256,
+    "validation_batch_size": 128,
+    "eval_batch_size": 128,
+    "num_workers": 4
+  },
+  "model": {
+    "embedding_dim": 128,
+    "codebook_size": 256,
+    "num_positions": 20,
+    "user_ids_count": 2000,
+    "num_heads": 6,
+    "num_encoder_layers": 4,
+    "num_decoder_layers": 4,
+    "dim_feedforward": 1024,
+    "d_kv": 64,
+    "dropout": 0.1,
+    "activation": "relu",
+    "num_beams": 100,
+    "top_k": 20,
+    "layer_norm_eps": 1e-06,
+    "initializer_range": 0.02
+  },
+  "optimizer": {
+    "lr": 0.0003
+  },
+  "train": {
+    "max_epochs": 80,
+    "save_every_steps": 200,
+    "validate_every_steps": 5000,
+    "final_eval": true
+  }
+}
+[2026-06-07 14:51:22] [DEBUG]: World size: 8
+[2026-06-07 14:51:23] [INFO]: Train dataset size: 189543
+[2026-06-07 14:51:23] [INFO]: Validation dataset size: 35598
+[2026-06-07 14:51:23] [INFO]: Test dataset size: 35598
+[2026-06-07 14:51:23] [INFO]: Max item id: 18356
+[2026-06-07 14:51:23] [INFO]: Train dataset size: 189543
+[2026-06-07 14:51:23] [INFO]: Validation dataset size: 35598
+[2026-06-07 14:51:23] [INFO]: Test dataset size: 35598
+[2026-06-07 14:51:23] [INFO]: Max item id: 18356
+[2026-06-07 14:51:23] [INFO]: Train dataset size: 189543
+[2026-06-07 14:51:23] [INFO]: Validation dataset size: 35598
+[2026-06-07 14:51:23] [INFO]: Test dataset size: 35598
+[2026-06-07 14:51:23] [INFO]: Max item id: 18356
+[2026-06-07 14:51:23] [INFO]: Train dataset size: 189543
+[2026-06-07 14:51:23] [INFO]: Validation dataset size: 35598
+[2026-06-07 14:51:23] [INFO]: Test dataset size: 35598
+[2026-06-07 14:51:23] [INFO]: Max item id: 18356
+[2026-06-07 14:51:24] [INFO]: Train dataset size: 189543
+[2026-06-07 14:51:24] [INFO]: Validation dataset size: 35598
+[2026-06-07 14:51:24] [INFO]: Test dataset size: 35598
+[2026-06-07 14:51:24] [INFO]: Max item id: 18356
+[2026-06-07 14:51:24] [INFO]: Train dataset size: 189543
+[2026-06-07 14:51:24] [INFO]: Validation dataset size: 35598
+[2026-06-07 14:51:24] [INFO]: Test dataset size: 35598
+[2026-06-07 14:51:24] [INFO]: Max item id: 18356
+[2026-06-07 14:51:24] [INFO]: Train dataset size: 189543
+[2026-06-07 14:51:24] [INFO]: Validation dataset size: 35598
+[2026-06-07 14:51:24] [INFO]: Test dataset size: 35598
+[2026-06-07 14:51:24] [INFO]: Max item id: 18356
+[2026-06-07 14:51:24] [INFO]: Train dataset size: 189543
+[2026-06-07 14:51:24] [INFO]: Validation dataset size: 35598
+[2026-06-07 14:51:24] [INFO]: Test dataset size: 35598
+[2026-06-07 14:51:24] [INFO]: Max item id: 18356
+[2026-06-07 14:51:28] [DEBUG]: Train samples: 189,543
+[2026-06-07 14:51:28] [DEBUG]: Start DDP training
+[2026-06-07 14:51:33] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth after epoch 0
+[2026-06-07 14:51:37] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth after epoch 1
+[2026-06-07 14:51:38] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth
+[2026-06-07 14:51:41] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth after epoch 2
+[2026-06-07 14:51:45] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth after epoch 3
+[2026-06-07 14:51:47] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth
+[2026-06-07 14:51:49] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth after epoch 4
+[2026-06-07 14:51:53] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth after epoch 5
+[2026-06-07 14:51:55] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth
+[2026-06-07 14:51:58] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth after epoch 6
+[2026-06-07 14:52:01] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth after epoch 7
+[2026-06-07 14:52:04] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth
+[2026-06-07 14:52:05] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth after epoch 8
+[2026-06-07 14:52:09] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth after epoch 9
+[2026-06-07 14:52:12] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth
+[2026-06-07 14:52:13] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth after epoch 10
+[2026-06-07 14:52:17] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth after epoch 11
+[2026-06-07 14:52:20] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth after epoch 12
+[2026-06-07 14:52:21] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth
+[2026-06-07 14:52:24] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth after epoch 13
+[2026-06-07 14:52:28] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth after epoch 14
+[2026-06-07 14:52:29] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth
+[2026-06-07 14:52:32] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth after epoch 15
+[2026-06-07 14:52:36] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth after epoch 16
+[2026-06-07 14:52:37] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth
+[2026-06-07 14:52:40] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth after epoch 17
+[2026-06-07 14:52:43] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth after epoch 18
+[2026-06-07 14:52:46] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth
+[2026-06-07 14:52:48] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth after epoch 19
+[2026-06-07 14:52:51] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth after epoch 20
+[2026-06-07 14:52:54] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth
+[2026-06-07 14:52:55] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth after epoch 21
+[2026-06-07 14:52:59] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth after epoch 22
+[2026-06-07 14:53:02] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth
+[2026-06-07 14:53:03] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth after epoch 23
+[2026-06-07 14:53:06] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth after epoch 24
+[2026-06-07 14:53:10] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth after epoch 25
+[2026-06-07 14:53:11] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth
+[2026-06-07 14:53:14] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth after epoch 26
+[2026-06-07 14:53:18] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth after epoch 27
+[2026-06-07 14:53:19] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth
+[2026-06-07 14:53:21] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth after epoch 28
+[2026-06-07 14:53:25] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth after epoch 29
+[2026-06-07 14:53:27] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth
+[2026-06-07 14:53:29] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth after epoch 30
+[2026-06-07 14:53:33] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth after epoch 31
+[2026-06-07 14:53:35] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth
+[2026-06-07 14:53:37] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth after epoch 32
+[2026-06-07 14:53:40] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth after epoch 33
+[2026-06-07 14:53:43] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth
+[2026-06-07 14:53:44] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth after epoch 34
+[2026-06-07 14:53:48] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth after epoch 35
+[2026-06-07 14:53:51] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth
+[2026-06-07 14:53:52] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth after epoch 36
+[2026-06-07 14:53:55] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth after epoch 37
+[2026-06-07 14:53:59] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth after epoch 38
+[2026-06-07 14:54:00] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth
+[2026-06-07 14:54:03] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth after epoch 39
+[2026-06-07 14:54:06] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth after epoch 40
+[2026-06-07 14:54:08] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth
+[2026-06-07 14:54:10] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth after epoch 41
+[2026-06-07 14:54:14] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth after epoch 42
+[2026-06-07 14:54:16] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth
+[2026-06-07 14:54:18] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth after epoch 43
+[2026-06-07 14:54:21] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth after epoch 44
+[2026-06-07 14:54:24] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth
+[2026-06-07 14:54:25] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth after epoch 45
+[2026-06-07 14:54:29] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth after epoch 46
+[2026-06-07 14:54:32] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth
+[2026-06-07 14:54:33] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth after epoch 47
+[2026-06-07 14:54:36] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth after epoch 48
+[2026-06-07 14:54:40] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth after epoch 49
+[2026-06-07 14:54:40] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth
+[2026-06-07 14:54:44] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth after epoch 50
+[2026-06-07 14:54:47] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth after epoch 51
+[2026-06-07 14:54:48] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth
+[2026-06-07 14:54:51] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth after epoch 52
+[2026-06-07 14:54:55] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth after epoch 53
+[2026-06-07 14:56:58] [DEBUG]: step=5000 validation={'ndcg@5': 0.013678246995720799, 'ndcg@10': 0.018281952358744198, 'ndcg@20': 0.023702667158864522, 'recall@5': 0.021321422551828756, 'recall@10': 0.03570425304792404, 'recall@20': 0.05733468172369234} best_ndcg20=0.0
+[2026-06-07 14:56:58] [DEBUG]: Saved best checkpoint ../checkpoints/tiger_sport_rqvae_ddp_best_state.pth
+[2026-06-07 14:56:58] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth
+[2026-06-07 14:57:00] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth after epoch 54
+[2026-06-07 14:57:04] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth after epoch 55
+[2026-06-07 14:57:06] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth
+[2026-06-07 14:57:08] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth after epoch 56
+[2026-06-07 14:57:12] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth after epoch 57
+[2026-06-07 14:57:14] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth
+[2026-06-07 14:57:15] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth after epoch 58
+[2026-06-07 14:57:19] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth after epoch 59
+[2026-06-07 14:57:22] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth
+[2026-06-07 14:57:23] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth after epoch 60
+[2026-06-07 14:57:26] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth after epoch 61
+[2026-06-07 14:57:30] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth after epoch 62
+[2026-06-07 14:57:30] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth
+[2026-06-07 14:57:34] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth after epoch 63
+[2026-06-07 14:57:37] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth after epoch 64
+[2026-06-07 14:57:38] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth
+[2026-06-07 14:57:41] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth after epoch 65
+[2026-06-07 14:57:45] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth after epoch 66
+[2026-06-07 14:57:46] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth
+[2026-06-07 14:57:49] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth after epoch 67
+[2026-06-07 14:57:52] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth after epoch 68
+[2026-06-07 14:57:54] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth
+[2026-06-07 14:57:56] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth after epoch 69
+[2026-06-07 14:58:00] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth after epoch 70
+[2026-06-07 14:58:03] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth
+[2026-06-07 14:58:03] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth after epoch 71
+[2026-06-07 14:58:07] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth after epoch 72
+[2026-06-07 14:58:11] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth
+[2026-06-07 14:58:11] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth after epoch 73
+[2026-06-07 14:58:15] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth after epoch 74
+[2026-06-07 14:58:18] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth after epoch 75
+[2026-06-07 14:58:19] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth
+[2026-06-07 14:58:22] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth after epoch 76
+[2026-06-07 14:58:26] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth after epoch 77
+[2026-06-07 14:58:27] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth
+[2026-06-07 14:58:30] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth after epoch 78
+[2026-06-07 14:58:33] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth after epoch 79
+[2026-06-07 15:02:37] [DEBUG]: final_validation={'ndcg@5': 0.014741628459614511, 'ndcg@10': 0.01929402306505961, 'ndcg@20': 0.024579532423128714, 'recall@5': 0.022697904376650372, 'recall@10': 0.03694027754368223, 'recall@20': 0.05792460250575875}
+[2026-06-07 15:02:37] [DEBUG]: final_eval={'ndcg@5': 0.012390617284756563, 'ndcg@10': 0.01649219044152723, 'ndcg@20': 0.02100735439359221, 'recall@5': 0.01963593460306759, 'recall@10': 0.032333277150401706, 'recall@20': 0.050396089667958874}
+[2026-06-07 15:02:37] [DEBUG]: Saved best checkpoint ../checkpoints/tiger_sport_rqvae_ddp_best_state.pth
+[2026-06-07 15:02:37] [DEBUG]: Saved final checkpoint ../checkpoints/tiger_sport_rqvae_ddp_final_state.pth
+[2026-06-07 15:02:37] [DEBUG]: Removed latest checkpoint ../checkpoints/tiger_sport_rqvae_ddp_latest_state.pth

@@ -1,0 +1,246 @@
+[2026-06-06 14:46:29] [DEBUG]: Training config: 
+{
+  "experiment_name": "sasrec_sport",
+  "dataset": {
+    "inter_json_path": "../data/Sport/inter.json",
+    "max_sequence_length": 20,
+    "sampler_type": "sasrec"
+  },
+  "dataloader": {
+    "train_batch_size": 256,
+    "validation_batch_size": 256
+  },
+  "model": {
+    "embedding_dim": 64,
+    "num_heads": 2,
+    "num_layers": 2,
+    "dim_feedforward": 256,
+    "dropout": 0.3,
+    "activation": "relu",
+    "top_k": 20,
+    "layer_norm_eps": 1e-08,
+    "initializer_range": 0.02
+  },
+  "optimizer": {
+    "lr": 0.001
+  }
+}
+[2026-06-06 14:46:29] [DEBUG]: Current DEVICE: cuda
+[2026-06-06 14:46:30] [INFO]: Train dataset size: 35598
+[2026-06-06 14:46:30] [INFO]: Validation dataset size: 35598
+[2026-06-06 14:46:30] [INFO]: Test dataset size: 35598
+[2026-06-06 14:46:30] [INFO]: Max item id: 18356
+[2026-06-06 14:46:31] [DEBUG]: Overall parameters: 1,276,096
+[2026-06-06 14:46:31] [DEBUG]: Trainable parameters: 1,276,096
+[2026-06-06 14:46:31] [DEBUG]: Everything is ready for training process!
+[2026-06-06 14:46:31] [DEBUG]: Start training...
+[2026-06-06 14:46:31] [DEBUG]: Start epoch 0
+[2026-06-06 14:46:32] [DEBUG]: Running validation on step 0...
+[2026-06-06 14:46:33] [DEBUG]: Running validation on step 0 is done!
+[2026-06-06 14:46:33] [DEBUG]: Running eval on step 0...
+[2026-06-06 14:46:34] [DEBUG]: Running eval on step 0 is done!
+[2026-06-06 14:46:35] [DEBUG]: Start epoch 1
+[2026-06-06 14:46:37] [DEBUG]: Running validation on step 256...
+[2026-06-06 14:46:37] [DEBUG]: Running validation on step 256 is done!
+[2026-06-06 14:46:37] [DEBUG]: Running eval on step 256...
+[2026-06-06 14:46:38] [DEBUG]: Running eval on step 256 is done!
+[2026-06-06 14:46:38] [DEBUG]: Start epoch 2
+[2026-06-06 14:46:40] [DEBUG]: Start epoch 3
+[2026-06-06 14:46:41] [DEBUG]: Running validation on step 512...
+[2026-06-06 14:46:42] [DEBUG]: Running validation on step 512 is done!
+[2026-06-06 14:46:42] [DEBUG]: Running eval on step 512...
+[2026-06-06 14:46:43] [DEBUG]: Running eval on step 512 is done!
+[2026-06-06 14:46:43] [DEBUG]: Start epoch 4
+[2026-06-06 14:46:45] [DEBUG]: Start epoch 5
+[2026-06-06 14:46:45] [DEBUG]: Running validation on step 768...
+[2026-06-06 14:46:46] [DEBUG]: Running validation on step 768 is done!
+[2026-06-06 14:46:46] [DEBUG]: Running eval on step 768...
+[2026-06-06 14:46:47] [DEBUG]: Running eval on step 768 is done!
+[2026-06-06 14:46:48] [DEBUG]: Start epoch 6
+[2026-06-06 14:46:49] [DEBUG]: Start epoch 7
+[2026-06-06 14:46:50] [DEBUG]: Running validation on step 1024...
+[2026-06-06 14:46:50] [DEBUG]: Running validation on step 1024 is done!
+[2026-06-06 14:46:50] [DEBUG]: Running eval on step 1024...
+[2026-06-06 14:46:51] [DEBUG]: Running eval on step 1024 is done!
+[2026-06-06 14:46:52] [DEBUG]: Start epoch 8
+[2026-06-06 14:46:53] [DEBUG]: Start epoch 9
+[2026-06-06 14:46:54] [DEBUG]: Running validation on step 1280...
+[2026-06-06 14:46:55] [DEBUG]: Running validation on step 1280 is done!
+[2026-06-06 14:46:55] [DEBUG]: Running eval on step 1280...
+[2026-06-06 14:46:55] [DEBUG]: Running eval on step 1280 is done!
+[2026-06-06 14:46:57] [DEBUG]: Start epoch 10
+[2026-06-06 14:46:58] [DEBUG]: Start epoch 11
+[2026-06-06 14:46:58] [DEBUG]: Running validation on step 1536...
+[2026-06-06 14:46:59] [DEBUG]: Running validation on step 1536 is done!
+[2026-06-06 14:46:59] [DEBUG]: Running eval on step 1536...
+[2026-06-06 14:47:00] [DEBUG]: Running eval on step 1536 is done!
+[2026-06-06 14:47:01] [DEBUG]: Start epoch 12
+[2026-06-06 14:47:03] [DEBUG]: Running validation on step 1792...
+[2026-06-06 14:47:03] [DEBUG]: Running validation on step 1792 is done!
+[2026-06-06 14:47:03] [DEBUG]: Running eval on step 1792...
+[2026-06-06 14:47:04] [DEBUG]: Running eval on step 1792 is done!
+[2026-06-06 14:47:04] [DEBUG]: Start epoch 13
+[2026-06-06 14:47:06] [DEBUG]: Start epoch 14
+[2026-06-06 14:47:07] [DEBUG]: Running validation on step 2048...
+[2026-06-06 14:47:08] [DEBUG]: Running validation on step 2048 is done!
+[2026-06-06 14:47:08] [DEBUG]: Running eval on step 2048...
+[2026-06-06 14:47:08] [DEBUG]: Running eval on step 2048 is done!
+[2026-06-06 14:47:09] [DEBUG]: Start epoch 15
+[2026-06-06 14:47:10] [DEBUG]: Start epoch 16
+[2026-06-06 14:47:11] [DEBUG]: Running validation on step 2304...
+[2026-06-06 14:47:12] [DEBUG]: Running validation on step 2304 is done!
+[2026-06-06 14:47:12] [DEBUG]: Running eval on step 2304...
+[2026-06-06 14:47:13] [DEBUG]: Running eval on step 2304 is done!
+[2026-06-06 14:47:13] [DEBUG]: Start epoch 17
+[2026-06-06 14:47:15] [DEBUG]: Start epoch 18
+[2026-06-06 14:47:15] [DEBUG]: Running validation on step 2560...
+[2026-06-06 14:47:16] [DEBUG]: Running validation on step 2560 is done!
+[2026-06-06 14:47:16] [DEBUG]: Running eval on step 2560...
+[2026-06-06 14:47:17] [DEBUG]: Running eval on step 2560 is done!
+[2026-06-06 14:47:18] [DEBUG]: Start epoch 19
+[2026-06-06 14:47:19] [DEBUG]: Start epoch 20
+[2026-06-06 14:47:20] [DEBUG]: Running validation on step 2816...
+[2026-06-06 14:47:21] [DEBUG]: Running validation on step 2816 is done!
+[2026-06-06 14:47:21] [DEBUG]: Running eval on step 2816...
+[2026-06-06 14:47:21] [DEBUG]: Running eval on step 2816 is done!
+[2026-06-06 14:47:22] [DEBUG]: Start epoch 21
+[2026-06-06 14:47:24] [DEBUG]: Start epoch 22
+[2026-06-06 14:47:24] [DEBUG]: Running validation on step 3072...
+[2026-06-06 14:47:25] [DEBUG]: Running validation on step 3072 is done!
+[2026-06-06 14:47:25] [DEBUG]: Running eval on step 3072...
+[2026-06-06 14:47:26] [DEBUG]: Running eval on step 3072 is done!
+[2026-06-06 14:47:27] [DEBUG]: Start epoch 23
+[2026-06-06 14:47:28] [DEBUG]: Running validation on step 3328...
+[2026-06-06 14:47:29] [DEBUG]: Running validation on step 3328 is done!
+[2026-06-06 14:47:29] [DEBUG]: Running eval on step 3328...
+[2026-06-06 14:47:30] [DEBUG]: Running eval on step 3328 is done!
+[2026-06-06 14:47:30] [DEBUG]: Start epoch 24
+[2026-06-06 14:47:31] [DEBUG]: Start epoch 25
+[2026-06-06 14:47:32] [DEBUG]: Running validation on step 3584...
+[2026-06-06 14:47:33] [DEBUG]: Running validation on step 3584 is done!
+[2026-06-06 14:47:33] [DEBUG]: Running eval on step 3584...
+[2026-06-06 14:47:34] [DEBUG]: Running eval on step 3584 is done!
+[2026-06-06 14:47:35] [DEBUG]: Start epoch 26
+[2026-06-06 14:47:36] [DEBUG]: Start epoch 27
+[2026-06-06 14:47:37] [DEBUG]: Running validation on step 3840...
+[2026-06-06 14:47:38] [DEBUG]: Running validation on step 3840 is done!
+[2026-06-06 14:47:38] [DEBUG]: Running eval on step 3840...
+[2026-06-06 14:47:39] [DEBUG]: Running eval on step 3840 is done!
+[2026-06-06 14:47:39] [DEBUG]: Start epoch 28
+[2026-06-06 14:47:40] [DEBUG]: Start epoch 29
+[2026-06-06 14:47:41] [DEBUG]: Running validation on step 4096...
+[2026-06-06 14:47:42] [DEBUG]: Running validation on step 4096 is done!
+[2026-06-06 14:47:42] [DEBUG]: Running eval on step 4096...
+[2026-06-06 14:47:43] [DEBUG]: Running eval on step 4096 is done!
+[2026-06-06 14:47:44] [DEBUG]: Start epoch 30
+[2026-06-06 14:47:45] [DEBUG]: Start epoch 31
+[2026-06-06 14:47:45] [DEBUG]: Running validation on step 4352...
+[2026-06-06 14:47:46] [DEBUG]: Running validation on step 4352 is done!
+[2026-06-06 14:47:46] [DEBUG]: Running eval on step 4352...
+[2026-06-06 14:47:47] [DEBUG]: Running eval on step 4352 is done!
+[2026-06-06 14:47:48] [DEBUG]: Start epoch 32
+[2026-06-06 14:47:49] [DEBUG]: Start epoch 33
+[2026-06-06 14:47:50] [DEBUG]: Running validation on step 4608...
+[2026-06-06 14:47:51] [DEBUG]: Running validation on step 4608 is done!
+[2026-06-06 14:47:51] [DEBUG]: Running eval on step 4608...
+[2026-06-06 14:47:51] [DEBUG]: Running eval on step 4608 is done!
+[2026-06-06 14:47:53] [DEBUG]: Start epoch 34
+[2026-06-06 14:47:54] [DEBUG]: Running validation on step 4864...
+[2026-06-06 14:47:55] [DEBUG]: Running validation on step 4864 is done!
+[2026-06-06 14:47:55] [DEBUG]: Running eval on step 4864...
+[2026-06-06 14:47:56] [DEBUG]: Running eval on step 4864 is done!
+[2026-06-06 14:47:56] [DEBUG]: Start epoch 35
+[2026-06-06 14:47:57] [DEBUG]: Start epoch 36
+[2026-06-06 14:47:58] [DEBUG]: Running validation on step 5120...
+[2026-06-06 14:47:59] [DEBUG]: Running validation on step 5120 is done!
+[2026-06-06 14:47:59] [DEBUG]: Running eval on step 5120...
+[2026-06-06 14:48:00] [DEBUG]: Running eval on step 5120 is done!
+[2026-06-06 14:48:00] [DEBUG]: Start epoch 37
+[2026-06-06 14:48:01] [DEBUG]: Start epoch 38
+[2026-06-06 14:48:02] [DEBUG]: Running validation on step 5376...
+[2026-06-06 14:48:03] [DEBUG]: Running validation on step 5376 is done!
+[2026-06-06 14:48:03] [DEBUG]: Running eval on step 5376...
+[2026-06-06 14:48:04] [DEBUG]: Running eval on step 5376 is done!
+[2026-06-06 14:48:05] [DEBUG]: Start epoch 39
+[2026-06-06 14:48:06] [DEBUG]: Start epoch 40
+[2026-06-06 14:48:07] [DEBUG]: Running validation on step 5632...
+[2026-06-06 14:48:08] [DEBUG]: Running validation on step 5632 is done!
+[2026-06-06 14:48:08] [DEBUG]: Running eval on step 5632...
+[2026-06-06 14:48:08] [DEBUG]: Running eval on step 5632 is done!
+[2026-06-06 14:48:09] [DEBUG]: Start epoch 41
+[2026-06-06 14:48:11] [DEBUG]: Start epoch 42
+[2026-06-06 14:48:11] [DEBUG]: Running validation on step 5888...
+[2026-06-06 14:48:12] [DEBUG]: Running validation on step 5888 is done!
+[2026-06-06 14:48:12] [DEBUG]: Running eval on step 5888...
+[2026-06-06 14:48:13] [DEBUG]: Running eval on step 5888 is done!
+[2026-06-06 14:48:14] [DEBUG]: Start epoch 43
+[2026-06-06 14:48:15] [DEBUG]: Start epoch 44
+[2026-06-06 14:48:15] [DEBUG]: Running validation on step 6144...
+[2026-06-06 14:48:16] [DEBUG]: Running validation on step 6144 is done!
+[2026-06-06 14:48:16] [DEBUG]: Running eval on step 6144...
+[2026-06-06 14:48:17] [DEBUG]: Running eval on step 6144 is done!
+[2026-06-06 14:48:18] [DEBUG]: Start epoch 45
+[2026-06-06 14:48:19] [DEBUG]: Start epoch 46
+[2026-06-06 14:48:19] [DEBUG]: Running validation on step 6400...
+[2026-06-06 14:48:20] [DEBUG]: Running validation on step 6400 is done!
+[2026-06-06 14:48:20] [DEBUG]: Running eval on step 6400...
+[2026-06-06 14:48:21] [DEBUG]: Running eval on step 6400 is done!
+[2026-06-06 14:48:22] [DEBUG]: Start epoch 47
+[2026-06-06 14:48:24] [DEBUG]: Running validation on step 6656...
+[2026-06-06 14:48:25] [DEBUG]: Running validation on step 6656 is done!
+[2026-06-06 14:48:25] [DEBUG]: Running eval on step 6656...
+[2026-06-06 14:48:25] [DEBUG]: Running eval on step 6656 is done!
+[2026-06-06 14:48:26] [DEBUG]: Start epoch 48
+[2026-06-06 14:48:27] [DEBUG]: Start epoch 49
+[2026-06-06 14:48:28] [DEBUG]: Running validation on step 6912...
+[2026-06-06 14:48:29] [DEBUG]: Running validation on step 6912 is done!
+[2026-06-06 14:48:29] [DEBUG]: Running eval on step 6912...
+[2026-06-06 14:48:30] [DEBUG]: Running eval on step 6912 is done!
+[2026-06-06 14:48:30] [DEBUG]: Start epoch 50
+[2026-06-06 14:48:32] [DEBUG]: Start epoch 51
+[2026-06-06 14:48:32] [DEBUG]: Running validation on step 7168...
+[2026-06-06 14:48:33] [DEBUG]: Running validation on step 7168 is done!
+[2026-06-06 14:48:33] [DEBUG]: Running eval on step 7168...
+[2026-06-06 14:48:34] [DEBUG]: Running eval on step 7168 is done!
+[2026-06-06 14:48:35] [DEBUG]: Start epoch 52
+[2026-06-06 14:48:36] [DEBUG]: Start epoch 53
+[2026-06-06 14:48:37] [DEBUG]: Running validation on step 7424...
+[2026-06-06 14:48:37] [DEBUG]: Running validation on step 7424 is done!
+[2026-06-06 14:48:37] [DEBUG]: Running eval on step 7424...
+[2026-06-06 14:48:38] [DEBUG]: Running eval on step 7424 is done!
+[2026-06-06 14:48:39] [DEBUG]: Start epoch 54
+[2026-06-06 14:48:41] [DEBUG]: Start epoch 55
+[2026-06-06 14:48:41] [DEBUG]: Running validation on step 7680...
+[2026-06-06 14:48:42] [DEBUG]: Running validation on step 7680 is done!
+[2026-06-06 14:48:42] [DEBUG]: Running eval on step 7680...
+[2026-06-06 14:48:43] [DEBUG]: Running eval on step 7680 is done!
+[2026-06-06 14:48:44] [DEBUG]: Start epoch 56
+[2026-06-06 14:48:45] [DEBUG]: Start epoch 57
+[2026-06-06 14:48:45] [DEBUG]: Running validation on step 7936...
+[2026-06-06 14:48:46] [DEBUG]: Running validation on step 7936 is done!
+[2026-06-06 14:48:46] [DEBUG]: Running eval on step 7936...
+[2026-06-06 14:48:47] [DEBUG]: Running eval on step 7936 is done!
+[2026-06-06 14:48:48] [DEBUG]: Start epoch 58
+[2026-06-06 14:48:49] [DEBUG]: Running validation on step 8192...
+[2026-06-06 14:48:50] [DEBUG]: Running validation on step 8192 is done!
+[2026-06-06 14:48:50] [DEBUG]: Running eval on step 8192...
+[2026-06-06 14:48:51] [DEBUG]: Running eval on step 8192 is done!
+[2026-06-06 14:48:51] [DEBUG]: Start epoch 59
+[2026-06-06 14:48:52] [DEBUG]: Start epoch 60
+[2026-06-06 14:48:54] [DEBUG]: Running validation on step 8448...
+[2026-06-06 14:48:54] [DEBUG]: Running validation on step 8448 is done!
+[2026-06-06 14:48:54] [DEBUG]: Running eval on step 8448...
+[2026-06-06 14:48:55] [DEBUG]: Running eval on step 8448 is done!
+[2026-06-06 14:48:56] [DEBUG]: Start epoch 61
+[2026-06-06 14:48:57] [DEBUG]: Start epoch 62
+[2026-06-06 14:48:58] [DEBUG]: Running validation on step 8704...
+[2026-06-06 14:48:59] [DEBUG]: Running validation on step 8704 is done!
+[2026-06-06 14:48:59] [DEBUG]: Running eval on step 8704...
+[2026-06-06 14:49:00] [DEBUG]: Running eval on step 8704 is done!
+[2026-06-06 14:49:00] [DEBUG]: There is no progress during 40 epochs. Finish training
+[2026-06-06 14:49:00] [DEBUG]: Training procedure has been finished!
+[2026-06-06 14:49:00] [DEBUG]: Saving model...
+[2026-06-06 14:49:00] [DEBUG]: Saved model as ../checkpoints/sasrec_sport_final_state.pth
+[2026-06-06 14:49:00] [DEBUG]: Training finished!
+[2026-06-06 14:49:00] [DEBUG]: Running eval on step 0...
+[2026-06-06 14:49:01] [DEBUG]: Running eval on step 0 is done!

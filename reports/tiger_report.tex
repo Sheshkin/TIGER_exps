@@ -1,0 +1,465 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{russian}
+\setotherlanguage{english}
+\setmainfont{Times New Roman}
+\setmonofont{Courier New}
+\newfontfamily\cyrillicfont{Times New Roman}
+\newfontfamily\cyrillicfonttt{Courier New}
+
+\usepackage[a4paper,margin=2.3cm]{geometry}
+\usepackage{setspace}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{xurl}
+\usepackage{enumitem}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=black}
+\onehalfspacing
+\setlist[itemize]{nosep,leftmargin=1.25cm}
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{0pt}
+\renewcommand{\contentsname}{Содержание}
+
+\newcommand{\TBD}{\textemdash}
+\newcommand{\ndcg}{\mathrm{NDCG}}
+\newcommand{\recall}{\mathrm{Recall}}
+\newcommand{\hr}{\mathrm{HitRate}}
+
+\title{\textbf{Воспроизведение и анализ TIGER: Recommender Systems with Generative Retrieval}}
+\author{Фоменко Андрей Алексеевич, Старощук Богдан Павлович, Акимов Тимур Арсенович}
+\date{Июнь 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+В проекте воспроизводится подход TIGER из статьи \textit{Recommender Systems with Generative Retrieval}. Метод формулирует рекомендацию как задачу генерации semantic id следующего айтема: вместо прямой классификации по каталогу модель генерирует короткую последовательность дискретных кодов. Основной целью проекта является не только воспроизведение результатов на Amazon Product Reviews, но и проверка центральной гипотезы статьи: действительно ли структура semantic id важна для качества генеративного retrieval. Для этого мы сравниваем SASRec, TIGER с RQ-VAE semantic ids, а также несколько альтернативных схем токенизации айтемов: random ids, hashing/LSH ids и RQ-KMeans ids. Дополнительно метод проверяется на датасете Yambda, который отличается от Amazon масштабом, доменом и более реалистичным временным протоколом.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\section{Экспериментальный сетап}
+
+\subsection{Датасеты}
+
+В основной репродукции используются три категории Amazon Product Reviews, совпадающие с экспериментальной частью статьи: Beauty, Sports and Outdoors и Toys and Games. Для них использован leave-one-out протокол: последний айтем пользователя идет в test, предпоследний в validation, остальная история в train. Максимальная длина истории ограничена 20 взаимодействиями.
+
+Для дополнительной проверки использован Yambda. Мы подготовили два разных Yambda-пайплайна. Первый пайплайн строится по событиям прослушивания из \texttt{listens.parquet}: для быстрого split \texttt{time\_top50000} каталог ограничен top-50k айтемами по train-части, а train/validation/test строятся глобальным time split; дополнительно был подготовлен full50M split по полному каталогу. Второй, актуальный пайплайн переносит preprocessing из отдельной домашней работы с transformer-моделями: он использует события \texttt{likes}, last-7-days test split, item-core фильтр и multi-target evaluation по всем лайкам пользователя в тестовом окне.
+
+\begin{table}[h]
+\centering
+\caption{Использованные датасеты и текущий статус.}
+\begin{tabular}{lrrl}
+\toprule
+Датасет & Пользователи test & Каталог & Статус \\
+\midrule
+Amazon Beauty & 22\,363 & 12\,101 & reproduction + ablations completed \\
+Amazon Sports & 35\,598 & 18\,357 & reproduction + ablations completed \\
+Amazon Toys & 19\,412 & 11\,924 & reproduction + ablations completed \\
+Yambda top50k & 7\,419 & 50\,000 & reproduction + ablations completed \\
+Yambda full50M & 7\,809 & 877\,168 & full-scale TIGER completed \\
+Yambda likes last-7-days & 3\,455 & 33\,148 & Hash completed; ID ablations running \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Протокол оценки качества}
+
+Основная задача оценки -- next item prediction. Для каждого пользователя модель получает историю взаимодействий и должна вернуть top-$K$ кандидатов. В соответствии с research plan считаются:
+\[
+\recall@K,\quad \ndcg@K,\quad \hr@K,\quad K \in \{5,10,20\}.
+\]
+Так как в leave-one-out постановке у каждого пользователя один целевой айтем, \(\recall@K\) и \(\hr@K\) численно совпадают. Тем не менее обе метрики сохраняются в итоговой таблице, чтобы отчет соответствовал research plan.
+
+Для TIGER используется constrained beam search: модель генерирует semantic id, а декодер ограничивается валидными кодами айтемов из каталога и исключает уже посещенные айтемы. Для Yambda full50M exact full-catalog evaluation считается по полному каталогу 877k айтемов с малым batch size, чтобы не выйти за память GPU. Для нового Yambda likes пайплайна целевой объект оценки -- не один следующий item, а множество всех лайков пользователя в последнюю неделю; финальная оценка будет приведена в тех же проектных метриках \(\ndcg@20\) и \(\recall@20\), чтобы результат можно было сравнивать с остальными экспериментами.
+
+\subsection{Бейзлайны и модели}
+
+\begin{itemize}
+    \item \textbf{SASRec}: классический sequential recommendation baseline.
+    \item \textbf{TIGER RQ-VAE}: основная модель статьи, где item semantic ids получены через RQ-VAE.
+    \item \textbf{TIGER Random IDs}: абляция, в которой каждому айтему присваивается случайный уникальный 4-token id.
+    \item \textbf{TIGER Hash/LSH IDs}: простая hashing-based схема semantic id. Для Yambda top50k дополнительно используется content-LSH по item embeddings.
+    \item \textbf{TIGER RQ-KMeans}: residual quantization через последовательный k-means по остаткам embedding-ов без нейросетевого VAE.
+\end{itemize}
+
+Все новые ablation-модели обучаются через DDP на одной node с 8 GPU A100. Для Amazon ablations используется global batch size 256 и 200k optimizer steps. Для Yambda top50k ablations используется global batch size 256 и 80k optimizer steps, чтобы получить быстрые сравнительные результаты.
+
+\section{Research Questions}
+
+\begin{enumerate}
+    \item \textbf{RQ1. Насколько важна структура semantic id?} Сравниваем RQ-VAE, Random IDs, Hash/LSH IDs и RQ-KMeans IDs.
+    \item \textbf{RQ2. Сохраняется ли преимущество TIGER вне Amazon benchmark?} Проверяем метод на Yambda listens top50k, Yambda listens full50M и новом Yambda likes split.
+    \item \textbf{RQ3. Насколько чувствителен подход к протоколу split?} Для Amazon используется leave-one-out, для Yambda -- time split.
+    \item \textbf{RQ4. Что происходит при масштабировании каталога?} Сравниваем Yambda top50k и Yambda full50M.
+    \item \textbf{RQ5. Какие ablations требуют переобучения?} Random, LSH и RQ-KMeans требуют переобучения, поскольку меняют целевой язык генерации. Beam size, filtering и temperature можно изучать на inference-этапе без retrain.
+\end{enumerate}
+
+\section{Результаты экспериментов}
+
+\subsection{Репродукция на Amazon}
+
+Таблица~\ref{tab:amazon-main} показывает основные уже собранные результаты на test split. Для старых single-GPU запусков TIGER Beauty/Toys в таблице приведены лучшие logged test-метрики из training logs; для Sport DDP указан best checkpoint.
+
+\begin{table}[h]
+\centering
+\caption{Основная репродукция на Amazon, test metrics.}
+\label{tab:amazon-main}
+\begin{tabular}{llrr}
+\toprule
+Датасет & Модель & \(\ndcg@20\) & \(\recall@20\) \\
+\midrule
+Beauty & SASRec & 0.03374 & 0.07732 \\
+Beauty & TIGER RQ-VAE & 0.03759 & 0.08277 \\
+Sports & SASRec & 0.01746 & 0.04172 \\
+Sports & TIGER RQ-VAE / DDP best & 0.02160 & 0.05253 \\
+Toys & SASRec & 0.03376 & 0.07464 \\
+Toys & TIGER RQ-VAE & 0.02774 & 0.06135 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Вывод.} На Beauty и Sports модель TIGER дает прирост относительно SASRec, но на Toys текущий запуск TIGER оказался слабее SASRec и ниже ожидаемого результата из открытой реализации. Это делает Toys главным кандидатом для дополнительной проверки гиперпараметров, seed sensitivity и выбора checkpoint.
+
+\subsection{Yambda pipeline 1: listens и time split}
+
+Первый Yambda-пайплайн был нужен, чтобы быстро перенести TIGER из Amazon-домена на музыкальные события и проверить, заводится ли generative retrieval на данных другого масштаба. В качестве позитивного взаимодействия использовались события прослушивания из \texttt{listens.parquet}; в top50k preprocessing дополнительно применялся фильтр по доле прослушивания, если в данных доступен \texttt{played\_ratio}, чтобы убрать совсем слабые/случайные plays.
+
+Split строился глобально по времени: ранние события попадали в train, следующие -- в validation, последние -- в test. Для совместимости с исходным TIGER loader validation/test были сведены к next-item постановке: для каждого пользователя модель получает историю до соответствующего окна и должна предсказать один следующий item. Быстрый вариант \texttt{time\_top50000} ограничивает каталог 50\,000 наиболее частыми train-айтемами; full50M вариант оставляет полный каталог из 877\,168 айтемов и используется как проверка масштабирования.
+
+\begin{table}[h]
+\centering
+\caption{Yambda listens preprocessing.}
+\label{tab:yambda-listens-setup}
+\begin{tabular}{lrr}
+\toprule
+Параметр & top50k & full50M \\
+\midrule
+Источник событий & \multicolumn{2}{c}{\texttt{listens.parquet}} \\
+Split & global 80/10/10 time split & global 80/10/10 time split \\
+Каталог & 50\,000 & 877\,168 \\
+Пользователи & 7\,419 & 7\,809 \\
+Train samples & \TBD & 36\,367\,289 \\
+Max history length & 50 & 20 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{Yambda listens, test metrics.}
+\label{tab:yambda-main}
+\begin{tabular}{llrr}
+\toprule
+Split & Модель & \(\ndcg@20\) & \(\recall@20\) \\
+\midrule
+top50k & SASRec & 0.00866 & 0.02062 \\
+top50k & TIGER Hash & 0.01125 & 0.02655 \\
+full50M & TIGER Hash, best ckpt & 0.00802 & 0.02075 \\
+full50M & TIGER Hash, final ckpt & 0.00776 & 0.01844 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{Yambda listens top50k: semantic ID ablations.}
+\label{tab:yambda-ablation}
+\begin{tabular}{lrr}
+\toprule
+ID scheme & \(\ndcg@20\) & \(\recall@20\) \\
+\midrule
+Hash baseline & 0.01125 & 0.02655 \\
+Random & 0.01084 & 0.02332 \\
+Content-LSH & 0.00944 & 0.02399 \\
+RQ-KMeans & 0.01070 & 0.02709 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Вывод.} На Yambda listens top50k TIGER Hash превосходит SASRec, что поддерживает идею generative retrieval на другом домене. При этом full50M оказывается заметно сложнее: качество падает из-за большего каталога и более тяжелого exact retrieval. В ablation-экспериментах обычный Hash остается самым сильным по \(\ndcg@20\), но RQ-KMeans дает лучший \(\recall@20\). Это означает, что разные semantic id схемы меняют не только среднее качество, но и форму ранжирования: RQ-KMeans чаще доставляет правильный item в top-20, однако хуже ставит его на ранние позиции.
+
+\subsection{Yambda pipeline 2: likes и last-7-days split}
+
+Второй Yambda-пайплайн был добавлен после анализа notebook \texttt{trans.ipynb}, где transformer-модели обучались на Yambda и давали существенно более сильные метрики. Главное отличие оказалось не только в архитектуре, а в постановке данных: notebook использовал лайки, а не прослушивания. Лайк является более чистым позитивным сигналом, чем play event: прослушивание может быть коротким, случайным или вызванным рекомендацией платформы, а лайк явно фиксирует пользовательский интерес.
+
+Новый preprocessing сохраняет TIGER как модель, но переносит логику подготовки данных из notebook. Используются \texttt{likes.parquet} из flat/sequential Yambda split и \texttt{embeddings.parquet}. Айтемы фильтруются по item-core \(\geq 5\), затем оставляются только те, для которых есть embedding. Test split -- последние 7 дней по timestamp; train -- все события до этого окна. Для каждого test-пользователя история берется из train, а целевой набор состоит из всех его лайков в последнюю неделю. Поэтому этот split ближе к realistic recommendation setting, чем leave-one-out: модель должна поднять в top-$K$ не один item, а несколько будущих позитивных айтемов.
+
+\begin{table}[h]
+\centering
+\caption{Yambda likes last-7-days preprocessing statistics.}
+\label{tab:yambda-likes-setup}
+\begin{tabular}{lr}
+\toprule
+Параметр & Значение \\
+\midrule
+Источник событий & \texttt{likes.parquet} \\
+Источник item features & \texttt{embeddings.parquet} \\
+Split & last 7 days test \\
+Item-core filter & \(\geq 5\) interactions \\
+Каталог после фильтрации & 33\,148 \\
+Пользователи с train и test & 3\,455 \\
+Train events & 430\,415 \\
+Train prefix samples & 426\,960 \\
+Test target events & 20\,030 \\
+Mean test targets per user & 5.80 \\
+Max test targets per user & 305 \\
+Max history length & 100 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Обучение для этого пайплайна запускалось отдельно от оценки: сначала 100 эпох, затем continuation еще на 50 эпох от checkpoint epoch 100. В обоих запусках использовалась одна node с 8 GPU A100, validation внутри training loop был отключен, checkpoint сохранялся каждые 10 эпох. Это сделано намеренно, чтобы training не простаивал на дорогом validation step; после обучения отдельная eval job пересчитала \(\ndcg@K\), \(\recall@K\), \(\hr@K\) и coverage для \(K \in \{5,10,20,100\}\). Метрики @100 добавлены отдельно, чтобы можно было сверяться с домашним transformer pipeline.
+
+\begin{table}[h]
+\centering
+\caption{Yambda likes last-7-days: Hash semantic ids, checkpoint sweep.}
+\label{tab:yambda-likes-results}
+\begin{tabular}{rrrrr}
+\toprule
+Epoch & \(\ndcg@20\) & \(\recall@20\) & \(\ndcg@100\) & \(\recall@100\) \\
+\midrule
+10 & 0.00632 & 0.01182 & 0.01194 & 0.03262 \\
+20 & 0.00763 & 0.01118 & 0.01457 & 0.03772 \\
+30 & 0.00778 & 0.01319 & 0.01477 & 0.03861 \\
+40 & 0.00817 & 0.01269 & 0.01578 & 0.04130 \\
+50 & 0.01031 & 0.01811 & 0.01886 & 0.04926 \\
+60 & 0.01055 & 0.01806 & 0.02046 & 0.05557 \\
+70 & 0.01060 & 0.01814 & 0.02072 & 0.05690 \\
+80 & 0.01191 & 0.01931 & 0.02202 & 0.05708 \\
+90 & 0.01244 & 0.02081 & 0.02311 & 0.06032 \\
+100 & 0.01306 & 0.02227 & 0.02390 & 0.06227 \\
+110 & 0.01434 & 0.02289 & 0.02519 & 0.06401 \\
+120 & 0.01398 & 0.02369 & 0.02466 & 0.06299 \\
+130 & \textbf{0.01461} & \textbf{0.02469} & \textbf{0.02531} & 0.06367 \\
+140 & 0.01383 & 0.02338 & 0.02381 & 0.06118 \\
+150 & 0.01253 & 0.01992 & 0.02307 & 0.06114 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.88\linewidth,
+    height=6cm,
+    xlabel={Epoch},
+    ylabel={NDCG},
+    xmin=10, xmax=150,
+    ymin=0.005, ymax=0.027,
+    xtick={10,30,50,70,90,110,130,150},
+    ymajorgrids=true,
+    grid style={gray!20},
+    legend pos=north west,
+]
+\addplot+[mark=*, thick] coordinates {
+    (10,0.00632) (20,0.00763) (30,0.00778) (40,0.00817) (50,0.01031)
+    (60,0.01055) (70,0.01060) (80,0.01191) (90,0.01244) (100,0.01306)
+    (110,0.01434) (120,0.01398) (130,0.01461) (140,0.01383) (150,0.01253)
+};
+\addlegendentry{\(\ndcg@20\)}
+\addplot+[mark=square*, thick] coordinates {
+    (10,0.01194) (20,0.01457) (30,0.01477) (40,0.01578) (50,0.01886)
+    (60,0.02046) (70,0.02072) (80,0.02202) (90,0.02311) (100,0.02390)
+    (110,0.02519) (120,0.02466) (130,0.02531) (140,0.02381) (150,0.02307)
+};
+\addlegendentry{\(\ndcg@100\)}
+\end{axis}
+\end{tikzpicture}
+\caption{Yambda likes: изменение качества TIGER Hash по checkpoint-ам.}
+\label{fig:yambda-likes-curve}
+\end{figure}
+
+\textbf{Вывод.} Переход с listens на likes и last-7-days split не дал резкого скачка до уровня transformer notebook, но сделал динамику обучения более читаемой. Качество растет почти монотонно до 100--130 эпох, а затем начинает проседать: лучший checkpoint -- epoch 130, где \(\ndcg@20=0.01461\), \(\recall@20=0.02469\), \(\ndcg@100=0.02531\). Финальный epoch 150 хуже лучшего checkpoint, поэтому для отчета и дальнейших сравнений надо использовать checkpoint selection, а не последний state. Одновременно coverage@100 растет с 0.007 на epoch 10 до 0.439 на epoch 150: поздние эпохи делают рекомендации разнообразнее, но после epoch 130 это уже покупается потерей ранжирующего качества.
+
+По сравнению с Yambda listens top50k новый likes split сложнее интерпретировать напрямую: здесь multi-target test и другой тип позитивного сигнала. Тем не менее Hash TIGER на likes split уже превосходит старый listens full50M по \(\ndcg@20\) и примерно сопоставим с top50k listens по \(\recall@20\). Это подтверждает, что preprocessing и выбор implicit feedback сигнала являются частью экспериментальной постановки, а не второстепенной деталью.
+
+\subsection{Semantic ID ablations на Amazon}
+
+Таблица~\ref{tab:amazon-ablation} содержит результаты из train logs после завершения всех Amazon ablation-запусков. Финальный post-hoc eval job еще не завершен, поэтому эти числа следует считать preliminary, но все девять комбинаций dataset/id scheme уже обучены.
+
+\begin{table}[h]
+\centering
+\caption{Amazon ablations, preliminary final test metrics from logs.}
+\label{tab:amazon-ablation}
+\begin{tabular}{llrr}
+\toprule
+Датасет & ID scheme & \(\ndcg@20\) & \(\recall@20\) \\
+\midrule
+Beauty & Random & 0.01892 & 0.04114 \\
+Beauty & Content-LSH & 0.04226 & 0.10061 \\
+Beauty & RQ-KMeans & 0.02121 & 0.04709 \\
+Sports & Random & 0.01647 & 0.03860 \\
+Sports & Content-LSH & 0.01737 & 0.04239 \\
+Sports & RQ-KMeans & 0.01426 & 0.03466 \\
+Toys & Random & 0.01104 & 0.02308 \\
+Toys & Content-LSH & 0.02332 & 0.05275 \\
+Toys & RQ-KMeans & 0.01778 & 0.03931 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Предварительный вывод.} Структура id действительно влияет на качество. Random IDs в среднем хуже structured schemes. На Beauty неожиданно сильный результат показывает простая Content-LSH схема; на Toys Content-LSH тоже заметно сильнее Random и RQ-KMeans, хотя все еще уступает SASRec и основному RQ-VAE запуску по \(\ndcg@20\). На Sports все ablation-варианты пока уступают RQ-VAE. RQ-KMeans не дает стабильного выигрыша: на Yambda listens он улучшал \(\recall@20\), но на Amazon чаще проигрывает Content-LSH, что указывает на чувствительность residual clustering к домену и embedding space.
+
+\subsection{Diagnostic experiment: utilization semantic-id codebooks}
+
+Дополнительно был проведен быстрый diagnostic experiment для проверки гипотезы о плохой утилизации semantic-id codebooks. Мотивация следующая: если один из codebook-ов почти не используется или большая доля айтемов попадает в один и тот же prefix bucket, то генеративная модель фактически не использует весь дискретный ``язык'' item ids. Это может объяснять, почему разные схемы semantic ids ведут себя нестабильно: часть codebook-ов становится не семантической, а технической collision-resolution компонентой.
+
+Мы посчитали две группы метрик. Первая группа анализирует сам catalog index: сколько токенов из 256 используется в каждом codebook, нормированную энтропию распределения токенов, effective number of tokens \(\exp(H)\), долю самого частого токена и Gini. Вторая группа повторяет тот же анализ по top-100 рекомендациям уже обученного checkpoint: это показывает, не сужает ли сама модель распределение кодов еще сильнее, чем исходный index. Для быстрого сравнения использованы Yambda likes Hash checkpoint epoch 130 и Beauty TIGER RQ-VAE final checkpoint; дополнительно sanity-check сделан для RQ-KMeans indices.
+
+\begin{table}[h]
+\centering
+\caption{Semantic-id codebook utilization, catalog index и top-100 predictions.}
+\label{tab:sid-utilization}
+\small
+\begin{tabular}{lllrrrr}
+\toprule
+Dataset / scheme & Source & Codebook & Unique & Entropy norm. & Effective tokens & Top-1 mass \\
+\midrule
+Yambda Hash & catalog & cb0 & 256 & 0.999 & 255.0 & 0.005 \\
+Yambda Hash & catalog & cb1 & 256 & 0.999 & 254.9 & 0.005 \\
+Yambda Hash & catalog & cb2 & 256 & 0.999 & 255.0 & 0.005 \\
+Yambda Hash & catalog & cb3 & 2 & 0.001 & 1.0 & 0.999 \\
+Yambda Hash & top-100 & cb0 & 256 & 0.977 & 224.8 & 0.012 \\
+Yambda Hash & top-100 & cb1 & 256 & 0.986 & 236.4 & 0.011 \\
+Yambda Hash & top-100 & cb2 & 256 & 0.988 & 239.6 & 0.008 \\
+Yambda Hash & top-100 & cb3 & 2 & 0.001 & 1.0 & 0.999 \\
+Beauty RQ-VAE & catalog & cb0 & 256 & 0.967 & 212.8 & 0.013 \\
+Beauty RQ-VAE & catalog & cb1 & 256 & 0.938 & 181.8 & 0.022 \\
+Beauty RQ-VAE & catalog & cb2 & 256 & 0.933 & 176.9 & 0.021 \\
+Beauty RQ-VAE & catalog & cb3 & 256 & 0.998 & 253.7 & 0.005 \\
+Beauty RQ-VAE & top-100 & cb0 & 252 & 0.941 & 184.7 & 0.022 \\
+Beauty RQ-VAE & top-100 & cb1 & 255 & 0.917 & 161.5 & 0.029 \\
+Beauty RQ-VAE & top-100 & cb2 & 256 & 0.922 & 165.7 & 0.025 \\
+Beauty RQ-VAE & top-100 & cb3 & 256 & 0.989 & 240.5 & 0.010 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{Additional index-only sanity check for RQ-KMeans utilization.}
+\label{tab:sid-utilization-rqkmeans}
+\small
+\begin{tabular}{llrrrr}
+\toprule
+Dataset / scheme & Codebook & Unique & Entropy norm. & Effective tokens & Top-1 mass \\
+\midrule
+Yambda RQ-KMeans & cb0 & 256 & 0.992 & 244.4 & 0.010 \\
+Yambda RQ-KMeans & cb1 & 256 & 0.981 & 230.4 & 0.014 \\
+Yambda RQ-KMeans & cb2 & 256 & 0.965 & 210.4 & 0.018 \\
+Yambda RQ-KMeans & cb3 & 35 & 0.107 & 1.8 & 0.856 \\
+Beauty RQ-KMeans & cb0 & 256 & 0.801 & 85.1 & 0.064 \\
+Beauty RQ-KMeans & cb1 & 256 & 0.747 & 62.8 & 0.067 \\
+Beauty RQ-KMeans & cb2 & 256 & 0.674 & 42.1 & 0.099 \\
+Beauty RQ-KMeans & cb3 & 256 & 0.998 & 252.8 & 0.006 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Вывод.} На Yambda Hash первые три codebook-а используются почти идеально равномерно, но четвертый codebook практически схлопнут: всего 2 токена из 256, причем самый частый токен занимает 99.9\% айтемов и рекомендаций. Это не баг обучения, а следствие конструкции Hash ID: первые три токена задают hash-prefix, а четвертый токен является collision id. Значит, модель фактически учится на трех информативных токенах, а не на четырех равноправных semantic codebooks.
+
+Для Beauty RQ-VAE ситуация лучше: все четыре codebook-а используют почти весь vocabulary. Однако cb1/cb2 имеют более низкую энтропию, и top-100 рекомендации дополнительно концентрируются вокруг меньшего effective number of tokens. RQ-KMeans sanity check показывает похожую проблему другим образом: на Yambda последний codebook использует только 35 токенов, а на Beauty первые residual codebook-и имеют low effective tokens. Это подтверждает замечание о возможной плохой утилизации RQ/codebook таблиц и дает отдельный diagnostic criterion для будущих экспериментов: сравнивать модели нужно не только по \(\ndcg\), но и по entropy/effective-token utilization semantic ids.
+
+\subsection{Inference-only experiments: popularity, beam, invalid ids и temperature}
+
+Эти эксперименты не требуют переобучения модели: мы используем уже обученные TIGER checkpoints и меняем только процедуру декодирования или post-processing. Для всех датасетов посчитаны popularity baseline, relaxed beam search с последующей фильтрацией невалидных/посещенных/дублирующихся item ids, а также stochastic decoding при разных temperature. Полные результаты сохранены в \texttt{results/inference\_experiments\_*}; ниже приведены наиболее показательные test-срезы.
+
+\begin{table}[h]
+\centering
+\caption{Popularity baseline, test metrics.}
+\label{tab:popularity}
+\begin{tabular}{lrrr}
+\toprule
+Датасет & \(\ndcg@20\) & \(\recall@20\) & Coverage@20 \\
+\midrule
+Beauty & 0.01001 & 0.02468 & 0.00223 \\
+Sports & 0.01004 & 0.02365 & 0.00196 \\
+Toys & 0.00758 & 0.01757 & 0.00226 \\
+Yambda top50k & 0.01101 & 0.02480 & 0.00120 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Интуиция.} Popularity baseline слабее обученных моделей, но не является нулевой линией: на Yambda он почти достигает TIGER Hash по \(\ndcg@20\). Это говорит о сильной popularity bias в данных и о том, что сравнение с popularity обязательно нужно держать в финальном отчете.
+
+\begin{table}[h]
+\centering
+\caption{Relaxed beam search: влияние beam size и filtering на test metrics.}
+\label{tab:beam-filtering}
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Датасет & Beam & Raw \(\ndcg@20\) & Filtered \(\ndcg@20\) & Filtered \(\recall@20\) & Invalid \% & Visited \% \\
+\midrule
+Beauty & 20 & 0.02864 & 0.03161 & 0.06886 & 0.051 & 4.181 \\
+Beauty & 100 & 0.02953 & 0.03252 & 0.07249 & 0.033 & 4.380 \\
+Sports & 20 & 0.01900 & 0.01961 & 0.04478 & 0.008 & 2.661 \\
+Sports & 100 & 0.02055 & 0.02125 & 0.05096 & 0.006 & 3.018 \\
+Toys & 20 & 0.02297 & 0.02550 & 0.05291 & 0.060 & 3.957 \\
+Toys & 100 & 0.02387 & 0.02643 & 0.05620 & 0.047 & 4.142 \\
+Yambda & 20 & 0.01814 & 0.00920 & 0.01927 & 0.058 & 6.383 \\
+Yambda & 100 & 0.02101 & 0.01133 & 0.02494 & 0.039 & 7.102 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Интуиция.} Невалидные semantic ids почти не являются основной проблемой для beam search: их доля меньше \(0.1\%\). Куда важнее visited-item filtering: модель часто генерирует айтемы из истории пользователя, особенно на Yambda. На Amazon filtering улучшает качество, потому что удаляет уже просмотренные айтемы и освобождает место новым кандидатам. На Yambda raw \(\ndcg@20\) выше filtered, но это в значительной степени артефакт: raw ranking засчитывает последовательности до строгой фильтрации, а после удаления visited/invalid кандидатов список становится короче и качество падает. Это показывает, что для больших и более повторяющихся логов post-processing является частью модели, а не технической мелочью.
+
+\begin{table}[h]
+\centering
+\caption{Unconstrained temperature decoding, test metrics.}
+\label{tab:temperature}
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Датасет & Temp. & Raw \(\ndcg@20\) & Filtered \(\ndcg@20\) & Invalid \% & Duplicate \% & Coverage@20 \\
+\midrule
+Beauty & 0.7 & 0.01704 & 0.01937 & 0.668 & 16.681 & 0.88794 \\
+Beauty & 1.3 & 0.01404 & 0.01575 & 8.339 & 4.910 & 0.97075 \\
+Sports & 0.7 & 0.00879 & 0.00914 & 0.764 & 6.835 & 0.80569 \\
+Sports & 1.3 & 0.00485 & 0.00518 & 11.113 & 1.417 & 0.94367 \\
+Toys & 0.7 & 0.01372 & 0.01547 & 0.778 & 15.383 & 0.88846 \\
+Toys & 1.3 & 0.01097 & 0.01227 & 8.336 & 4.179 & 0.96754 \\
+Yambda & 0.7 & 0.00769 & 0.00370 & 0.634 & 6.276 & 0.14648 \\
+Yambda & 1.3 & 0.00467 & 0.00187 & 6.702 & 2.014 & 0.20278 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Интуиция.} Temperature decoding дает ожидаемый trade-off: при росте temperature рекомендации становятся разнообразнее и покрывают большую часть каталога, но качество падает. Одновременно растет invalid-id rate: модель чаще выходит за manifold валидных semantic ids. При низкой temperature больше дублей, потому что генерация концентрируется вокруг небольшого числа вероятных кодов. Поэтому temperature полезен как инструмент diversity, но без constrained decoding и filtering он быстро ломает точность.
+
+\subsection{Текущий статус вычислений}
+
+На момент подготовки отчета выполняется одна training job:
+
+\begin{itemize}
+    \item \texttt{192550 yh\_ids}: Yambda likes last-7-days ablations для Random, Content-LSH и RQ-KMeans semantic ids. Random завершен, Content-LSH выполняется, затем остается RQ-KMeans и автоматический eval.
+\end{itemize}
+
+Также в очереди стоят eval jobs:
+
+\begin{itemize}
+    \item \texttt{191409 eval\_ckpts}: пересчет метрик после Amazon ablations.
+    \item \texttt{191913 eval\_ckpts}: финальный пересчет метрик после Amazon и Yambda ablations.
+\end{itemize}
+
+\section{Итоговые выводы}
+
+На текущем этапе подтверждается, что generative retrieval может быть конкурентоспособен с классическим sequential recommender: TIGER выигрывает у SASRec на Beauty, Sports и Yambda top50k. При этом результаты сильно зависят от способа построения semantic id. Random IDs обычно ухудшают качество, что говорит в пользу структурированных item ids. Однако простые hashing/LSH схемы иногда оказываются неожиданно сильными, особенно на Beauty и Toys, поэтому центральная гипотеза статьи требует аккуратной проверки: возможно, часть выигрыша дает не именно RQ-VAE, а сам факт компактной генеративной токенизации айтемов.
+
+Перенос на Yambda показывает более сложную картину. На top50k split TIGER Hash превосходит SASRec, но на full50M exact retrieval качество ниже, что указывает на трудности масштабирования generative retrieval на большой каталог. Новый likes split показывает, что качество preprocessing и выбор implicit feedback сигнала напрямую меняют выводы: лучший Hash checkpoint находится около epoch 130, а дальнейшее обучение повышает coverage ценой падения \(\ndcg\). Inference-only эксперименты дополнительно показывают, что constrained decoding является критически важным компонентом TIGER: без него temperature sampling повышает diversity, но резко увеличивает число невалидных semantic ids и снижает accuracy. Окончательные выводы по Yambda likes semantic-id ablations будут сделаны после завершения job \texttt{192550}.
+
+\end{document}

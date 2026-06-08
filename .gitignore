@@ -1,0 +1,32 @@
+# Heavy artifacts
+data/
+checkpoints/
+_downloads/
+
+# Local Python/runtime state
+.pyuser/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.so
+
+# SLURM local reruns
+slurm-*.out
+
+# LaTeX build products
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.toc
+*.xdv
+*.synctex.gz
+
+# macOS
+.DS_Store
+
+# Editor
+.idea/
+.vscode/

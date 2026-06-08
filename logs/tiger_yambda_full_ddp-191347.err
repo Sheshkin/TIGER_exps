@@ -1,0 +1,1127 @@
+[2026-06-07 13:43:05] [DEBUG]: DDP config:
+{
+  "experiment_name": "tiger_yambda_hash_full50m_ddp",
+  "dataset": {
+    "data_dir": "../data/Yambda/full50m_time_hash",
+    "index_json_path": "../data/Yambda/full50m_time_hash/index_hash.json",
+    "num_codebooks": 4,
+    "max_sequence_length": 20
+  },
+  "dataloader": {
+    "train_batch_size": 256,
+    "validation_batch_size": 128,
+    "num_workers": 4
+  },
+  "model": {
+    "embedding_dim": 128,
+    "codebook_size": 256,
+    "num_positions": 20,
+    "user_ids_count": 2000,
+    "num_heads": 6,
+    "num_encoder_layers": 4,
+    "num_decoder_layers": 4,
+    "dim_feedforward": 1024,
+    "d_kv": 64,
+    "dropout": 0.1,
+    "activation": "relu",
+    "num_beams": 100,
+    "top_k": 20,
+    "layer_norm_eps": 1e-06,
+    "initializer_range": 0.02
+  },
+  "optimizer": {
+    "lr": 0.0003
+  },
+  "train": {
+    "max_epochs": 50,
+    "save_every_steps": 1000,
+    "validate_every_steps": 5000,
+    "validation_batches": 100
+  }
+}
+[2026-06-07 13:43:05] [DEBUG]: World size: 8
+[2026-06-07 13:43:07] [DEBUG]: Resumed from ../checkpoints/tiger_yambda_hash_full50m_ddp_final_state.pth: step=17757 epoch=1 best_validation_loss=3.2650399208068848
+[2026-06-07 13:43:12] [DEBUG]: Train samples: 36,367,289
+[2026-06-07 13:43:12] [DEBUG]: Validation users: 7,809
+[2026-06-07 13:43:12] [DEBUG]: Start DDP training
+[2026-06-07 13:43:28] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 13:44:12] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 13:44:55] [DEBUG]: step=20000 validation_loss=3.238833 best=3.265040
+[2026-06-07 13:44:55] [DEBUG]: Saved best checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_best_state.pth
+[2026-06-07 13:44:55] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 13:45:39] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 13:46:23] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 13:47:06] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 13:47:50] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 13:48:33] [DEBUG]: step=25000 validation_loss=3.209715 best=3.238833
+[2026-06-07 13:48:33] [DEBUG]: Saved best checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_best_state.pth
+[2026-06-07 13:48:34] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 13:49:17] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 13:50:01] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 13:50:44] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 13:51:28] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 13:52:11] [DEBUG]: step=30000 validation_loss=3.197291 best=3.209715
+[2026-06-07 13:52:11] [DEBUG]: Saved best checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_best_state.pth
+[2026-06-07 13:52:12] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 13:52:55] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 13:53:39] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 13:54:22] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 13:55:06] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 13:55:49] [DEBUG]: step=35000 validation_loss=3.178263 best=3.197291
+[2026-06-07 13:55:49] [DEBUG]: Saved best checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_best_state.pth
+[2026-06-07 13:55:50] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 13:56:37] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 13:57:20] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 13:58:04] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 13:58:47] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 13:59:30] [DEBUG]: step=40000 validation_loss=3.162351 best=3.178263
+[2026-06-07 13:59:30] [DEBUG]: Saved best checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_best_state.pth
+[2026-06-07 13:59:30] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 14:00:13] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 14:00:57] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 14:01:39] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 14:02:22] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 14:03:05] [DEBUG]: step=45000 validation_loss=3.052921 best=3.162351
+[2026-06-07 14:03:06] [DEBUG]: Saved best checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_best_state.pth
+[2026-06-07 14:03:06] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 14:03:49] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 14:04:32] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 14:05:15] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 14:05:58] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 14:06:41] [DEBUG]: step=50000 validation_loss=3.004579 best=3.052921
+[2026-06-07 14:06:41] [DEBUG]: Saved best checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_best_state.pth
+[2026-06-07 14:06:41] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 14:07:24] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 14:08:07] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 14:08:50] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 14:09:37] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 14:10:20] [DEBUG]: step=55000 validation_loss=2.969775 best=3.004579
+[2026-06-07 14:10:20] [DEBUG]: Saved best checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_best_state.pth
+[2026-06-07 14:10:20] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 14:11:04] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 14:11:47] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 14:12:30] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 14:13:14] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 14:13:57] [DEBUG]: step=60000 validation_loss=2.962569 best=2.969775
+[2026-06-07 14:13:57] [DEBUG]: Saved best checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_best_state.pth
+[2026-06-07 14:13:57] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 14:14:40] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 14:15:24] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 14:16:08] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 14:16:52] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 14:17:35] [DEBUG]: step=65000 validation_loss=2.952235 best=2.962569
+[2026-06-07 14:17:35] [DEBUG]: Saved best checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_best_state.pth
+[2026-06-07 14:17:36] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 14:18:19] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 14:19:02] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 14:19:45] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 14:20:27] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 14:21:09] [DEBUG]: step=70000 validation_loss=2.952283 best=2.952235
+[2026-06-07 14:21:10] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 14:21:52] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 14:22:38] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 14:23:20] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 14:24:03] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 14:24:45] [DEBUG]: step=75000 validation_loss=2.940153 best=2.952235
+[2026-06-07 14:24:45] [DEBUG]: Saved best checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_best_state.pth
+[2026-06-07 14:24:45] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 14:25:27] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 14:26:10] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 14:26:52] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 14:27:34] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 14:28:16] [DEBUG]: step=80000 validation_loss=2.937975 best=2.940153
+[2026-06-07 14:28:17] [DEBUG]: Saved best checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_best_state.pth
+[2026-06-07 14:28:17] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 14:28:59] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 14:29:42] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 14:30:24] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 14:31:07] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 14:31:50] [DEBUG]: step=85000 validation_loss=2.929327 best=2.937975
+[2026-06-07 14:31:50] [DEBUG]: Saved best checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_best_state.pth
+[2026-06-07 14:31:50] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 14:32:33] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 14:33:16] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 14:33:59] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 14:34:45] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 14:35:28] [DEBUG]: step=90000 validation_loss=2.926204 best=2.929327
+[2026-06-07 14:35:28] [DEBUG]: Saved best checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_best_state.pth
+[2026-06-07 14:35:28] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 14:36:11] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 14:36:54] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 14:37:37] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 14:38:20] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 14:39:02] [DEBUG]: step=95000 validation_loss=2.918617 best=2.926204
+[2026-06-07 14:39:03] [DEBUG]: Saved best checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_best_state.pth
+[2026-06-07 14:39:03] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 14:39:45] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 14:40:28] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 14:41:11] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 14:41:54] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 14:42:36] [DEBUG]: step=100000 validation_loss=2.922709 best=2.918617
+[2026-06-07 14:42:37] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 14:43:19] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 14:44:03] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 14:44:45] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 14:45:28] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 14:46:11] [DEBUG]: step=105000 validation_loss=2.915627 best=2.918617
+[2026-06-07 14:46:11] [DEBUG]: Saved best checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_best_state.pth
+[2026-06-07 14:46:11] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 14:46:54] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 14:47:40] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 14:48:23] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 14:49:05] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 14:49:48] [DEBUG]: step=110000 validation_loss=2.913216 best=2.915627
+[2026-06-07 14:49:48] [DEBUG]: Saved best checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_best_state.pth
+[2026-06-07 14:49:48] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 14:50:31] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 14:51:13] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 14:51:56] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 14:52:38] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 14:53:20] [DEBUG]: step=115000 validation_loss=2.903363 best=2.913216
+[2026-06-07 14:53:21] [DEBUG]: Saved best checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_best_state.pth
+[2026-06-07 14:53:21] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 14:54:03] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 14:54:46] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 14:55:28] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 14:56:11] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 14:56:53] [DEBUG]: step=120000 validation_loss=2.910644 best=2.903363
+[2026-06-07 14:56:54] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 14:57:36] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 14:58:18] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 14:59:01] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 14:59:43] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 15:00:29] [DEBUG]: step=125000 validation_loss=2.913686 best=2.903363
+[2026-06-07 15:00:29] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 15:01:12] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 15:01:55] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 15:02:37] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 15:03:19] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 15:04:01] [DEBUG]: step=130000 validation_loss=2.900389 best=2.903363
+[2026-06-07 15:04:02] [DEBUG]: Saved best checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_best_state.pth
+[2026-06-07 15:04:02] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 15:04:44] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 15:05:26] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 15:06:09] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 15:06:51] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 15:07:34] [DEBUG]: step=135000 validation_loss=2.909780 best=2.900389
+[2026-06-07 15:07:34] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 15:08:17] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 15:08:59] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 15:09:42] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 15:10:24] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 15:11:07] [DEBUG]: step=140000 validation_loss=2.908867 best=2.900389
+[2026-06-07 15:11:07] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 15:11:50] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 15:12:32] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 15:13:18] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 15:14:00] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 15:14:42] [DEBUG]: step=145000 validation_loss=2.909939 best=2.900389
+[2026-06-07 15:14:42] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 15:15:25] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 15:16:07] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 15:16:50] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 15:17:32] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 15:18:14] [DEBUG]: step=150000 validation_loss=2.905826 best=2.900389
+[2026-06-07 15:18:14] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 15:18:57] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 15:19:40] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 15:20:22] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 15:21:05] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 15:21:47] [DEBUG]: step=155000 validation_loss=2.912546 best=2.900389
+[2026-06-07 15:21:47] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 15:22:30] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 15:23:12] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 15:23:55] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 15:24:37] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 15:25:23] [DEBUG]: step=160000 validation_loss=2.905319 best=2.900389
+[2026-06-07 15:25:24] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 15:26:06] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 15:26:49] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 15:27:32] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 15:28:14] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 15:28:56] [DEBUG]: step=165000 validation_loss=2.893570 best=2.900389
+[2026-06-07 15:28:56] [DEBUG]: Saved best checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_best_state.pth
+[2026-06-07 15:28:56] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 15:29:39] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 15:30:21] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 15:31:03] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 15:31:46] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 15:32:28] [DEBUG]: step=170000 validation_loss=2.897329 best=2.893570
+[2026-06-07 15:32:28] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 15:33:11] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 15:33:53] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 15:34:35] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 15:35:18] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 15:36:00] [DEBUG]: step=175000 validation_loss=2.898267 best=2.893570
+[2026-06-07 15:36:00] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 15:36:43] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 15:37:25] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 15:38:11] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 15:38:54] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 15:39:36] [DEBUG]: step=180000 validation_loss=2.894315 best=2.893570
+[2026-06-07 15:39:36] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 15:40:19] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 15:41:02] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 15:41:44] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 15:42:27] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 15:43:09] [DEBUG]: step=185000 validation_loss=2.889297 best=2.893570
+[2026-06-07 15:43:09] [DEBUG]: Saved best checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_best_state.pth
+[2026-06-07 15:43:09] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 15:43:52] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 15:44:34] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 15:45:17] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 15:45:59] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 15:46:41] [DEBUG]: step=190000 validation_loss=2.892620 best=2.889297
+[2026-06-07 15:46:41] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 15:47:23] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 15:48:05] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 15:48:47] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 15:49:30] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 15:50:12] [DEBUG]: step=195000 validation_loss=2.901398 best=2.889297
+[2026-06-07 15:50:12] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 15:50:58] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 15:51:41] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 15:52:23] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 15:53:06] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 15:53:49] [DEBUG]: step=200000 validation_loss=2.890513 best=2.889297
+[2026-06-07 15:53:49] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 15:54:32] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 15:55:15] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 15:55:58] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 15:56:40] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 15:57:23] [DEBUG]: step=205000 validation_loss=2.885541 best=2.889297
+[2026-06-07 15:57:23] [DEBUG]: Saved best checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_best_state.pth
+[2026-06-07 15:57:23] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 15:58:06] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 15:58:48] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 15:59:30] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 16:00:13] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 16:00:55] [DEBUG]: step=210000 validation_loss=2.883207 best=2.885541
+[2026-06-07 16:00:55] [DEBUG]: Saved best checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_best_state.pth
+[2026-06-07 16:00:55] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 16:01:38] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 16:02:20] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 16:03:03] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 16:03:49] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 16:04:32] [DEBUG]: step=215000 validation_loss=2.895770 best=2.883207
+[2026-06-07 16:04:32] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 16:05:14] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 16:05:57] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 16:06:39] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 16:07:22] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 16:08:04] [DEBUG]: step=220000 validation_loss=2.884880 best=2.883207
+[2026-06-07 16:08:04] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 16:08:47] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 16:09:29] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 16:10:12] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 16:10:54] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 16:11:36] [DEBUG]: step=225000 validation_loss=2.896096 best=2.883207
+[2026-06-07 16:11:37] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 16:12:19] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 16:13:01] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 16:13:44] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 16:14:26] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 16:15:08] [DEBUG]: step=230000 validation_loss=2.887431 best=2.883207
+[2026-06-07 16:15:09] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 16:15:54] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 16:16:37] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 16:17:19] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 16:18:02] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 16:18:45] [DEBUG]: step=235000 validation_loss=2.888572 best=2.883207
+[2026-06-07 16:18:45] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 16:19:28] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 16:20:10] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 16:20:52] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 16:21:35] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 16:22:17] [DEBUG]: step=240000 validation_loss=2.890333 best=2.883207
+[2026-06-07 16:22:17] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 16:22:59] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 16:23:42] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 16:24:24] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 16:25:06] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 16:25:48] [DEBUG]: step=245000 validation_loss=2.893624 best=2.883207
+[2026-06-07 16:25:48] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 16:26:30] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 16:27:12] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 16:27:55] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 16:28:41] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 16:29:23] [DEBUG]: step=250000 validation_loss=2.894228 best=2.883207
+[2026-06-07 16:29:23] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 16:30:06] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 16:30:49] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 16:31:31] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 16:32:14] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 16:32:56] [DEBUG]: step=255000 validation_loss=2.891882 best=2.883207
+[2026-06-07 16:32:56] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 16:33:39] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 16:34:21] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 16:35:04] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 16:35:46] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 16:36:28] [DEBUG]: step=260000 validation_loss=2.883420 best=2.883207
+[2026-06-07 16:36:28] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 16:37:11] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 16:37:53] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 16:38:36] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 16:39:18] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 16:40:01] [DEBUG]: step=265000 validation_loss=2.881937 best=2.883207
+[2026-06-07 16:40:01] [DEBUG]: Saved best checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_best_state.pth
+[2026-06-07 16:40:01] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 16:40:44] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 16:41:30] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 16:42:12] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 16:42:55] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 16:43:38] [DEBUG]: step=270000 validation_loss=2.884241 best=2.881937
+[2026-06-07 16:43:38] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 16:44:20] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 16:45:03] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 16:45:45] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 16:46:27] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 16:47:09] [DEBUG]: step=275000 validation_loss=2.894285 best=2.881937
+[2026-06-07 16:47:10] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 16:47:52] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 16:48:34] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 16:49:16] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 16:49:59] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 16:50:41] [DEBUG]: step=280000 validation_loss=2.877312 best=2.881937
+[2026-06-07 16:50:42] [DEBUG]: Saved best checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_best_state.pth
+[2026-06-07 16:50:42] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 16:51:24] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 16:52:07] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 16:52:49] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 16:53:31] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 16:54:17] [DEBUG]: step=285000 validation_loss=2.892616 best=2.877312
+[2026-06-07 16:54:18] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 16:55:00] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 16:55:43] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 16:56:26] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 16:57:08] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 16:57:51] [DEBUG]: step=290000 validation_loss=2.881924 best=2.877312
+[2026-06-07 16:57:51] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 16:58:34] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 16:59:17] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 17:00:00] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 17:00:42] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 17:01:25] [DEBUG]: step=295000 validation_loss=2.888165 best=2.877312
+[2026-06-07 17:01:25] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 17:02:08] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 17:02:50] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 17:03:33] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 17:04:16] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 17:04:58] [DEBUG]: step=300000 validation_loss=2.882284 best=2.877312
+[2026-06-07 17:04:58] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 17:05:41] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 17:06:27] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 17:07:09] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 17:07:51] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 17:08:33] [DEBUG]: step=305000 validation_loss=2.884270 best=2.877312
+[2026-06-07 17:08:33] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 17:09:15] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 17:09:58] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 17:10:40] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 17:11:23] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 17:12:05] [DEBUG]: step=310000 validation_loss=2.884535 best=2.877312
+[2026-06-07 17:12:05] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 17:12:48] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 17:13:31] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 17:14:13] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 17:14:56] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 17:15:38] [DEBUG]: step=315000 validation_loss=2.878459 best=2.877312
+[2026-06-07 17:15:38] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 17:16:21] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 17:17:04] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 17:17:46] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 17:18:29] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 17:19:15] [DEBUG]: step=320000 validation_loss=2.876502 best=2.877312
+[2026-06-07 17:19:15] [DEBUG]: Saved best checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_best_state.pth
+[2026-06-07 17:19:15] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 17:19:58] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 17:20:40] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 17:21:23] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 17:22:05] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 17:22:48] [DEBUG]: step=325000 validation_loss=2.888670 best=2.876502
+[2026-06-07 17:22:48] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 17:23:31] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 17:24:13] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 17:24:56] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 17:25:39] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 17:26:21] [DEBUG]: step=330000 validation_loss=2.876987 best=2.876502
+[2026-06-07 17:26:21] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 17:27:04] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 17:27:47] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 17:28:30] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 17:29:12] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 17:29:55] [DEBUG]: step=335000 validation_loss=2.876943 best=2.876502
+[2026-06-07 17:29:55] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 17:30:38] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 17:31:20] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 17:32:05] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 17:32:47] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 17:33:30] [DEBUG]: step=340000 validation_loss=2.877295 best=2.876502
+[2026-06-07 17:33:30] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 17:34:12] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 17:34:55] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 17:35:37] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 17:36:19] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 17:37:01] [DEBUG]: step=345000 validation_loss=2.878128 best=2.876502
+[2026-06-07 17:37:02] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 17:37:44] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 17:38:26] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 17:39:09] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 17:39:51] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 17:40:33] [DEBUG]: step=350000 validation_loss=2.877761 best=2.876502
+[2026-06-07 17:40:33] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 17:41:16] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 17:41:59] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 17:42:41] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 17:43:23] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 17:44:06] [DEBUG]: step=355000 validation_loss=2.872553 best=2.876502
+[2026-06-07 17:44:06] [DEBUG]: Saved best checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_best_state.pth
+[2026-06-07 17:44:06] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 17:44:52] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 17:45:35] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 17:46:17] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 17:47:00] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 17:47:42] [DEBUG]: step=360000 validation_loss=2.876509 best=2.872553
+[2026-06-07 17:47:42] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 17:48:25] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 17:49:07] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 17:49:50] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 17:50:32] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 17:51:14] [DEBUG]: step=365000 validation_loss=2.880605 best=2.872553
+[2026-06-07 17:51:14] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 17:51:57] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 17:52:40] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 17:53:22] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 17:54:05] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 17:54:47] [DEBUG]: step=370000 validation_loss=2.876250 best=2.872553
+[2026-06-07 17:54:47] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 17:55:30] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 17:56:13] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 17:56:59] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 17:57:41] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 17:58:24] [DEBUG]: step=375000 validation_loss=2.882731 best=2.872553
+[2026-06-07 17:58:24] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 17:59:07] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 17:59:49] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 18:00:32] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 18:01:15] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 18:01:58] [DEBUG]: step=380000 validation_loss=2.879329 best=2.872553
+[2026-06-07 18:01:58] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 18:02:41] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 18:03:24] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 18:04:06] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 18:04:49] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 18:05:31] [DEBUG]: step=385000 validation_loss=2.871340 best=2.872553
+[2026-06-07 18:05:32] [DEBUG]: Saved best checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_best_state.pth
+[2026-06-07 18:05:32] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 18:06:14] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 18:06:57] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 18:07:40] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 18:08:22] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 18:09:05] [DEBUG]: step=390000 validation_loss=2.870551 best=2.871340
+[2026-06-07 18:09:05] [DEBUG]: Saved best checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_best_state.pth
+[2026-06-07 18:09:05] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 18:09:52] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 18:10:34] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 18:11:16] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 18:11:59] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 18:12:42] [DEBUG]: step=395000 validation_loss=2.892829 best=2.870551
+[2026-06-07 18:12:42] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 18:13:26] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 18:14:08] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 18:14:50] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 18:15:32] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 18:16:15] [DEBUG]: step=400000 validation_loss=2.871143 best=2.870551
+[2026-06-07 18:16:15] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 18:16:58] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 18:17:40] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 18:18:22] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 18:19:05] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 18:19:48] [DEBUG]: step=405000 validation_loss=2.878055 best=2.870551
+[2026-06-07 18:19:48] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 18:20:31] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 18:21:13] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 18:21:55] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 18:22:41] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 18:23:24] [DEBUG]: step=410000 validation_loss=2.872993 best=2.870551
+[2026-06-07 18:23:24] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 18:24:07] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 18:24:50] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 18:25:33] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 18:26:16] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 18:26:58] [DEBUG]: step=415000 validation_loss=2.871993 best=2.870551
+[2026-06-07 18:26:58] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 18:27:41] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 18:28:24] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 18:29:07] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 18:29:49] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 18:30:32] [DEBUG]: step=420000 validation_loss=2.883547 best=2.870551
+[2026-06-07 18:30:32] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 18:31:15] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 18:31:57] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 18:32:40] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 18:33:22] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 18:34:05] [DEBUG]: step=425000 validation_loss=2.873898 best=2.870551
+[2026-06-07 18:34:05] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 18:34:47] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 18:35:33] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 18:36:16] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 18:36:58] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 18:37:41] [DEBUG]: step=430000 validation_loss=2.885001 best=2.870551
+[2026-06-07 18:37:41] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 18:38:24] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 18:39:06] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 18:39:49] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 18:40:31] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 18:41:13] [DEBUG]: step=435000 validation_loss=2.877310 best=2.870551
+[2026-06-07 18:41:13] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 18:41:55] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 18:42:38] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 18:43:21] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 18:44:03] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 18:44:46] [DEBUG]: step=440000 validation_loss=2.877712 best=2.870551
+[2026-06-07 18:44:46] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 18:45:28] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 18:46:11] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 18:46:54] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 18:47:39] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 18:48:22] [DEBUG]: step=445000 validation_loss=2.880022 best=2.870551
+[2026-06-07 18:48:22] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 18:49:05] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 18:49:47] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 18:50:29] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 18:51:12] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 18:51:54] [DEBUG]: step=450000 validation_loss=2.881075 best=2.870551
+[2026-06-07 18:51:54] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 18:52:37] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 18:53:19] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 18:54:01] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 18:54:43] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 18:55:25] [DEBUG]: step=455000 validation_loss=2.875798 best=2.870551
+[2026-06-07 18:55:25] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 18:56:08] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 18:56:50] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 18:57:33] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 18:58:15] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 18:58:58] [DEBUG]: step=460000 validation_loss=2.883532 best=2.870551
+[2026-06-07 18:58:58] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 18:59:40] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 19:00:26] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 19:01:09] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 19:01:51] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 19:02:33] [DEBUG]: step=465000 validation_loss=2.877082 best=2.870551
+[2026-06-07 19:02:34] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 19:03:16] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 19:03:58] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 19:04:41] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 19:05:23] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 19:06:05] [DEBUG]: step=470000 validation_loss=2.876590 best=2.870551
+[2026-06-07 19:06:05] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 19:06:47] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 19:07:29] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 19:08:12] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 19:08:54] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 19:09:36] [DEBUG]: step=475000 validation_loss=2.871430 best=2.870551
+[2026-06-07 19:09:36] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 19:10:19] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 19:11:01] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 19:11:44] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 19:12:27] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 19:13:13] [DEBUG]: step=480000 validation_loss=2.873891 best=2.870551
+[2026-06-07 19:13:13] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 19:13:56] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 19:14:39] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 19:15:21] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 19:16:04] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 19:16:46] [DEBUG]: step=485000 validation_loss=2.875112 best=2.870551
+[2026-06-07 19:16:46] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 19:17:29] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 19:18:11] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 19:18:54] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 19:19:36] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 19:20:19] [DEBUG]: step=490000 validation_loss=2.875373 best=2.870551
+[2026-06-07 19:20:19] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 19:21:02] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 19:21:45] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 19:22:28] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 19:23:10] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 19:23:53] [DEBUG]: step=495000 validation_loss=2.878499 best=2.870551
+[2026-06-07 19:23:53] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 19:24:36] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 19:25:19] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 19:26:05] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 19:26:47] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 19:27:30] [DEBUG]: step=500000 validation_loss=2.885648 best=2.870551
+[2026-06-07 19:27:30] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 19:28:12] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 19:28:55] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 19:29:37] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 19:30:20] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 19:31:02] [DEBUG]: step=505000 validation_loss=2.877617 best=2.870551
+[2026-06-07 19:31:03] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 19:31:45] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 19:32:28] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 19:33:10] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 19:33:53] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 19:34:34] [DEBUG]: step=510000 validation_loss=2.866669 best=2.870551
+[2026-06-07 19:34:35] [DEBUG]: Saved best checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_best_state.pth
+[2026-06-07 19:34:35] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 19:35:16] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 19:35:59] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 19:36:40] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 19:37:22] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 19:38:08] [DEBUG]: step=515000 validation_loss=2.873438 best=2.866669
+[2026-06-07 19:38:09] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 19:38:51] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 19:39:34] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 19:40:16] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 19:40:59] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 19:41:42] [DEBUG]: step=520000 validation_loss=2.875665 best=2.866669
+[2026-06-07 19:41:42] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 19:42:24] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 19:43:07] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 19:43:49] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 19:44:32] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 19:45:14] [DEBUG]: step=525000 validation_loss=2.873897 best=2.866669
+[2026-06-07 19:45:14] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 19:45:57] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 19:46:39] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 19:47:21] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 19:48:04] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 19:48:47] [DEBUG]: step=530000 validation_loss=2.875633 best=2.866669
+[2026-06-07 19:48:47] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 19:49:29] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 19:50:12] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 19:50:58] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 19:51:41] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 19:52:23] [DEBUG]: step=535000 validation_loss=2.873884 best=2.866669
+[2026-06-07 19:52:23] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 19:53:06] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 19:53:49] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 19:54:31] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 19:55:13] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 19:55:56] [DEBUG]: step=540000 validation_loss=2.870618 best=2.866669
+[2026-06-07 19:55:56] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 19:56:38] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 19:57:21] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 19:58:03] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 19:58:46] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 19:59:28] [DEBUG]: step=545000 validation_loss=2.880694 best=2.866669
+[2026-06-07 19:59:28] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 20:00:11] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 20:00:53] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 20:01:36] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 20:02:18] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 20:03:01] [DEBUG]: step=550000 validation_loss=2.872393 best=2.866669
+[2026-06-07 20:03:01] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 20:03:47] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 20:04:30] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 20:05:13] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 20:05:56] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 20:06:38] [DEBUG]: step=555000 validation_loss=2.869927 best=2.866669
+[2026-06-07 20:06:38] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 20:07:20] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 20:08:03] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 20:08:45] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 20:09:28] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 20:10:10] [DEBUG]: step=560000 validation_loss=2.873976 best=2.866669
+[2026-06-07 20:10:10] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 20:10:53] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 20:11:35] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 20:12:18] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 20:13:01] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 20:13:44] [DEBUG]: step=565000 validation_loss=2.866148 best=2.866669
+[2026-06-07 20:13:44] [DEBUG]: Saved best checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_best_state.pth
+[2026-06-07 20:13:44] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 20:14:26] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 20:15:09] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 20:15:51] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 20:16:36] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 20:17:18] [DEBUG]: step=570000 validation_loss=2.870167 best=2.866148
+[2026-06-07 20:17:19] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 20:18:01] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 20:18:44] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 20:19:27] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 20:20:09] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 20:20:52] [DEBUG]: step=575000 validation_loss=2.869986 best=2.866148
+[2026-06-07 20:20:52] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 20:21:34] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 20:22:16] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 20:22:58] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 20:23:40] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 20:24:21] [DEBUG]: step=580000 validation_loss=2.880213 best=2.866148
+[2026-06-07 20:24:22] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 20:25:03] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 20:25:46] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 20:26:28] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 20:27:11] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 20:27:53] [DEBUG]: step=585000 validation_loss=2.868214 best=2.866148
+[2026-06-07 20:27:54] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 20:28:39] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 20:29:21] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 20:30:04] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 20:30:47] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 20:31:30] [DEBUG]: step=590000 validation_loss=2.867742 best=2.866148
+[2026-06-07 20:31:30] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 20:32:12] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 20:32:55] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 20:33:37] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 20:34:20] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 20:35:03] [DEBUG]: step=595000 validation_loss=2.873391 best=2.866148
+[2026-06-07 20:35:03] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 20:35:46] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 20:36:29] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 20:37:12] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 20:37:54] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 20:38:37] [DEBUG]: step=600000 validation_loss=2.865879 best=2.866148
+[2026-06-07 20:38:37] [DEBUG]: Saved best checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_best_state.pth
+[2026-06-07 20:38:37] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 20:39:19] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 20:40:02] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 20:40:44] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 20:41:30] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 20:42:13] [DEBUG]: step=605000 validation_loss=2.875609 best=2.865879
+[2026-06-07 20:42:14] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 20:42:56] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 20:43:39] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 20:44:21] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 20:45:04] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 20:45:46] [DEBUG]: step=610000 validation_loss=2.883015 best=2.865879
+[2026-06-07 20:45:46] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 20:46:29] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 20:47:11] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 20:47:54] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 20:48:36] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 20:49:19] [DEBUG]: step=615000 validation_loss=2.877439 best=2.865879
+[2026-06-07 20:49:19] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 20:50:02] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 20:50:44] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 20:51:27] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 20:52:10] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 20:52:52] [DEBUG]: step=620000 validation_loss=2.869578 best=2.865879
+[2026-06-07 20:52:52] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 20:53:35] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 20:54:21] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 20:55:04] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 20:55:46] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 20:56:29] [DEBUG]: step=625000 validation_loss=2.869958 best=2.865879
+[2026-06-07 20:56:29] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 20:57:11] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 20:57:54] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 20:58:36] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 20:59:19] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 21:00:02] [DEBUG]: step=630000 validation_loss=2.869386 best=2.865879
+[2026-06-07 21:00:02] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 21:00:44] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 21:01:26] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 21:02:09] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 21:02:51] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 21:03:33] [DEBUG]: step=635000 validation_loss=2.871142 best=2.865879
+[2026-06-07 21:03:34] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 21:04:16] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 21:04:59] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 21:05:41] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 21:06:24] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 21:07:10] [DEBUG]: step=640000 validation_loss=2.880529 best=2.865879
+[2026-06-07 21:07:10] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 21:07:53] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 21:08:36] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 21:09:19] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 21:10:02] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 21:10:45] [DEBUG]: step=645000 validation_loss=2.879366 best=2.865879
+[2026-06-07 21:10:45] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 21:11:28] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 21:12:11] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 21:12:53] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 21:13:36] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 21:14:19] [DEBUG]: step=650000 validation_loss=2.869353 best=2.865879
+[2026-06-07 21:14:19] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 21:15:01] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 21:15:44] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 21:16:27] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 21:17:10] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 21:17:52] [DEBUG]: step=655000 validation_loss=2.871152 best=2.865879
+[2026-06-07 21:17:52] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 21:18:35] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 21:19:18] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 21:20:04] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 21:20:47] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 21:21:30] [DEBUG]: step=660000 validation_loss=2.870266 best=2.865879
+[2026-06-07 21:21:30] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 21:22:13] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 21:22:55] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 21:23:37] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 21:24:20] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 21:25:03] [DEBUG]: step=665000 validation_loss=2.873877 best=2.865879
+[2026-06-07 21:25:03] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 21:25:45] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 21:26:28] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 21:27:10] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 21:27:52] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 21:28:34] [DEBUG]: step=670000 validation_loss=2.869379 best=2.865879
+[2026-06-07 21:28:34] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 21:29:17] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 21:29:59] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 21:30:41] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 21:31:23] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 21:32:09] [DEBUG]: step=675000 validation_loss=2.869438 best=2.865879
+[2026-06-07 21:32:09] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 21:32:52] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 21:33:34] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 21:34:17] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 21:35:00] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 21:35:42] [DEBUG]: step=680000 validation_loss=2.868509 best=2.865879
+[2026-06-07 21:35:42] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 21:36:25] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 21:37:07] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 21:37:50] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 21:38:32] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 21:39:15] [DEBUG]: step=685000 validation_loss=2.874689 best=2.865879
+[2026-06-07 21:39:15] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 21:39:57] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 21:40:40] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 21:41:22] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 21:42:05] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 21:42:47] [DEBUG]: step=690000 validation_loss=2.873227 best=2.865879
+[2026-06-07 21:42:47] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 21:43:29] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 21:44:12] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 21:44:58] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 21:45:41] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 21:46:24] [DEBUG]: step=695000 validation_loss=2.867726 best=2.865879
+[2026-06-07 21:46:24] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 21:47:06] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 21:47:49] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 21:48:31] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 21:49:13] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 21:49:55] [DEBUG]: step=700000 validation_loss=2.863762 best=2.865879
+[2026-06-07 21:49:55] [DEBUG]: Saved best checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_best_state.pth
+[2026-06-07 21:49:56] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 21:50:38] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 21:51:20] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 21:52:02] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 21:52:45] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 21:53:27] [DEBUG]: step=705000 validation_loss=2.874910 best=2.863762
+[2026-06-07 21:53:27] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 21:54:09] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 21:54:52] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 21:55:34] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 21:56:16] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 21:56:58] [DEBUG]: step=710000 validation_loss=2.869119 best=2.863762
+[2026-06-07 21:56:58] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 21:57:44] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 21:58:26] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 21:59:09] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 21:59:51] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 22:00:33] [DEBUG]: step=715000 validation_loss=2.874945 best=2.863762
+[2026-06-07 22:00:33] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 22:01:16] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 22:01:58] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 22:02:40] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 22:03:22] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 22:04:05] [DEBUG]: step=720000 validation_loss=2.881269 best=2.863762
+[2026-06-07 22:04:05] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 22:04:47] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 22:05:29] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 22:06:12] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 22:06:54] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 22:07:36] [DEBUG]: step=725000 validation_loss=2.881240 best=2.863762
+[2026-06-07 22:07:36] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 22:08:19] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 22:09:01] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 22:09:43] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 22:10:29] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 22:11:12] [DEBUG]: step=730000 validation_loss=2.876371 best=2.863762
+[2026-06-07 22:11:12] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 22:11:55] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 22:12:38] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 22:13:21] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 22:14:04] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 22:14:46] [DEBUG]: step=735000 validation_loss=2.875016 best=2.863762
+[2026-06-07 22:14:47] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 22:15:29] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 22:16:11] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 22:16:54] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 22:17:36] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 22:18:19] [DEBUG]: step=740000 validation_loss=2.873128 best=2.863762
+[2026-06-07 22:18:19] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 22:19:01] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 22:19:44] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 22:20:26] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 22:21:08] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 22:21:50] [DEBUG]: step=745000 validation_loss=2.873161 best=2.863762
+[2026-06-07 22:21:50] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 22:22:36] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 22:23:19] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 22:24:02] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 22:24:44] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 22:25:27] [DEBUG]: step=750000 validation_loss=2.873654 best=2.863762
+[2026-06-07 22:25:27] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 22:26:10] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 22:26:52] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 22:27:34] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 22:28:17] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 22:29:00] [DEBUG]: step=755000 validation_loss=2.885556 best=2.863762
+[2026-06-07 22:29:00] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 22:29:44] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 22:30:28] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 22:31:12] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 22:31:57] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 22:32:41] [DEBUG]: step=760000 validation_loss=2.862788 best=2.863762
+[2026-06-07 22:32:41] [DEBUG]: Saved best checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_best_state.pth
+[2026-06-07 22:32:41] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 22:33:25] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 22:34:09] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 22:34:54] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 22:35:41] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 22:36:25] [DEBUG]: step=765000 validation_loss=2.874611 best=2.862788
+[2026-06-07 22:36:25] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 22:37:10] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 22:37:54] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 22:38:38] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 22:39:22] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 22:40:06] [DEBUG]: step=770000 validation_loss=2.877960 best=2.862788
+[2026-06-07 22:40:06] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 22:40:49] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 22:41:33] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 22:42:18] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 22:43:02] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 22:43:47] [DEBUG]: step=775000 validation_loss=2.869031 best=2.862788
+[2026-06-07 22:43:47] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 22:44:31] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 22:45:15] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 22:46:00] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 22:46:44] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 22:47:28] [DEBUG]: step=780000 validation_loss=2.863124 best=2.862788
+[2026-06-07 22:47:28] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 22:48:12] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 22:48:59] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 22:49:43] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 22:50:27] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 22:51:11] [DEBUG]: step=785000 validation_loss=2.874365 best=2.862788
+[2026-06-07 22:51:11] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 22:51:55] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 22:52:39] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 22:53:24] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 22:54:08] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 22:54:52] [DEBUG]: step=790000 validation_loss=2.864481 best=2.862788
+[2026-06-07 22:54:52] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 22:55:36] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 22:56:19] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 22:57:02] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 22:57:44] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 22:58:27] [DEBUG]: step=795000 validation_loss=2.876871 best=2.862788
+[2026-06-07 22:58:27] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 22:59:10] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 22:59:53] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 23:00:35] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 23:01:17] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 23:02:03] [DEBUG]: step=800000 validation_loss=2.867036 best=2.862788
+[2026-06-07 23:02:03] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 23:02:46] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 23:03:28] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 23:04:11] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 23:04:53] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 23:05:36] [DEBUG]: step=805000 validation_loss=2.872875 best=2.862788
+[2026-06-07 23:05:36] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 23:06:19] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 23:07:02] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 23:07:44] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 23:08:26] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 23:09:08] [DEBUG]: step=810000 validation_loss=2.872322 best=2.862788
+[2026-06-07 23:09:09] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 23:09:51] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 23:10:34] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 23:11:16] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 23:11:59] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 23:12:41] [DEBUG]: step=815000 validation_loss=2.870506 best=2.862788
+[2026-06-07 23:12:42] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 23:13:25] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 23:14:11] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 23:14:53] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 23:15:36] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 23:16:19] [DEBUG]: step=820000 validation_loss=2.875705 best=2.862788
+[2026-06-07 23:16:19] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 23:17:02] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 23:17:45] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 23:18:28] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 23:19:11] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 23:19:53] [DEBUG]: step=825000 validation_loss=2.875522 best=2.862788
+[2026-06-07 23:19:53] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 23:20:36] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 23:21:19] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 23:22:01] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 23:22:44] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 23:23:27] [DEBUG]: step=830000 validation_loss=2.868850 best=2.862788
+[2026-06-07 23:23:27] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 23:24:10] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 23:24:53] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 23:25:35] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 23:26:18] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 23:27:04] [DEBUG]: step=835000 validation_loss=2.866651 best=2.862788
+[2026-06-07 23:27:04] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 23:27:46] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 23:28:29] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 23:29:11] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 23:29:53] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 23:30:36] [DEBUG]: step=840000 validation_loss=2.870903 best=2.862788
+[2026-06-07 23:30:36] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 23:31:18] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 23:32:01] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 23:32:43] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 23:33:26] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 23:34:09] [DEBUG]: step=845000 validation_loss=2.870202 best=2.862788
+[2026-06-07 23:34:09] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 23:34:52] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 23:35:34] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 23:36:17] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 23:37:00] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 23:37:43] [DEBUG]: step=850000 validation_loss=2.866322 best=2.862788
+[2026-06-07 23:37:43] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 23:38:26] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 23:39:09] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 23:39:56] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 23:40:39] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 23:41:22] [DEBUG]: step=855000 validation_loss=2.876207 best=2.862788
+[2026-06-07 23:41:22] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 23:42:05] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 23:42:47] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 23:43:30] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 23:44:12] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 23:44:54] [DEBUG]: step=860000 validation_loss=2.869034 best=2.862788
+[2026-06-07 23:44:54] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 23:45:36] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 23:46:19] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 23:47:01] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 23:47:43] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 23:48:25] [DEBUG]: step=865000 validation_loss=2.859980 best=2.862788
+[2026-06-07 23:48:25] [DEBUG]: Saved best checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_best_state.pth
+[2026-06-07 23:48:25] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 23:49:07] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 23:49:50] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 23:50:32] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 23:51:15] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 23:51:57] [DEBUG]: step=870000 validation_loss=2.865166 best=2.859980
+[2026-06-07 23:51:57] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 23:52:44] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 23:53:26] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 23:54:08] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 23:54:50] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 23:55:32] [DEBUG]: step=875000 validation_loss=2.871655 best=2.859980
+[2026-06-07 23:55:32] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 23:56:14] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 23:56:56] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 23:57:38] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 23:58:20] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 23:59:02] [DEBUG]: step=880000 validation_loss=2.866734 best=2.859980
+[2026-06-07 23:59:02] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-07 23:59:44] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-08 00:00:27] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-08 00:01:09] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-08 00:01:52] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-08 00:02:34] [DEBUG]: step=885000 validation_loss=2.865013 best=2.859980
+[2026-06-08 00:02:34] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-08 00:03:17] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-08 00:03:59] [DEBUG]: Saved latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth
+[2026-06-08 00:04:35] [DEBUG]: Saved final checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_final_state.pth
+[2026-06-08 00:04:35] [DEBUG]: Removed latest checkpoint ../checkpoints/tiger_yambda_hash_full50m_ddp_latest_state.pth

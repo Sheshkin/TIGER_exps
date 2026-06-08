@@ -1,0 +1,76 @@
+[2026-06-06 15:32:26] [DEBUG]: Training config: 
+{
+  "experiment_name": "sasrec_yambda_time_top50000",
+  "dataset": {
+    "inter_json_path": "../data/Yambda/time_top50000/inter.json",
+    "max_sequence_length": 20,
+    "sampler_type": "sasrec"
+  },
+  "dataloader": {
+    "train_batch_size": 256,
+    "validation_batch_size": 256
+  },
+  "model": {
+    "embedding_dim": 64,
+    "num_heads": 2,
+    "num_layers": 2,
+    "dim_feedforward": 256,
+    "dropout": 0.3,
+    "activation": "relu",
+    "top_k": 20,
+    "layer_norm_eps": 1e-08,
+    "initializer_range": 0.02
+  },
+  "optimizer": {
+    "lr": 0.001
+  },
+  "early_stopping_threshold": 10
+}
+[2026-06-06 15:32:26] [DEBUG]: Current DEVICE: cuda
+[2026-06-06 15:32:26] [INFO]: Train dataset size: 7419
+[2026-06-06 15:32:26] [INFO]: Validation dataset size: 7419
+[2026-06-06 15:32:26] [INFO]: Test dataset size: 7419
+[2026-06-06 15:32:26] [INFO]: Max item id: 49998
+[2026-06-06 15:32:26] [DEBUG]: Overall parameters: 3,301,184
+[2026-06-06 15:32:26] [DEBUG]: Trainable parameters: 3,301,184
+[2026-06-06 15:32:26] [DEBUG]: Everything is ready for training process!
+[2026-06-06 15:32:26] [DEBUG]: Start training...
+[2026-06-06 15:32:26] [DEBUG]: Start epoch 0
+[2026-06-06 15:32:28] [DEBUG]: Running validation on step 0...
+[2026-06-06 15:32:29] [DEBUG]: Running validation on step 0 is done!
+[2026-06-06 15:32:29] [DEBUG]: Running eval on step 0...
+[2026-06-06 15:32:29] [DEBUG]: Running eval on step 0 is done!
+[2026-06-06 15:32:30] [DEBUG]: Start epoch 1
+[2026-06-06 15:32:30] [DEBUG]: Start epoch 2
+[2026-06-06 15:32:31] [DEBUG]: Start epoch 3
+[2026-06-06 15:32:31] [DEBUG]: Start epoch 4
+[2026-06-06 15:32:32] [DEBUG]: Start epoch 5
+[2026-06-06 15:32:33] [DEBUG]: Start epoch 6
+[2026-06-06 15:32:33] [DEBUG]: Start epoch 7
+[2026-06-06 15:32:34] [DEBUG]: Start epoch 8
+[2026-06-06 15:32:34] [DEBUG]: Start epoch 9
+[2026-06-06 15:32:35] [DEBUG]: Running validation on step 256...
+[2026-06-06 15:32:35] [DEBUG]: Running validation on step 256 is done!
+[2026-06-06 15:32:35] [DEBUG]: Running eval on step 256...
+[2026-06-06 15:32:35] [DEBUG]: Running eval on step 256 is done!
+[2026-06-06 15:32:36] [DEBUG]: Start epoch 10
+[2026-06-06 15:32:36] [DEBUG]: Start epoch 11
+[2026-06-06 15:32:37] [DEBUG]: Start epoch 12
+[2026-06-06 15:32:37] [DEBUG]: Start epoch 13
+[2026-06-06 15:32:38] [DEBUG]: Start epoch 14
+[2026-06-06 15:32:39] [DEBUG]: Start epoch 15
+[2026-06-06 15:32:39] [DEBUG]: Start epoch 16
+[2026-06-06 15:32:40] [DEBUG]: Start epoch 17
+[2026-06-06 15:32:40] [DEBUG]: Start epoch 18
+[2026-06-06 15:32:41] [DEBUG]: Running validation on step 512...
+[2026-06-06 15:32:41] [DEBUG]: Running validation on step 512 is done!
+[2026-06-06 15:32:41] [DEBUG]: Running eval on step 512...
+[2026-06-06 15:32:41] [DEBUG]: Running eval on step 512 is done!
+[2026-06-06 15:32:42] [DEBUG]: Start epoch 19
+[2026-06-06 15:32:42] [DEBUG]: There is no progress during 10 epochs. Finish training
+[2026-06-06 15:32:42] [DEBUG]: Training procedure has been finished!
+[2026-06-06 15:32:42] [DEBUG]: Saving model...
+[2026-06-06 15:32:42] [DEBUG]: Saved model as ../checkpoints/sasrec_yambda_time_top50000_final_state.pth
+[2026-06-06 15:32:42] [DEBUG]: Training finished!
+[2026-06-06 15:32:42] [DEBUG]: Running eval on step 0...
+[2026-06-06 15:32:43] [DEBUG]: Running eval on step 0 is done!

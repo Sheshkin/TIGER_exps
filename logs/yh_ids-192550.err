@@ -1,0 +1,150 @@
+[2026-06-08 16:46:30] [DEBUG]: DDP config:
+{
+  "experiment_name": "tiger_yambda_random_homework_likes_ddp_80ep",
+  "dataset": {
+    "data_dir": "../data/Yambda/homework_likes",
+    "index_json_path": "../data/Yambda/homework_likes/index_random.json",
+    "num_codebooks": 4,
+    "max_sequence_length": 100
+  },
+  "dataloader": {
+    "train_batch_size": 64,
+    "validation_batch_size": 64,
+    "num_workers": 2
+  },
+  "model": {
+    "embedding_dim": 128,
+    "codebook_size": 256,
+    "num_positions": 100,
+    "user_ids_count": 2000,
+    "num_heads": 6,
+    "num_encoder_layers": 4,
+    "num_decoder_layers": 4,
+    "dim_feedforward": 1024,
+    "d_kv": 64,
+    "dropout": 0.1,
+    "activation": "relu",
+    "num_beams": 100,
+    "top_k": 100,
+    "layer_norm_eps": 1e-06,
+    "initializer_range": 0.02
+  },
+  "optimizer": {
+    "lr": 0.0003
+  },
+  "train": {
+    "max_epochs": 80,
+    "save_every_epochs": 10
+  }
+}
+[2026-06-08 16:46:30] [DEBUG]: World size: 8
+[2026-06-08 16:46:34] [DEBUG]: Train samples: 426,960
+[2026-06-08 16:46:34] [DEBUG]: Validation disabled during training
+[2026-06-08 16:46:34] [DEBUG]: Start DDP training
+[2026-06-08 16:53:25] [DEBUG]: Saved epoch checkpoint ../checkpoints/tiger_yambda_random_homework_likes_ddp_80ep_epoch_010_state.pth
+[2026-06-08 17:00:13] [DEBUG]: Saved epoch checkpoint ../checkpoints/tiger_yambda_random_homework_likes_ddp_80ep_epoch_020_state.pth
+[2026-06-08 17:06:58] [DEBUG]: Saved epoch checkpoint ../checkpoints/tiger_yambda_random_homework_likes_ddp_80ep_epoch_030_state.pth
+[2026-06-08 17:13:44] [DEBUG]: Saved epoch checkpoint ../checkpoints/tiger_yambda_random_homework_likes_ddp_80ep_epoch_040_state.pth
+[2026-06-08 17:20:29] [DEBUG]: Saved epoch checkpoint ../checkpoints/tiger_yambda_random_homework_likes_ddp_80ep_epoch_050_state.pth
+[2026-06-08 17:27:15] [DEBUG]: Saved epoch checkpoint ../checkpoints/tiger_yambda_random_homework_likes_ddp_80ep_epoch_060_state.pth
+[2026-06-08 17:34:00] [DEBUG]: Saved epoch checkpoint ../checkpoints/tiger_yambda_random_homework_likes_ddp_80ep_epoch_070_state.pth
+[2026-06-08 17:40:46] [DEBUG]: Saved epoch checkpoint ../checkpoints/tiger_yambda_random_homework_likes_ddp_80ep_epoch_080_state.pth
+[2026-06-08 17:40:46] [DEBUG]: Saved final checkpoint ../checkpoints/tiger_yambda_random_homework_likes_ddp_80ep_final_state.pth
+[2026-06-08 17:40:59] [DEBUG]: DDP config:
+{
+  "experiment_name": "tiger_yambda_content_lsh_homework_likes_ddp_80ep",
+  "dataset": {
+    "data_dir": "../data/Yambda/homework_likes",
+    "index_json_path": "../data/Yambda/homework_likes/index_content_lsh.json",
+    "num_codebooks": 4,
+    "max_sequence_length": 100
+  },
+  "dataloader": {
+    "train_batch_size": 64,
+    "validation_batch_size": 64,
+    "num_workers": 2
+  },
+  "model": {
+    "embedding_dim": 128,
+    "codebook_size": 256,
+    "num_positions": 100,
+    "user_ids_count": 2000,
+    "num_heads": 6,
+    "num_encoder_layers": 4,
+    "num_decoder_layers": 4,
+    "dim_feedforward": 1024,
+    "d_kv": 64,
+    "dropout": 0.1,
+    "activation": "relu",
+    "num_beams": 100,
+    "top_k": 100,
+    "layer_norm_eps": 1e-06,
+    "initializer_range": 0.02
+  },
+  "optimizer": {
+    "lr": 0.0003
+  },
+  "train": {
+    "max_epochs": 80,
+    "save_every_epochs": 10
+  }
+}
+[2026-06-08 17:40:59] [DEBUG]: World size: 8
+[2026-06-08 17:41:04] [DEBUG]: Train samples: 426,960
+[2026-06-08 17:41:04] [DEBUG]: Validation disabled during training
+[2026-06-08 17:41:04] [DEBUG]: Start DDP training
+[2026-06-08 17:47:46] [DEBUG]: Saved epoch checkpoint ../checkpoints/tiger_yambda_content_lsh_homework_likes_ddp_80ep_epoch_010_state.pth
+[2026-06-08 17:54:28] [DEBUG]: Saved epoch checkpoint ../checkpoints/tiger_yambda_content_lsh_homework_likes_ddp_80ep_epoch_020_state.pth
+[2026-06-08 18:01:07] [DEBUG]: Saved epoch checkpoint ../checkpoints/tiger_yambda_content_lsh_homework_likes_ddp_80ep_epoch_030_state.pth
+[2026-06-08 18:07:46] [DEBUG]: Saved epoch checkpoint ../checkpoints/tiger_yambda_content_lsh_homework_likes_ddp_80ep_epoch_040_state.pth
+[2026-06-08 18:14:24] [DEBUG]: Saved epoch checkpoint ../checkpoints/tiger_yambda_content_lsh_homework_likes_ddp_80ep_epoch_050_state.pth
+[2026-06-08 18:20:59] [DEBUG]: Saved epoch checkpoint ../checkpoints/tiger_yambda_content_lsh_homework_likes_ddp_80ep_epoch_060_state.pth
+[2026-06-08 18:27:35] [DEBUG]: Saved epoch checkpoint ../checkpoints/tiger_yambda_content_lsh_homework_likes_ddp_80ep_epoch_070_state.pth
+[2026-06-08 18:34:14] [DEBUG]: Saved epoch checkpoint ../checkpoints/tiger_yambda_content_lsh_homework_likes_ddp_80ep_epoch_080_state.pth
+[2026-06-08 18:34:14] [DEBUG]: Saved final checkpoint ../checkpoints/tiger_yambda_content_lsh_homework_likes_ddp_80ep_final_state.pth
+[2026-06-08 18:34:28] [DEBUG]: DDP config:
+{
+  "experiment_name": "tiger_yambda_rqkmeans_homework_likes_ddp_80ep",
+  "dataset": {
+    "data_dir": "../data/Yambda/homework_likes",
+    "index_json_path": "../data/Yambda/homework_likes/index_rqkmeans.json",
+    "num_codebooks": 4,
+    "max_sequence_length": 100
+  },
+  "dataloader": {
+    "train_batch_size": 64,
+    "validation_batch_size": 64,
+    "num_workers": 2
+  },
+  "model": {
+    "embedding_dim": 128,
+    "codebook_size": 256,
+    "num_positions": 100,
+    "user_ids_count": 2000,
+    "num_heads": 6,
+    "num_encoder_layers": 4,
+    "num_decoder_layers": 4,
+    "dim_feedforward": 1024,
+    "d_kv": 64,
+    "dropout": 0.1,
+    "activation": "relu",
+    "num_beams": 100,
+    "top_k": 100,
+    "layer_norm_eps": 1e-06,
+    "initializer_range": 0.02
+  },
+  "optimizer": {
+    "lr": 0.0003
+  },
+  "train": {
+    "max_epochs": 80,
+    "save_every_epochs": 10
+  }
+}
+[2026-06-08 18:34:28] [DEBUG]: World size: 8
+[2026-06-08 18:34:32] [DEBUG]: Train samples: 426,960
+[2026-06-08 18:34:32] [DEBUG]: Validation disabled during training
+[2026-06-08 18:34:32] [DEBUG]: Start DDP training
+[2026-06-08 18:41:16] [DEBUG]: Saved epoch checkpoint ../checkpoints/tiger_yambda_rqkmeans_homework_likes_ddp_80ep_epoch_010_state.pth
+[2026-06-08 18:47:59] [DEBUG]: Saved epoch checkpoint ../checkpoints/tiger_yambda_rqkmeans_homework_likes_ddp_80ep_epoch_020_state.pth
+[2026-06-08 18:54:44] [DEBUG]: Saved epoch checkpoint ../checkpoints/tiger_yambda_rqkmeans_homework_likes_ddp_80ep_epoch_030_state.pth

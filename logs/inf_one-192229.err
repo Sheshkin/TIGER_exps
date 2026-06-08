@@ -1,0 +1,1 @@
+/var/spool/slurm/d/job192229/slurm_script: line 36: 843976 Bus error               (core dumped) python3 evaluate_inference_experiments.py --datasets "$DATASET" --output-dir "$OUT_DIR" --batch-size 64 --num-workers 4
