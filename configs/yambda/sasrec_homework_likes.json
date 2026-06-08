@@ -1,0 +1,30 @@
+{
+  "experiment_name": "sasrec_yambda_homework_likes",
+  "dataset": {
+    "data_dir": "../data/Yambda/homework_likes",
+    "max_sequence_length": 100
+  },
+  "dataloader": {
+    "train_batch_size": 256,
+    "eval_batch_size": 256,
+    "num_workers": 2
+  },
+  "model": {
+    "embedding_dim": 64,
+    "num_heads": 2,
+    "num_layers": 2,
+    "dim_feedforward": 256,
+    "dropout": 0.3,
+    "activation": "relu",
+    "top_k": 100,
+    "layer_norm_eps": 1e-8,
+    "initializer_range": 0.02
+  },
+  "optimizer": {
+    "lr": 0.001
+  },
+  "train": {
+    "max_epochs": 100,
+    "save_every_epochs": 10
+  }
+}

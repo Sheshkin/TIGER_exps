@@ -217,7 +217,37 @@ results/yambda_homework_eval_192465/
 results/yambda_homework_eval_150ep_192480/
 ```
 
-### 5. Yambda Likes Semantic-ID Ablations
+### 5. SASRec on Final Yambda Likes
+
+Purpose: provide a sequential SASRec baseline for the same final Yambda likes
+split used by TIGER. This is separate from the older `time_top50000` sanity
+baseline and evaluates against the same multi-target last-7-days test labels.
+
+Run:
+
+```bash
+sbatch scripts/run_yambda_homework_sasrec.sbatch
+```
+
+The script trains without intermediate validation and evaluates the final
+checkpoint with:
+
+```text
+hitrate@5/10/20/100
+recall@5/10/20/100
+ndcg@5/10/20/100
+coverage@5/10/20/100
+```
+
+Expected outputs:
+
+```text
+logs/sasrec_yh-<job_id>.*
+results/sasrec_yambda_homework_likes_<job_id>/metrics.csv
+results/sasrec_yambda_homework_likes_<job_id>/metrics.json
+```
+
+### 6. Yambda Likes Semantic-ID Ablations
 
 Purpose: run Random, Content-LSH, and RQ-KMeans ID ablations on the final
 Yambda likes split.
@@ -240,7 +270,7 @@ Full checkpoint sweep after that job:
 sbatch --dependency=afterok:<job_id> scripts/evaluate_yambda_homework_full_suite.sbatch
 ```
 
-### 6. Inference-Only Experiments
+### 7. Inference-Only Experiments
 
 Purpose: evaluate decoding choices without retraining: popularity baseline,
 beam size, invalid semantic IDs, filtering, temperature, and diversity/coverage
@@ -270,7 +300,7 @@ results/inference_experiments_192249_Toys/
 results/inference_experiments_192250_Yambda/
 ```
 
-### 7. Semantic-ID Utilization Diagnostic
+### 8. Semantic-ID Utilization Diagnostic
 
 Purpose: measure whether codebooks collapse or distribute items across codes.
 
