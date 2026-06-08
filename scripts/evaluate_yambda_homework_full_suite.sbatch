@@ -23,7 +23,7 @@ echo "Host: $(hostname)"
 echo "CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES:-unset}"
 nvidia-smi || true
 
-OUT_DIR="../results/yambda_homework_full_eval_${SLURM_JOB_ID}"
+OUT_DIR="$HOME/tiger_project/results/yambda_homework_full_eval_${SLURM_JOB_ID}"
 mkdir -p "$OUT_DIR"
 
 cd "$HOME/tiger_project/tiger"
