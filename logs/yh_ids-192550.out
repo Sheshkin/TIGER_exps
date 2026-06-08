@@ -1,0 +1,265 @@
+Host: cn3.sc.test
+CUDA_VISIBLE_DEVICES=0,1,2,3,4,5,6,7
+Mon Jun  8 16:45:39 2026       
++---------------------------------------------------------------------------------------+
+| NVIDIA-SMI 535.129.03             Driver Version: 535.129.03   CUDA Version: 12.2     |
+|-----------------------------------------+----------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id        Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |         Memory-Usage | GPU-Util  Compute M. |
+|                                         |                      |               MIG M. |
+|=========================================+======================+======================|
+|   0  NVIDIA A100-SXM4-80GB          On  | 00000000:07:00.0 Off |                    0 |
+| N/A   26C    P0              61W / 400W |      4MiB / 81920MiB |      0%      Default |
+|                                         |                      |             Disabled |
++-----------------------------------------+----------------------+----------------------+
+|   1  NVIDIA A100-SXM4-80GB          On  | 00000000:0A:00.0 Off |                    0 |
+| N/A   25C    P0              63W / 400W |      4MiB / 81920MiB |      0%      Default |
+|                                         |                      |             Disabled |
++-----------------------------------------+----------------------+----------------------+
+|   2  NVIDIA A100-SXM4-80GB          On  | 00000000:47:00.0 Off |                    0 |
+| N/A   25C    P0              64W / 400W |      4MiB / 81920MiB |      0%      Default |
+|                                         |                      |             Disabled |
++-----------------------------------------+----------------------+----------------------+
+|   3  NVIDIA A100-SXM4-80GB          On  | 00000000:4D:00.0 Off |                    0 |
+| N/A   27C    P0              65W / 400W |      4MiB / 81920MiB |      0%      Default |
+|                                         |                      |             Disabled |
++-----------------------------------------+----------------------+----------------------+
+|   4  NVIDIA A100-SXM4-80GB          On  | 00000000:87:00.0 Off |                    0 |
+| N/A   26C    P0              61W / 400W |      4MiB / 81920MiB |      0%      Default |
+|                                         |                      |             Disabled |
++-----------------------------------------+----------------------+----------------------+
+|   5  NVIDIA A100-SXM4-80GB          On  | 00000000:8D:00.0 Off |                    0 |
+| N/A   24C    P0              59W / 400W |      4MiB / 81920MiB |      0%      Default |
+|                                         |                      |             Disabled |
++-----------------------------------------+----------------------+----------------------+
+|   6  NVIDIA A100-SXM4-80GB          On  | 00000000:C7:00.0 Off |                    0 |
+| N/A   25C    P0              62W / 400W |      4MiB / 81920MiB |      0%      Default |
+|                                         |                      |             Disabled |
++-----------------------------------------+----------------------+----------------------+
+|   7  NVIDIA A100-SXM4-80GB          On  | 00000000:CA:00.0 Off |                    0 |
+| N/A   26C    P0              62W / 400W |      4MiB / 81920MiB |      0%      Default |
+|                                         |                      |             Disabled |
++-----------------------------------------+----------------------+----------------------+
+                                                                                         
++---------------------------------------------------------------------------------------+
+| Processes:                                                                            |
+|  GPU   GI   CI        PID   Type   Process name                            GPU Memory |
+|        ID   ID                                                             Usage      |
+|=======================================================================================|
+|  No running processes found                                                           |
++---------------------------------------------------------------------------------------+
+writing data/Yambda/homework_likes/index_random.json
+row_group=0 collected=1086/33148
+row_group=1 collected=2209/33148
+row_group=2 collected=3323/33148
+row_group=3 collected=4360/33148
+row_group=4 collected=5527/33148
+row_group=5 collected=6686/33148
+row_group=6 collected=7801/33148
+row_group=7 collected=8962/33148
+row_group=8 collected=10048/33148
+row_group=9 collected=11162/33148
+row_group=10 collected=12326/33148
+row_group=11 collected=13482/33148
+row_group=12 collected=14668/33148
+row_group=13 collected=15801/33148
+row_group=14 collected=16922/33148
+row_group=15 collected=18106/33148
+row_group=16 collected=19185/33148
+row_group=17 collected=20339/33148
+row_group=18 collected=21457/33148
+row_group=19 collected=22573/33148
+row_group=20 collected=23655/33148
+row_group=21 collected=24822/33148
+row_group=22 collected=25922/33148
+row_group=23 collected=27060/33148
+row_group=24 collected=28185/33148
+row_group=25 collected=29301/33148
+row_group=26 collected=30390/33148
+row_group=27 collected=31517/33148
+row_group=28 collected=32646/33148
+row_group=29 collected=33148/33148
+writing data/Yambda/homework_likes/index_content_lsh.json
+writing data/Yambda/homework_likes/index_rqkmeans.json
+rqkmeans codebook=0 done
+rqkmeans codebook=1 done
+rqkmeans codebook=2 done
+rqkmeans codebook=3 done
+configs/yambda/tiger_random_homework_likes_ddp_80ep.json
+configs/yambda/tiger_content_lsh_homework_likes_ddp_80ep.json
+configs/yambda/tiger_rqkmeans_homework_likes_ddp_80ep.json
+=== START TRAIN ../configs/yambda/tiger_random_homework_likes_ddp_80ep.json 2026-06-08T16:46:16+00:00 ===
+NCCL version 2.21.5+cuda12.4
+=== DONE TRAIN ../configs/yambda/tiger_random_homework_likes_ddp_80ep.json 2026-06-08T17:40:50+00:00 ===
+=== START TRAIN ../configs/yambda/tiger_content_lsh_homework_likes_ddp_80ep.json 2026-06-08T17:40:50+00:00 ===
+NCCL version 2.21.5+cuda12.4
+=== DONE TRAIN ../configs/yambda/tiger_content_lsh_homework_likes_ddp_80ep.json 2026-06-08T18:34:18+00:00 ===
+=== START TRAIN ../configs/yambda/tiger_rqkmeans_homework_likes_ddp_80ep.json 2026-06-08T18:34:18+00:00 ===
+NCCL version 2.21.5+cuda12.4
+=== DONE TRAIN ../configs/yambda/tiger_rqkmeans_homework_likes_ddp_80ep.json 2026-06-08T19:28:13+00:00 ===
+=== START EVAL tiger_yambda_random_homework_likes_ddp_80ep GPU 0 2026-06-08T19:28:13+00:00 ===
+=== START EVAL tiger_yambda_content_lsh_homework_likes_ddp_80ep GPU 1 2026-06-08T19:28:13+00:00 ===
+=== START EVAL tiger_yambda_rqkmeans_homework_likes_ddp_80ep GPU 2 2026-06-08T19:28:13+00:00 ===
+eval batch 0
+eval batch 0
+eval batch 0
+eval batch 20
+eval batch 20
+eval batch 20
+eval batch 40
+eval batch 40
+eval batch 40
+eval batch 60
+eval batch 60
+eval batch 60
+eval batch 80
+eval batch 80
+eval batch 80
+eval batch 100
+eval batch 100
+eval batch 100
+eval batch 120
+eval batch 120
+eval batch 120
+eval batch 140
+eval batch 140
+eval batch 140
+eval batch 160
+eval batch 160
+eval batch 160
+eval batch 180
+eval batch 180
+eval batch 180
+eval batch 200
+eval batch 200
+eval batch 200
+eval batch 220
+eval batch 220
+eval batch 220
+eval batch 240
+eval batch 240
+eval batch 240
+eval batch 260
+eval batch 260
+eval batch 260
+eval batch 280
+eval batch 280
+eval batch 280
+eval batch 300
+eval batch 300
+eval batch 300
+eval batch 320
+eval batch 320
+eval batch 320
+eval batch 340
+eval batch 340
+eval batch 340
+eval batch 360
+eval batch 360
+eval batch 360
+eval batch 380
+eval batch 380
+eval batch 380
+eval batch 400
+eval batch 400
+eval batch 400
+eval batch 420
+eval batch 420
+eval batch 420
+{
+  "experiment": "tiger_yambda_random_homework_likes_ddp_80ep",
+  "checkpoint": "tiger_yambda_random_homework_likes_ddp_80ep_epoch_080_state.pth",
+  "topks": "5,10,20,100",
+  "catalog_size": 33148,
+  "step": 66640,
+  "epoch": 79,
+  "best_validation_loss": Infinity,
+  "users": 3455,
+  "mean_targets": 5.79739507959479,
+  "hitrate@5": 0.025759768451519536,
+  "recall@5": 0.008446695610226724,
+  "ndcg@5": 0.007277453436320159,
+  "coverage@5": 0.004434656691203089,
+  "short_recommendation_rows@5": 0,
+  "hitrate@10": 0.042257597684515195,
+  "recall@10": 0.011368846622102772,
+  "ndcg@10": 0.008296955387372391,
+  "coverage@10": 0.0070290816942198625,
+  "short_recommendation_rows@10": 0,
+  "hitrate@20": 0.06801736613603473,
+  "recall@20": 0.0187994072967168,
+  "ndcg@20": 0.010718838874076727,
+  "coverage@20": 0.013153131410643176,
+  "short_recommendation_rows@20": 0,
+  "hitrate@100": 0.18408104196816208,
+  "recall@100": 0.05517187557524593,
+  "ndcg@100": 0.020316500941533314,
+  "coverage@100": 0.04461807650536986,
+  "short_recommendation_rows@100": 0
+}
+{
+  "experiment": "tiger_yambda_content_lsh_homework_likes_ddp_80ep",
+  "checkpoint": "tiger_yambda_content_lsh_homework_likes_ddp_80ep_epoch_080_state.pth",
+  "topks": "5,10,20,100",
+  "catalog_size": 33148,
+  "step": 66640,
+  "epoch": 79,
+  "best_validation_loss": Infinity,
+  "users": 3455,
+  "mean_targets": 5.79739507959479,
+  "hitrate@5": 0.04052098408104197,
+  "recall@5": 0.01379160636758321,
+  "ndcg@5": 0.011538974823662175,
+  "coverage@5": 0.13810787981175335,
+  "short_recommendation_rows@5": 0,
+  "hitrate@10": 0.06917510853835021,
+  "recall@10": 0.018119817150207888,
+  "ndcg@10": 0.013326677266911443,
+  "coverage@10": 0.20788584529986726,
+  "short_recommendation_rows@10": 0,
+  "hitrate@20": 0.10824891461649783,
+  "recall@20": 0.0268867244190507,
+  "ndcg@20": 0.016328484260130918,
+  "coverage@20": 0.30568963436708096,
+  "short_recommendation_rows@20": 0,
+  "hitrate@100": 0.2622286541244573,
+  "recall@100": 0.0814330527204139,
+  "ndcg@100": 0.030977179464167837,
+  "coverage@100": 0.6514420176179558,
+  "short_recommendation_rows@100": 0
+}
+{
+  "experiment": "tiger_yambda_rqkmeans_homework_likes_ddp_80ep",
+  "checkpoint": "tiger_yambda_rqkmeans_homework_likes_ddp_80ep_epoch_080_state.pth",
+  "topks": "5,10,20,100",
+  "catalog_size": 33148,
+  "step": 66640,
+  "epoch": 79,
+  "best_validation_loss": Infinity,
+  "users": 3455,
+  "mean_targets": 5.79739507959479,
+  "hitrate@5": 0.04341534008683068,
+  "recall@5": 0.014896285576459238,
+  "ndcg@5": 0.012499875901447396,
+  "coverage@5": 0.12610112223965247,
+  "short_recommendation_rows@5": 0,
+  "hitrate@10": 0.07612156295224312,
+  "recall@10": 0.0220677417131831,
+  "ndcg@10": 0.015196891076461027,
+  "coverage@10": 0.18978520574393629,
+  "short_recommendation_rows@10": 0,
+  "hitrate@20": 0.11837916063675832,
+  "recall@20": 0.033222513788425355,
+  "ndcg@20": 0.018961216585675275,
+  "coverage@20": 0.2760347532279474,
+  "short_recommendation_rows@20": 0,
+  "hitrate@100": 0.2975397973950796,
+  "recall@100": 0.09930395820676234,
+  "ndcg@100": 0.03688973829696466,
+  "coverage@100": 0.5844696512610112,
+  "short_recommendation_rows@100": 0
+}
+Wrote 3 rows to ../results/yambda_homework_id_ablation_eval_192550/metrics_all.csv
+tiger_yambda_content_lsh_homework_likes_ddp_80ep ndcg@20= 0.016328 recall@20= 0.026887 ndcg@100= 0.030977 recall@100= 0.081433
+tiger_yambda_random_homework_likes_ddp_80ep ndcg@20= 0.010719 recall@20= 0.018799 ndcg@100= 0.020317 recall@100= 0.055172
+tiger_yambda_rqkmeans_homework_likes_ddp_80ep ndcg@20= 0.018961 recall@20= 0.033223 ndcg@100= 0.036890 recall@100= 0.099304
