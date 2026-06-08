@@ -1,0 +1,146 @@
+[2026-06-08 19:18:53] [DEBUG]: Training config:
+{
+  "experiment_name": "sasrec_yambda_homework_likes",
+  "dataset": {
+    "data_dir": "../data/Yambda/homework_likes",
+    "max_sequence_length": 100
+  },
+  "dataloader": {
+    "train_batch_size": 256,
+    "eval_batch_size": 256,
+    "num_workers": 2
+  },
+  "model": {
+    "embedding_dim": 64,
+    "num_heads": 2,
+    "num_layers": 2,
+    "dim_feedforward": 256,
+    "dropout": 0.3,
+    "activation": "relu",
+    "top_k": 100,
+    "layer_norm_eps": 1e-08,
+    "initializer_range": 0.02
+  },
+  "optimizer": {
+    "lr": 0.001
+  },
+  "train": {
+    "max_epochs": 100,
+    "save_every_epochs": 10
+  }
+}
+[2026-06-08 19:18:53] [DEBUG]: Train users: 3414
+[2026-06-08 19:18:53] [DEBUG]: Eval users: 3455
+[2026-06-08 19:18:53] [DEBUG]: Items: 33148
+[2026-06-08 19:18:53] [DEBUG]: Device: cuda
+[2026-06-08 19:18:55] [DEBUG]: epoch=001 train_loss=1.377141
+[2026-06-08 19:18:56] [DEBUG]: epoch=002 train_loss=1.289906
+[2026-06-08 19:18:56] [DEBUG]: epoch=003 train_loss=1.198448
+[2026-06-08 19:18:57] [DEBUG]: epoch=004 train_loss=1.132928
+[2026-06-08 19:18:57] [DEBUG]: epoch=005 train_loss=1.088130
+[2026-06-08 19:18:58] [DEBUG]: epoch=006 train_loss=1.052407
+[2026-06-08 19:18:58] [DEBUG]: epoch=007 train_loss=1.020376
+[2026-06-08 19:18:59] [DEBUG]: epoch=008 train_loss=0.992984
+[2026-06-08 19:18:59] [DEBUG]: epoch=009 train_loss=0.967266
+[2026-06-08 19:19:00] [DEBUG]: epoch=010 train_loss=0.940448
+[2026-06-08 19:19:00] [DEBUG]: Saved checkpoint ../checkpoints/sasrec_yambda_homework_likes_epoch_010_state.pth
+[2026-06-08 19:19:00] [DEBUG]: epoch=011 train_loss=0.916329
+[2026-06-08 19:19:01] [DEBUG]: epoch=012 train_loss=0.891559
+[2026-06-08 19:19:01] [DEBUG]: epoch=013 train_loss=0.868124
+[2026-06-08 19:19:02] [DEBUG]: epoch=014 train_loss=0.846637
+[2026-06-08 19:19:02] [DEBUG]: epoch=015 train_loss=0.824852
+[2026-06-08 19:19:02] [DEBUG]: epoch=016 train_loss=0.801560
+[2026-06-08 19:19:03] [DEBUG]: epoch=017 train_loss=0.778623
+[2026-06-08 19:19:03] [DEBUG]: epoch=018 train_loss=0.758826
+[2026-06-08 19:19:04] [DEBUG]: epoch=019 train_loss=0.741111
+[2026-06-08 19:19:04] [DEBUG]: epoch=020 train_loss=0.719610
+[2026-06-08 19:19:04] [DEBUG]: Saved checkpoint ../checkpoints/sasrec_yambda_homework_likes_epoch_020_state.pth
+[2026-06-08 19:19:05] [DEBUG]: epoch=021 train_loss=0.702247
+[2026-06-08 19:19:05] [DEBUG]: epoch=022 train_loss=0.682118
+[2026-06-08 19:19:06] [DEBUG]: epoch=023 train_loss=0.664978
+[2026-06-08 19:19:06] [DEBUG]: epoch=024 train_loss=0.648621
+[2026-06-08 19:19:07] [DEBUG]: epoch=025 train_loss=0.628259
+[2026-06-08 19:19:07] [DEBUG]: epoch=026 train_loss=0.611214
+[2026-06-08 19:19:08] [DEBUG]: epoch=027 train_loss=0.595793
+[2026-06-08 19:19:08] [DEBUG]: epoch=028 train_loss=0.581587
+[2026-06-08 19:19:09] [DEBUG]: epoch=029 train_loss=0.565640
+[2026-06-08 19:19:09] [DEBUG]: epoch=030 train_loss=0.551702
+[2026-06-08 19:19:09] [DEBUG]: Saved checkpoint ../checkpoints/sasrec_yambda_homework_likes_epoch_030_state.pth
+[2026-06-08 19:19:10] [DEBUG]: epoch=031 train_loss=0.536483
+[2026-06-08 19:19:10] [DEBUG]: epoch=032 train_loss=0.522324
+[2026-06-08 19:19:11] [DEBUG]: epoch=033 train_loss=0.512012
+[2026-06-08 19:19:11] [DEBUG]: epoch=034 train_loss=0.495245
+[2026-06-08 19:19:12] [DEBUG]: epoch=035 train_loss=0.486235
+[2026-06-08 19:19:12] [DEBUG]: epoch=036 train_loss=0.473255
+[2026-06-08 19:19:13] [DEBUG]: epoch=037 train_loss=0.462413
+[2026-06-08 19:19:13] [DEBUG]: epoch=038 train_loss=0.448959
+[2026-06-08 19:19:14] [DEBUG]: epoch=039 train_loss=0.439402
+[2026-06-08 19:19:14] [DEBUG]: epoch=040 train_loss=0.428161
+[2026-06-08 19:19:14] [DEBUG]: Saved checkpoint ../checkpoints/sasrec_yambda_homework_likes_epoch_040_state.pth
+[2026-06-08 19:19:15] [DEBUG]: epoch=041 train_loss=0.419533
+[2026-06-08 19:19:15] [DEBUG]: epoch=042 train_loss=0.409489
+[2026-06-08 19:19:16] [DEBUG]: epoch=043 train_loss=0.400771
+[2026-06-08 19:19:16] [DEBUG]: epoch=044 train_loss=0.394532
+[2026-06-08 19:19:16] [DEBUG]: epoch=045 train_loss=0.383441
+[2026-06-08 19:19:17] [DEBUG]: epoch=046 train_loss=0.374836
+[2026-06-08 19:19:17] [DEBUG]: epoch=047 train_loss=0.366045
+[2026-06-08 19:19:18] [DEBUG]: epoch=048 train_loss=0.360073
+[2026-06-08 19:19:18] [DEBUG]: epoch=049 train_loss=0.350975
+[2026-06-08 19:19:19] [DEBUG]: epoch=050 train_loss=0.344460
+[2026-06-08 19:19:19] [DEBUG]: Saved checkpoint ../checkpoints/sasrec_yambda_homework_likes_epoch_050_state.pth
+[2026-06-08 19:19:19] [DEBUG]: epoch=051 train_loss=0.336530
+[2026-06-08 19:19:20] [DEBUG]: epoch=052 train_loss=0.328974
+[2026-06-08 19:19:20] [DEBUG]: epoch=053 train_loss=0.323073
+[2026-06-08 19:19:21] [DEBUG]: epoch=054 train_loss=0.315291
+[2026-06-08 19:19:21] [DEBUG]: epoch=055 train_loss=0.311774
+[2026-06-08 19:19:22] [DEBUG]: epoch=056 train_loss=0.305073
+[2026-06-08 19:19:22] [DEBUG]: epoch=057 train_loss=0.299269
+[2026-06-08 19:19:23] [DEBUG]: epoch=058 train_loss=0.293205
+[2026-06-08 19:19:23] [DEBUG]: epoch=059 train_loss=0.289451
+[2026-06-08 19:19:24] [DEBUG]: epoch=060 train_loss=0.283871
+[2026-06-08 19:19:24] [DEBUG]: Saved checkpoint ../checkpoints/sasrec_yambda_homework_likes_epoch_060_state.pth
+[2026-06-08 19:19:24] [DEBUG]: epoch=061 train_loss=0.277255
+[2026-06-08 19:19:25] [DEBUG]: epoch=062 train_loss=0.273107
+[2026-06-08 19:19:25] [DEBUG]: epoch=063 train_loss=0.268405
+[2026-06-08 19:19:26] [DEBUG]: epoch=064 train_loss=0.264177
+[2026-06-08 19:19:26] [DEBUG]: epoch=065 train_loss=0.261073
+[2026-06-08 19:19:27] [DEBUG]: epoch=066 train_loss=0.255974
+[2026-06-08 19:19:27] [DEBUG]: epoch=067 train_loss=0.249959
+[2026-06-08 19:19:28] [DEBUG]: epoch=068 train_loss=0.246535
+[2026-06-08 19:19:28] [DEBUG]: epoch=069 train_loss=0.243347
+[2026-06-08 19:19:29] [DEBUG]: epoch=070 train_loss=0.238153
+[2026-06-08 19:19:29] [DEBUG]: Saved checkpoint ../checkpoints/sasrec_yambda_homework_likes_epoch_070_state.pth
+[2026-06-08 19:19:29] [DEBUG]: epoch=071 train_loss=0.235803
+[2026-06-08 19:19:30] [DEBUG]: epoch=072 train_loss=0.230466
+[2026-06-08 19:19:30] [DEBUG]: epoch=073 train_loss=0.228282
+[2026-06-08 19:19:31] [DEBUG]: epoch=074 train_loss=0.224311
+[2026-06-08 19:19:31] [DEBUG]: epoch=075 train_loss=0.219222
+[2026-06-08 19:19:31] [DEBUG]: epoch=076 train_loss=0.217462
+[2026-06-08 19:19:32] [DEBUG]: epoch=077 train_loss=0.213853
+[2026-06-08 19:19:32] [DEBUG]: epoch=078 train_loss=0.210011
+[2026-06-08 19:19:33] [DEBUG]: epoch=079 train_loss=0.210004
+[2026-06-08 19:19:33] [DEBUG]: epoch=080 train_loss=0.205541
+[2026-06-08 19:19:33] [DEBUG]: Saved checkpoint ../checkpoints/sasrec_yambda_homework_likes_epoch_080_state.pth
+[2026-06-08 19:19:34] [DEBUG]: epoch=081 train_loss=0.203220
+[2026-06-08 19:19:34] [DEBUG]: epoch=082 train_loss=0.199738
+[2026-06-08 19:19:35] [DEBUG]: epoch=083 train_loss=0.197652
+[2026-06-08 19:19:35] [DEBUG]: epoch=084 train_loss=0.193318
+[2026-06-08 19:19:36] [DEBUG]: epoch=085 train_loss=0.190667
+[2026-06-08 19:19:36] [DEBUG]: epoch=086 train_loss=0.189094
+[2026-06-08 19:19:37] [DEBUG]: epoch=087 train_loss=0.186453
+[2026-06-08 19:19:37] [DEBUG]: epoch=088 train_loss=0.183781
+[2026-06-08 19:19:38] [DEBUG]: epoch=089 train_loss=0.180431
+[2026-06-08 19:19:38] [DEBUG]: epoch=090 train_loss=0.179610
+[2026-06-08 19:19:38] [DEBUG]: Saved checkpoint ../checkpoints/sasrec_yambda_homework_likes_epoch_090_state.pth
+[2026-06-08 19:19:39] [DEBUG]: epoch=091 train_loss=0.177028
+[2026-06-08 19:19:39] [DEBUG]: epoch=092 train_loss=0.175616
+[2026-06-08 19:19:39] [DEBUG]: epoch=093 train_loss=0.172869
+[2026-06-08 19:19:40] [DEBUG]: epoch=094 train_loss=0.169986
+[2026-06-08 19:19:40] [DEBUG]: epoch=095 train_loss=0.168824
+[2026-06-08 19:19:41] [DEBUG]: epoch=096 train_loss=0.165942
+[2026-06-08 19:19:41] [DEBUG]: epoch=097 train_loss=0.165654
+[2026-06-08 19:19:42] [DEBUG]: epoch=098 train_loss=0.163092
+[2026-06-08 19:19:42] [DEBUG]: epoch=099 train_loss=0.159883
+[2026-06-08 19:19:43] [DEBUG]: epoch=100 train_loss=0.159775
+[2026-06-08 19:19:43] [DEBUG]: Saved checkpoint ../checkpoints/sasrec_yambda_homework_likes_epoch_100_state.pth
+[2026-06-08 19:19:43] [DEBUG]: Saved final checkpoint ../checkpoints/sasrec_yambda_homework_likes_final_state.pth
