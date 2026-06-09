@@ -13,24 +13,12 @@ class MetricCallback:
 
     def __call__(self, key, value, step_num, prefix):
         if step_num % self._on_step == 0:
-            self._tensorboard_writer.add_scalar(
-                f'{prefix}/{key}', value, step_num
-            )
+            self._tensorboard_writer.add_scalar(f'{prefix}/{key}', value, step_num)
             self._tensorboard_writer.flush()
 
 
 class InferenceCallback:
-    def __init__(
-            self,
-            tensorboard_writer,
-            step_name,
-            model,
-            dataloader,
-            on_step,
-            pred_prefix,
-            labels_prefix,
-            metrics=None,
-    ):
+    def __init__(self, tensorboard_writer, step_name, model, dataloader, on_step, pred_prefix, labels_prefix, metrics=None):
         self._tensorboard_writer = tensorboard_writer
         self._step_name = step_name
         self._model = model
@@ -57,11 +45,7 @@ class InferenceCallback:
                     batch.update(self._model(batch))
 
                     for metric_name, metric_function in self._metrics.items():
-                        running_params[metric_name].extend(metric_function(
-                            inputs=batch,
-                            pred_prefix=self._pred_prefix,
-                            labels_prefix=self._labels_prefix,
-                        ))
+                        running_params[metric_name].extend(metric_function(inputs=batch, pred_prefix=self._pred_prefix, labels_prefix=self._labels_prefix))
 
             for label, value in running_params.items():
                 results[label] = np.mean(value)

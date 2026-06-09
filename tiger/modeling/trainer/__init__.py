@@ -1,2 +1,3 @@
-from .callbacks import MetricCallback, InferenceCallback
-from .trainer import Trainer
+from .callbacks import InferenceCallback as InferenceCallback
+from .callbacks import MetricCallback as MetricCallback
+from .trainer import Trainer as Trainer

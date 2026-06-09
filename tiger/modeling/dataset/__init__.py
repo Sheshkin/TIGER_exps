@@ -1,1 +1,1 @@
-from .base import Dataset
+from .base import Dataset as Dataset

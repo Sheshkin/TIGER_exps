@@ -23,12 +23,7 @@ def main():
     LOGGER.debug('Training config: \n{}'.format(json.dumps(config, indent=2)))
     LOGGER.debug('Current DEVICE: {}'.format(utils.DEVICE))
 
-    dataset = Dataset.create(
-        inter_json_path=config['dataset']['inter_json_path'],
-        max_sequence_length=config['dataset']['max_sequence_length'],
-        sampler_type=config['dataset']['sampler_type'],
-        is_extended=False
-    )
+    dataset = Dataset.create(inter_json_path=config['dataset']['inter_json_path'], max_sequence_length=config['dataset']['max_sequence_length'], sampler_type=config['dataset']['sampler_type'], is_extended=False)
     dataset_num_items = dataset.num_items
     dataset_max_sequence_length = dataset.max_sequence_length
 
@@ -36,29 +31,11 @@ def main():
 
     batch_processor = BatchProcessor()
 
-    train_dataloader = DataLoader(
-        dataset=train_sampler,
-        batch_size=config['dataloader']['train_batch_size'],
-        drop_last=True,
-        shuffle=True,
-        collate_fn=batch_processor
-    )
+    train_dataloader = DataLoader(dataset=train_sampler, batch_size=config['dataloader']['train_batch_size'], drop_last=True, shuffle=True, collate_fn=batch_processor)
 
-    validation_dataloader = DataLoader(
-        dataset=validation_sampler,
-        batch_size=config['dataloader']['validation_batch_size'],
-        drop_last=False,
-        shuffle=False,
-        collate_fn=batch_processor
-    )
+    validation_dataloader = DataLoader(dataset=validation_sampler, batch_size=config['dataloader']['validation_batch_size'], drop_last=False, shuffle=False, collate_fn=batch_processor)
 
-    eval_dataloader = DataLoader(
-        dataset=test_sampler,
-        batch_size=config['dataloader']['validation_batch_size'],
-        drop_last=False,
-        shuffle=False,
-        collate_fn=batch_processor
-    )
+    eval_dataloader = DataLoader(dataset=test_sampler, batch_size=config['dataloader']['validation_batch_size'], drop_last=False, shuffle=False, collate_fn=batch_processor)
 
     model = SasRecModel(
         num_items=dataset_num_items,
@@ -71,7 +48,7 @@ def main():
         topk_k=config['model']['top_k'],
         dropout=config['model']['dropout'],
         layer_norm_eps=config['model']['layer_norm_eps'],
-        initializer_range=config['model']['initializer_range']
+        initializer_range=config['model']['initializer_range'],
     ).to(utils.DEVICE)
 
     total_params = sum(p.numel() for p in model.parameters())
@@ -80,25 +57,11 @@ def main():
     LOGGER.debug(f'Overall parameters: {total_params:,}')
     LOGGER.debug(f'Trainable parameters: {trainable_params:,}')
 
-    loss_function = BCELoss(
-        positive_prefix='positive_scores',
-        negative_prefix='negative_scores',
-        output_prefix='loss'
-    )
+    loss_function = BCELoss(positive_prefix='positive_scores', negative_prefix='negative_scores', output_prefix='loss')
 
-    optimizer = torch.optim.AdamW(
-        model.parameters(),
-        lr=config['optimizer']['lr'],
-    )
+    optimizer = torch.optim.AdamW(model.parameters(), lr=config['optimizer']['lr'])
 
-    ranking_metrics = {
-        'ndcg@5': NDCGMetric(5),
-        'ndcg@10': NDCGMetric(10),
-        'ndcg@20': NDCGMetric(20),
-        'recall@5': RecallMetric(5),
-        'recall@10': RecallMetric(10),
-        'recall@20': RecallMetric(20)
-    }
+    ranking_metrics = {'ndcg@5': NDCGMetric(5), 'ndcg@10': NDCGMetric(10), 'ndcg@20': NDCGMetric(20), 'recall@5': RecallMetric(5), 'recall@10': RecallMetric(10), 'recall@20': RecallMetric(20)}
 
     LOGGER.debug('Everything is ready for training process!')
 
@@ -116,7 +79,7 @@ def main():
         best_metric='ndcg@20',
         epochs_threshold=config.get('early_stopping_threshold', 40),
         valid_step=256,
-        eval_step=256
+        eval_step=256,
     )
 
     best_checkpoint = trainer.train()

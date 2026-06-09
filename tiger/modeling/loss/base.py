@@ -3,12 +3,7 @@ import torch.nn as nn
 
 
 class BCELoss(nn.Module):
-    def __init__(
-            self,
-            positive_prefix,
-            negative_prefix,
-            output_prefix=None
-    ):
+    def __init__(self, positive_prefix, negative_prefix, output_prefix=None):
         super().__init__()
         self._positive_prefix = positive_prefix
         self._negative_prefix = negative_prefix
@@ -19,11 +14,7 @@ class BCELoss(nn.Module):
         negative_scores = inputs[self._negative_prefix]  # (x)
         assert positive_scores.shape[0] == negative_scores.shape[0]
 
-        loss = torch.nn.functional.binary_cross_entropy_with_logits(
-            positive_scores, torch.ones_like(positive_scores)
-        ) + torch.nn.functional.binary_cross_entropy_with_logits(
-            negative_scores, torch.zeros_like(negative_scores)
-        )
+        loss = torch.nn.functional.binary_cross_entropy_with_logits(positive_scores, torch.ones_like(positive_scores)) + torch.nn.functional.binary_cross_entropy_with_logits(negative_scores, torch.zeros_like(negative_scores))
 
         if self._output_prefix is not None:
             inputs[self._output_prefix] = loss.cpu().item()

@@ -6,13 +6,13 @@ class NDCGMetric:
         self._k = k
 
     def __call__(self, inputs, pred_prefix, labels_prefix):
-        predictions = inputs[pred_prefix][:, :self._k].float()  # (batch_size, top_k_indices)
+        predictions = inputs[pred_prefix][:, : self._k].float()  # (batch_size, top_k_indices)
         labels = inputs[f'{labels_prefix}.ids'].float()  # (batch_size)
 
         assert labels.shape[0] == predictions.shape[0]
 
         hits = torch.eq(predictions, labels[..., None]).float()  # (batch_size, top_k_indices)
-        discount_factor = 1. / torch.log2(torch.arange(1, self._k + 1).float() + 1.).to(hits.device)  # (k)
+        discount_factor = 1.0 / torch.log2(torch.arange(1, self._k + 1).float() + 1.0).to(hits.device)  # (k)
         dcg = torch.einsum('bk,k->b', hits, discount_factor)  # (batch_size)
 
         return dcg.cpu().tolist()
@@ -33,9 +33,9 @@ class NDCGSemanticMetric:
         labels = labels.reshape(batch_size, 1, sid_length)
         offsetted_labels = labels + self._codebook_size * torch.arange(self._num_codebooks, device=labels.device)[None, None, :]
 
-        hits = (torch.eq(predictions[:, :self._k, :], offsetted_labels).sum(dim=-1) == sid_length).float() # (batch_size, top_k_indices)
+        hits = (torch.eq(predictions[:, : self._k, :], offsetted_labels).sum(dim=-1) == sid_length).float()  # (batch_size, top_k_indices)
 
-        discount_factor = 1 / torch.log2(torch.arange(1, self._k + 1, 1).float() + 1.).to(hits.device)  # (k)
+        discount_factor = 1 / torch.log2(torch.arange(1, self._k + 1, 1).float() + 1.0).to(hits.device)  # (k)
         dcg = torch.einsum('bk,k->b', hits, discount_factor)  # (batch_size)
 
         return dcg.cpu().tolist()
@@ -46,7 +46,7 @@ class RecallMetric:
         self._k = k
 
     def __call__(self, inputs, pred_prefix, labels_prefix):
-        predictions = inputs[pred_prefix][:, :self._k].float()  # (batch_size, top_k_indices)
+        predictions = inputs[pred_prefix][:, : self._k].float()  # (batch_size, top_k_indices)
         labels = inputs[f'{labels_prefix}.ids'].float()  # (batch_size)
 
         assert labels.shape[0] == predictions.shape[0]
@@ -72,7 +72,7 @@ class RecallSemanticMetric:
         labels = labels.reshape(batch_size, 1, sid_length)
         offsetted_labels = labels + self._codebook_size * torch.arange(self._num_codebooks, device=labels.device)[None, None, :]
 
-        hits = (torch.eq(predictions[:, :self._k, :], offsetted_labels).sum(dim=-1) == sid_length).float() # (batch_size, top_k_indices)
+        hits = (torch.eq(predictions[:, : self._k, :], offsetted_labels).sum(dim=-1) == sid_length).float()  # (batch_size, top_k_indices)
         recall = hits.sum(dim=-1)  # (batch_size)
 
         return recall.cpu().tolist()

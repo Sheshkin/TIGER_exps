@@ -11,24 +11,7 @@ LOGGER = create_logger(name=__name__)
 
 
 class Trainer:
-    def __init__(
-            self,
-            experiment_name,
-            train_dataloader,
-            validation_dataloader,
-            eval_dataloader,
-            model,
-            optimizer,
-            loss_function,
-            ranking_metrics,
-            epoch_cnt=None,
-            step_cnt=None,
-            best_metric=None,
-            epochs_threshold=40,
-            valid_step=256,
-            eval_step=256,
-            checkpoint_dir='../checkpoints'
-    ):
+    def __init__(self, experiment_name, train_dataloader, validation_dataloader, eval_dataloader, model, optimizer, loss_function, ranking_metrics, epoch_cnt=None, step_cnt=None, best_metric=None, epochs_threshold=40, valid_step=256, eval_step=256, checkpoint_dir='../checkpoints'):
         self._experiment_name = experiment_name
         self._train_dataloader = train_dataloader
         self._validation_dataloader = validation_dataloader
@@ -50,27 +33,9 @@ class Trainer:
 
         self._metric_callback = MetricCallback(tensorboard_writer=tensorboard_writer, on_step=1)
 
-        self._validation_callback = InferenceCallback(
-            tensorboard_writer=tensorboard_writer,
-            step_name='validation',
-            model=model,
-            dataloader=validation_dataloader,
-            on_step=valid_step,
-            metrics=ranking_metrics,
-            pred_prefix='predictions',
-            labels_prefix='labels'
-        )
+        self._validation_callback = InferenceCallback(tensorboard_writer=tensorboard_writer, step_name='validation', model=model, dataloader=validation_dataloader, on_step=valid_step, metrics=ranking_metrics, pred_prefix='predictions', labels_prefix='labels')
 
-        self._eval_callback = InferenceCallback(
-            tensorboard_writer=tensorboard_writer,
-            step_name='eval',
-            model=model,
-            dataloader=eval_dataloader,
-            on_step=eval_step,
-            metrics=ranking_metrics,
-            pred_prefix='predictions',
-            labels_prefix='labels'
-        )
+        self._eval_callback = InferenceCallback(tensorboard_writer=tensorboard_writer, step_name='eval', model=model, dataloader=eval_dataloader, on_step=eval_step, metrics=ranking_metrics, pred_prefix='predictions', labels_prefix='labels')
 
     def train(self):
         step_num = 0
@@ -88,8 +53,7 @@ class Trainer:
                 break
 
             if best_epoch + self._epochs_threshold < epoch_num:
-                LOGGER.debug(
-                    'There is no progress during {} epochs. Finish training'.format(self._epochs_threshold))
+                LOGGER.debug('There is no progress during {} epochs. Finish training'.format(self._epochs_threshold))
                 break
 
             LOGGER.debug(f'Start epoch {epoch_num}')
@@ -127,7 +91,8 @@ class Trainer:
                     assert False
                 elif (
                     best_checkpoint is None  # If no best checkpoint exists this one is taken
-                    or self._best_metric in validation_metrics and current_metric <= validation_metrics[self._best_metric]  # or if metrics improved compared to previous one
+                    or self._best_metric in validation_metrics
+                    and current_metric <= validation_metrics[self._best_metric]  # or if metrics improved compared to previous one
                 ):
                     print(step_num, validation_metrics[self._best_metric], current_metric, evaluation_metrics[self._best_metric])
                     current_metric = validation_metrics[self._best_metric]
@@ -159,10 +124,7 @@ class Trainer:
         self._model.load_state_dict(checkpoint)
 
     def _cleanup_checkpoints(self):
-        keep = {
-            Path(self._best_checkpoint_path).resolve(),
-            Path(self._final_checkpoint_path).resolve(),
-        }
+        keep = {Path(self._best_checkpoint_path).resolve(), Path(self._final_checkpoint_path).resolve()}
         for path in Path(self._checkpoint_dir).glob(f'{self._experiment_name}_*.pth'):
             if path.resolve() not in keep:
                 path.unlink()

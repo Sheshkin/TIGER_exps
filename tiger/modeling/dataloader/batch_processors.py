@@ -55,10 +55,6 @@ class BatchProcessor:
                     processed_batch[f'semantic_{prefix}.length'] = lengths * self._semantic_length
 
         if self._user_ids_count is not None:
-            processed_batch['hashed_user.ids'] = torch.tensor(
-                list(map(lambda x: murmurhash.hash(str(x)) % self._user_ids_count,
-                         processed_batch['user.ids'].tolist())),
-                dtype=torch.long
-            )
+            processed_batch['hashed_user.ids'] = torch.tensor(list(map(lambda x: murmurhash.hash(str(x)) % self._user_ids_count, processed_batch['user.ids'].tolist())), dtype=torch.long)
 
         return processed_batch

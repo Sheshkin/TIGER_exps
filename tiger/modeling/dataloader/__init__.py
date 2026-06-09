@@ -1,1 +1,1 @@
-from .batch_processors import BatchProcessor
+from .batch_processors import BatchProcessor as BatchProcessor

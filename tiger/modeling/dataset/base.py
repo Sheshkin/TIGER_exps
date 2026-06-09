@@ -7,14 +7,7 @@ LOGGER = logging.getLogger(__name__)
 
 
 class Dataset:
-    def __init__(
-            self,
-            train_sampler,
-            validation_sampler,
-            test_sampler,
-            num_items,
-            max_sequence_length
-    ):
+    def __init__(self, train_sampler, validation_sampler, test_sampler, num_items, max_sequence_length):
         self._train_sampler = train_sampler
         self._validation_sampler = validation_sampler
         self._test_sampler = test_sampler
@@ -47,28 +40,16 @@ class Dataset:
                 # sample = [1, 2, 3, 4, 5, 6, 7]
                 # sample = [1, 2, 3, 4, 5, 6, 7, 8]
                 for prefix_length in range(2, len(item_ids) - 2 + 1):
-                    train_dataset.append({
-                        'user.ids': [user_id],
-                        'item.ids': item_ids[:prefix_length],
-                    })
+                    train_dataset.append({'user.ids': [user_id], 'item.ids': item_ids[:prefix_length]})
             else:
                 # sample = [1, 2, 3, 4, 5, 6, 7, 8]
-                train_dataset.append({
-                    'user.ids': [user_id],
-                    'item.ids': item_ids[:-2],
-                })
+                train_dataset.append({'user.ids': [user_id], 'item.ids': item_ids[:-2]})
 
             # sample = [1, 2, 3, 4, 5, 6, 7, 8, 9]
-            validation_dataset.append({
-                'user.ids': [user_id],
-                'item.ids': item_ids[:-1],
-            })
+            validation_dataset.append({'user.ids': [user_id], 'item.ids': item_ids[:-1]})
 
             # sample = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
-            test_dataset.append({
-                'user.ids': [user_id],
-                'item.ids': item_ids,
-            })
+            test_dataset.append({'user.ids': [user_id], 'item.ids': item_ids})
 
         LOGGER.info(f'Train dataset size: {len(train_dataset)}')
         LOGGER.info(f'Validation dataset size: {len(validation_dataset)}')
@@ -84,7 +65,7 @@ class Dataset:
             validation_sampler=validation_sampler,
             test_sampler=test_sampler,
             num_items=max_item_id + 1,  # +1 added because our ids are 0-indexed
-            max_sequence_length=max_sequence_length
+            max_sequence_length=max_sequence_length,
         )
 
     def get_samplers(self):

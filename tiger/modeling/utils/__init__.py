@@ -13,20 +13,10 @@ DEVICE = torch.device('cuda') if torch.cuda.is_available() else torch.device('cp
 
 
 class TensorboardWriter(SummaryWriter):
-    def __init__(
-            self,
-            experiment_name,
-            logs_dir='../tensorboard_logs',
-            use_time=True
-        ):
+    def __init__(self, experiment_name, logs_dir='../tensorboard_logs', use_time=True):
         self._experiment_name = experiment_name
         os.makedirs(logs_dir, exist_ok=True)
-        super().__init__(
-            log_dir=os.path.join(
-                logs_dir,
-                f'{experiment_name}_{datetime.datetime.now().strftime("%Y-%m-%dT%H:%M" if use_time else "")}'
-            )
-        )
+        super().__init__(log_dir=os.path.join(logs_dir, f'{experiment_name}_{datetime.datetime.now().strftime("%Y-%m-%dT%H:%M" if use_time else "")}'))
 
     def add_scalar(self, *args, **kwargs):
         super().add_scalar(*args, **kwargs)
@@ -43,12 +33,7 @@ def parse_args():
     return params
 
 
-def create_logger(
-        name,
-        level=logging.DEBUG,
-        format='[%(asctime)s] [%(levelname)s]: %(message)s',
-        datefmt='%Y-%m-%d %H:%M:%S'
-):
+def create_logger(name, level=logging.DEBUG, format='[%(asctime)s] [%(levelname)s]: %(message)s', datefmt='%Y-%m-%d %H:%M:%S'):
     logging.basicConfig(level=level, format=format, datefmt=datefmt)
     logger = logging.getLogger(name)
     return logger
@@ -79,21 +64,12 @@ def create_masked_tensor(data, lengths, is_right_aligned=False):
     max_sequence_length = lengths.max().item()
 
     if len(data.shape) == 1:  # only indices
-        padded_tensor = torch.zeros(
-            batch_size, max_sequence_length,
-            dtype=data.dtype, device=DEVICE
-        )  # (batch_size, max_seq_len)
+        padded_tensor = torch.zeros(batch_size, max_sequence_length, dtype=data.dtype, device=DEVICE)  # (batch_size, max_seq_len)
     else:
         assert len(data.shape) == 2  # embeddings
-        padded_tensor = torch.zeros(
-            batch_size, max_sequence_length, data.shape[-1],
-            dtype=data.dtype, device=DEVICE
-        )  # (batch_size, max_seq_len, emb_dim)
+        padded_tensor = torch.zeros(batch_size, max_sequence_length, data.shape[-1], dtype=data.dtype, device=DEVICE)  # (batch_size, max_seq_len, emb_dim)
 
-    mask = torch.arange(
-        end=max_sequence_length,
-        device=DEVICE
-    )[None].tile([batch_size, 1]) < lengths[:, None]  # (batch_size, max_seq_len)
+    mask = torch.arange(end=max_sequence_length, device=DEVICE)[None].tile([batch_size, 1]) < lengths[:, None]  # (batch_size, max_seq_len)
 
     if is_right_aligned:
         mask = torch.flip(mask, dims=[-1])

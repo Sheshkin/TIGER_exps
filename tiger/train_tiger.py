@@ -24,44 +24,19 @@ def main():
     LOGGER.debug('Training config: \n{}'.format(json.dumps(config, indent=2)))
     LOGGER.debug('Current DEVICE: {}'.format(utils.DEVICE))
 
-    dataset = Dataset.create(
-        inter_json_path=config['dataset']['inter_json_path'],
-        max_sequence_length=config['dataset']['max_sequence_length'],
-        sampler_type=config['dataset']['sampler_type'],
-        is_extended=True
-    )
+    dataset = Dataset.create(inter_json_path=config['dataset']['inter_json_path'], max_sequence_length=config['dataset']['max_sequence_length'], sampler_type=config['dataset']['sampler_type'], is_extended=True)
 
     train_sampler, validation_sampler, test_sampler = dataset.get_samplers()
 
     num_codebooks = config['dataset']['num_codebooks']
     user_ids_count = config['model']['user_ids_count']
-    batch_processor = BatchProcessor.create(
-        config['dataset']['index_json_path'], num_codebooks, user_ids_count
-    )
+    batch_processor = BatchProcessor.create(config['dataset']['index_json_path'], num_codebooks, user_ids_count)
 
-    train_dataloader = DataLoader(
-        dataset=train_sampler,
-        batch_size=config['dataloader']['train_batch_size'],
-        drop_last=True,
-        shuffle=True,
-        collate_fn=batch_processor
-    )
+    train_dataloader = DataLoader(dataset=train_sampler, batch_size=config['dataloader']['train_batch_size'], drop_last=True, shuffle=True, collate_fn=batch_processor)
 
-    validation_dataloader = DataLoader(
-        dataset=validation_sampler,
-        batch_size=config['dataloader']['validation_batch_size'],
-        drop_last=False,
-        shuffle=False,
-        collate_fn=batch_processor
-    )
+    validation_dataloader = DataLoader(dataset=validation_sampler, batch_size=config['dataloader']['validation_batch_size'], drop_last=False, shuffle=False, collate_fn=batch_processor)
 
-    eval_dataloader = DataLoader(
-        dataset=test_sampler,
-        batch_size=config['dataloader']['validation_batch_size'],
-        drop_last=False,
-        shuffle=False,
-        collate_fn=batch_processor
-    )
+    eval_dataloader = DataLoader(dataset=test_sampler, batch_size=config['dataloader']['validation_batch_size'], drop_last=False, shuffle=False, collate_fn=batch_processor)
 
     model = TigerModel(
         embedding_dim=config['model']['embedding_dim'],
@@ -80,13 +55,7 @@ def main():
         dropout=config['model']['dropout'],
         layer_norm_eps=config['model']['layer_norm_eps'],
         initializer_range=config['model']['initializer_range'],
-        logits_processor=partial(
-            CorrectItemsLogitsProcessor,
-            config['dataset']['num_codebooks'],
-            config['model']['codebook_size'],
-            config['dataset']['index_json_path'],
-            config['model']['num_beams']
-        )
+        logits_processor=partial(CorrectItemsLogitsProcessor, config['dataset']['num_codebooks'], config['model']['codebook_size'], config['dataset']['index_json_path'], config['model']['num_beams']),
     ).to(utils.DEVICE)
 
     total_params = sum(p.numel() for p in model.parameters())
@@ -95,15 +64,9 @@ def main():
     LOGGER.debug(f'Overall parameters: {total_params:,}')
     LOGGER.debug(f'Trainable parameters: {trainable_params:,}')
 
-    loss_function = IdentityLoss(
-        predictions_prefix='loss',
-        output_prefix='loss'
-    )  # Passes through the loss computed inside the model without modification
+    loss_function = IdentityLoss(predictions_prefix='loss', output_prefix='loss')  # Passes through the loss computed inside the model without modification
 
-    optimizer = torch.optim.AdamW(
-        model.parameters(),
-        lr=config['optimizer']['lr'],
-    )
+    optimizer = torch.optim.AdamW(model.parameters(), lr=config['optimizer']['lr'])
 
     codebook_size = config['model']['codebook_size']
     ranking_metrics = {
@@ -112,7 +75,7 @@ def main():
         'ndcg@20': NDCGSemanticMetric(20, codebook_size, num_codebooks),
         'recall@5': RecallSemanticMetric(5, codebook_size, num_codebooks),
         'recall@10': RecallSemanticMetric(10, codebook_size, num_codebooks),
-        'recall@20': RecallSemanticMetric(20, codebook_size, num_codebooks)
+        'recall@20': RecallSemanticMetric(20, codebook_size, num_codebooks),
     }
 
     LOGGER.debug('Everything is ready for training process!')
@@ -131,7 +94,7 @@ def main():
         best_metric='ndcg@20',
         epochs_threshold=config.get('early_stopping_threshold', 40),
         valid_step=256,
-        eval_step=256
+        eval_step=256,
     )
 
     best_checkpoint = trainer.train()
