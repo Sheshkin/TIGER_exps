@@ -17,6 +17,7 @@ mkdir -p logs results
 
 export PYTHONUSERBASE="$HOME/tiger_project/.pyuser"
 export PATH="$PYTHONUSERBASE/bin:$PATH"
+export PYTHONPATH="$HOME/tiger_project:${PYTHONPATH:-}"
 export OMP_NUM_THREADS=2
 
 echo "Host: $(hostname)"
@@ -57,7 +58,7 @@ for i in "${!CHECKPOINTS[@]}"; do
   gpu=$((i % 8))
   echo "Starting eval for $name on GPU $gpu"
   (
-    CUDA_VISIBLE_DEVICES="$gpu" python3 evaluate_yambda_homework.py \
+    CUDA_VISIBLE_DEVICES="$gpu" python3 -m tiger.eval.evaluate_yambda_homework \
       --params "$CONFIG" \
       --checkpoint "$checkpoint" \
       --output-dir "$OUT_DIR/$name" \

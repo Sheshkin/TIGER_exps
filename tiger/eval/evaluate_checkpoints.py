@@ -9,12 +9,12 @@ import torch
 from transformers import LogitsProcessor
 from torch.utils.data import DataLoader
 
-from modeling import utils
-import modeling.models.tiger as tiger_module
-from modeling.dataloader import BatchProcessor
-from modeling.dataset import Dataset
-from modeling.models import SasRecModel, TigerModel, CorrectItemsLogitsProcessor
-from train_tiger_yambda_ddp import YambdaTargetDataset
+from tiger.core import utils
+import tiger.core.models.tiger as tiger_module
+from tiger.core.dataloader import BatchProcessor
+from tiger.core.dataset import Dataset
+from tiger.core.models import SasRecModel, TigerModel, CorrectItemsLogitsProcessor
+from tiger.train.train_tiger_yambda_ddp import YambdaTargetDataset
 
 
 TOPKS = (5, 10, 20)

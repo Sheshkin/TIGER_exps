@@ -15,10 +15,11 @@ rm -rf .venv
 
 export PYTHONUSERBASE="$HOME/tiger_project/.pyuser"
 export PATH="$PYTHONUSERBASE/bin:$PATH"
+export PYTHONPATH="$HOME/tiger_project:${PYTHONPATH:-}"
 
 python3 -m pip install --user --upgrade pip setuptools wheel
 python3 -m pip install --user torch==2.6.0+cu126 --index-url https://download.pytorch.org/whl/cu126
-python3 -m pip install --user -r requirements.txt
+python3 -m pip install --user murmurhash==1.0.13 numpy==2.1.2 tensorboard==2.20.0 transformers==4.50.3
 
 python3 - <<'PY'
 import torch

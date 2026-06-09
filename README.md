@@ -1,59 +1,67 @@
-# TIGER generative retrieval experiments
+# Эксперименты TIGER для генеративного поиска рекомендаций
 
-Code and artifacts for the final recommender systems project based on
-**Recommender Systems with Generative Retrieval**.
+Репозиторий содержит код и артефакты финального проекта по рекомендательным
+системам на основе статьи **Recommender Systems with Generative Retrieval**.
 
-This repository contains only the files used for the submitted experiments:
-training/evaluation code, configs, SLURM scripts, final logs, metric tables,
-TensorBoard logs, the final report, and the Yambda reference notebook. Datasets
-and checkpoints are intentionally excluded.
+В git лежат только файлы, нужные для воспроизведения и проверки наших
+экспериментов: код обучения и оценки, конфиги, SLURM-скрипты, финальные логи,
+таблицы с метриками, TensorBoard-логи и итоговый отчет. Датасеты и чекпоинты
+моделей намеренно не добавлены в git.
 
-## Layout
+Все важные обученные чекпоинты лежат отдельным архивом на Google Drive:
+[tiger_project_important_checkpoints.zip](https://drive.google.com/file/d/1PyyIMMvonhLgVr5CnQ4_6xpQPHId3hKj/view?usp=sharing).
+
+## Структура проекта
 
 ```text
 .
-├── tiger/        # TIGER/SASRec source code
-├── configs/      # configs used by the submitted runs
-├── scripts/      # preprocessing, training, evaluation, and sbatch scripts
-├── logs/         # logs for successful/reported cluster jobs
-├── results/      # metric CSV/JSON files used in the report
+├── tiger/        # Python-пакет проекта
+│   ├── core/     # датасеты, dataloader, модели, метрики, trainer, utils
+│   ├── train/    # entrypoint-скрипты для обучения
+│   └── eval/     # entrypoint-скрипты для оценки
+├── configs/      # конфиги всех запусков из работы
+├── scripts/      # preprocessing, обучение, evaluation и sbatch-скрипты
+├── logs/         # логи успешных/использованных запусков на кластере
+├── results/      # CSV/JSON с метриками, использованными в отчете
 ├── tensorboard_logs/
-├── reports/      # final report PDF and LaTeX source
-├── notebooks/    # trans.ipynb: reference Yambda homework pipeline
-└── requirements.txt
+└── report/       # итоговый PDF-отчет и LaTeX-исходник
 ```
 
-## Cluster Setup
+## Настройка на кластере
 
-All scripts assume this path on the cluster:
+Все sbatch-скрипты ожидают, что проект лежит на кластере по пути:
 
 ```bash
 ~/tiger_project
 ```
 
-Upload the repo:
+Загрузка репозитория на кластер:
 
 ```bash
 rsync -az --exclude data --exclude checkpoints ./ cluster:~/tiger_project/
 ```
 
-Create runtime directories:
+Создание runtime-директорий:
 
 ```bash
 ssh cluster 'cd ~/tiger_project && mkdir -p data checkpoints logs results tensorboard_logs'
 ```
 
-Install dependencies:
+Установка зависимостей:
 
 ```bash
 ssh cluster 'cd ~/tiger_project && sbatch scripts/setup_env.sbatch'
 ```
 
-## Datasets
+## Датасеты
 
-Datasets are not committed. Put them into `~/tiger_project/data`.
+Датасеты в репозиторий не добавлены. Их нужно положить в:
 
-Amazon TIGER reproduction expects:
+```text
+~/tiger_project/data
+```
+
+Для воспроизведения Amazon-экспериментов TIGER ожидается структура:
 
 ```text
 data/
@@ -62,11 +70,11 @@ data/
 └── Toys/
 ```
 
-Each Amazon directory should contain the extracted files from the TIGER Zenodo
-archive, including `inter.json`, `content_embeddings.pkl`, `index_rqvae.json`,
-and `index_rqkmeans.json`.
+В каждой Amazon-директории должны лежать распакованные файлы из Zenodo-архива
+TIGER, в том числе `inter.json`, `content_embeddings.pkl`, `index_rqvae.json`
+и `index_rqkmeans.json`.
 
-Yambda likes experiments expect:
+Для финальных экспериментов на Yambda likes ожидаются файлы:
 
 ```text
 data/Yambda/
@@ -75,35 +83,35 @@ data/Yambda/
 └── meta/embeddings.parquet
 ```
 
-The final preprocessed Yambda directory is created by
-`scripts/preprocess_yambda_homework.py` and is not stored in git.
+Финальная предобработанная директория Yambda создается скриптом
+`scripts/preprocess_yambda_homework.py` и в git не хранится.
 
-## Experiments
+## Эксперименты
 
-### 1. Amazon TIGER/SASRec Reproduction
+### 1. Воспроизведение TIGER/SASRec на Amazon
 
-Purpose: reproduce the original TIGER setup on Beauty, Sport, and Toys with
-RQ-VAE semantic IDs and SASRec baselines.
+Цель: повторить основную постановку статьи на датасетах Beauty, Sport и Toys:
+TIGER с RQ-VAE semantic IDs и SASRec как sequential baseline.
 
-Run:
+Запуск всех reproduction-джоб:
 
 ```bash
 cd ~/tiger_project
 bash scripts/submit_reproduction.sh
 ```
 
-Individual jobs are launched through:
+Отдельные джобы запускаются через:
 
 ```bash
-sbatch scripts/run_train.sbatch train_sasrec.py ../configs/beauty/sasrec.json
-sbatch scripts/run_train.sbatch train_tiger.py ../configs/beauty/tiger_rqvae.json
+sbatch scripts/run_train.sbatch tiger.train.train_sasrec ../configs/beauty/sasrec.json
+sbatch scripts/run_train.sbatch tiger.train.train_tiger ../configs/beauty/tiger_rqvae.json
 ```
 
-Analogous configs exist for `sport` and `toys`.
+Аналогичные конфиги есть для `sport` и `toys`.
 
-Metrics: `recall@20`, `ndcg@20`.
+Основные метрики: `recall@20`, `ndcg@20`.
 
-Stored outputs:
+Сохраненные артефакты:
 
 ```text
 logs/sasrec_*.*
@@ -113,59 +121,59 @@ logs/tiger_toys-190942.*
 results/checkpoint_metrics_191391/
 ```
 
-### 2. Amazon Semantic-ID Ablations
+### 2. Ablation semantic ID на Amazon
 
-Purpose: compare learned RQ-VAE IDs with Random IDs, Content-LSH IDs, and
-RQ-KMeans IDs on Amazon datasets.
+Цель: сравнить обучаемые RQ-VAE IDs с альтернативными схемами кодирования
+товаров: Random IDs, Content-LSH IDs и RQ-KMeans IDs.
 
-Run:
+Полный запуск:
 
 ```bash
 sbatch scripts/run_id_ablation_experiments.sbatch
 ```
 
-The script prepares alternative item indices with:
+Подготовка альтернативных индексов выполняется скриптом:
 
 ```bash
 python3 scripts/prepare_id_experiments.py
 ```
 
-Then it trains the Random, Content-LSH, and RQ-KMeans configs for Beauty,
-Sport, and Toys.
+После подготовки обучаются Random, Content-LSH и RQ-KMeans конфиги для Beauty,
+Sport и Toys.
 
-Metrics: `recall@20`, `ndcg@20`.
+Основные метрики: `recall@20`, `ndcg@20`.
 
-Stored outputs:
+Сохраненные артефакты:
 
 ```text
 logs/tiger_ids-191408.*
-reports/tiger_report.pdf
+report/tiger_final.pdf
 ```
 
-### 3. Yambda Temporal Sanity Runs
+### 3. Sanity-запуски TIGER на Yambda temporal split
 
-Purpose: verify that TIGER runs on Yambda temporal splits before the final
-likes pipeline.
+Цель: проверить, что TIGER технически запускается на Yambda temporal split до
+финального likes-пайплайна.
 
-Preprocess:
+Предобработка:
 
 ```bash
 sbatch scripts/preprocess_yambda.sbatch
 ```
 
-Train:
+Обучение:
 
 ```bash
 sbatch scripts/run_yambda_full_ddp.sbatch
 ```
 
-Additional Yambda ID ablations:
+Дополнительные ablation-запуски для Yambda temporal split:
 
 ```bash
 sbatch scripts/run_yambda_id_ablation_experiments.sbatch
 ```
 
-Stored logs:
+Сохраненные логи:
 
 ```text
 logs/yambda_prep-190945.*
@@ -175,29 +183,29 @@ logs/tiger_yambda_full_ddp-191347.*
 logs/yambda_ids-191912.*
 ```
 
-### 4. Final Yambda Likes Pipeline
+### 4. Финальный пайплайн Yambda likes
 
-Purpose: use the preprocessing protocol from `notebooks/trans.ipynb`: likes
-only, temporal split, last 7 days as multi-target test events, 5-core item
-filter, and embedding-backed catalog.
+Цель: использовать Yambda likes в постановке, близкой к домашнему заданию:
+только лайки, temporal split, последние 7 дней как multi-target test events,
+5-core фильтр по айтемам и каталог только из айтемов с content-эмбеддингами.
 
-Train first 100 epochs:
+Обучение первых 100 эпох:
 
 ```bash
 sbatch scripts/run_yambda_homework_tiger.sbatch
 ```
 
-Continue to 150 epochs and evaluate:
+Продолжение до 150 эпох и последующая оценка:
 
 ```bash
 sbatch scripts/run_yambda_homework_continue_eval.sbatch
 ```
 
-Manual evaluation example:
+Пример ручного evaluation-запуска:
 
 ```bash
 cd ~/tiger_project/tiger
-python3 evaluate_yambda_homework.py \
+python3 -m tiger.eval.evaluate_yambda_homework \
   --params ../configs/yambda/tiger_hash_homework_likes_ddp.json \
   --checkpoint ../checkpoints/tiger_yambda_hash_homework_likes_ddp_epoch_130_state.pth \
   --output-dir ../results/example_eval \
@@ -205,10 +213,10 @@ python3 evaluate_yambda_homework.py \
   --batch-size 8
 ```
 
-Metrics: `hitrate`, `recall`, `ndcg`, and `coverage` at `@5`, `@10`, `@20`,
-and `@100`.
+Метрики: `hitrate`, `recall`, `ndcg` и `coverage` на `@5`, `@10`, `@20`,
+`@100`.
 
-Stored outputs:
+Сохраненные артефакты:
 
 ```text
 logs/tiger_yh-192319.*
@@ -217,20 +225,20 @@ results/yambda_homework_eval_192465/
 results/yambda_homework_eval_150ep_192480/
 ```
 
-### 5. SASRec on Final Yambda Likes
+### 5. SASRec на финальном Yambda likes split
 
-Purpose: provide a sequential SASRec baseline for the same final Yambda likes
-split used by TIGER. This is separate from the older `time_top50000` sanity
-baseline and evaluates against the same multi-target last-7-days test labels.
+Цель: получить sequential baseline SASRec для того же финального Yambda likes
+split, на котором оценивается TIGER. Этот запуск отделен от более старого
+`time_top50000` sanity baseline и оценивается на тех же multi-target test labels
+за последние 7 дней.
 
-Run:
+Запуск:
 
 ```bash
 sbatch scripts/run_yambda_homework_sasrec.sbatch
 ```
 
-The script trains without intermediate validation and evaluates the final
-checkpoint with:
+Скрипт обучает модель без промежуточной валидации и считает финальные метрики:
 
 ```text
 hitrate@5/10/20/100
@@ -239,7 +247,7 @@ ndcg@5/10/20/100
 coverage@5/10/20/100
 ```
 
-Expected outputs:
+Ожидаемые выходы:
 
 ```text
 logs/sasrec_yh-<job_id>.*
@@ -247,42 +255,42 @@ results/sasrec_yambda_homework_likes_<job_id>/metrics.csv
 results/sasrec_yambda_homework_likes_<job_id>/metrics.json
 ```
 
-### 6. Yambda Likes Semantic-ID Ablations
+### 6. Ablation semantic ID на Yambda likes
 
-Purpose: run Random, Content-LSH, and RQ-KMeans ID ablations on the final
+Цель: запустить Random, Content-LSH и RQ-KMeans ID ablations на финальном
 Yambda likes split.
 
-Run:
+Полный запуск:
 
 ```bash
 sbatch scripts/run_yambda_homework_id_ablation_experiments.sbatch
 ```
 
-Prepare only:
+Только подготовка ID-индексов:
 
 ```bash
 python3 scripts/prepare_yambda_homework_id_experiments.py
 ```
 
-Full checkpoint sweep after that job:
+Полный подсчет метрик по чекпоинтам после завершения обучения:
 
 ```bash
 sbatch --dependency=afterok:<job_id> scripts/evaluate_yambda_homework_full_suite.sbatch
 ```
 
-### 7. Inference-Only Experiments
+### 7. Inference-only эксперименты
 
-Purpose: evaluate decoding choices without retraining: popularity baseline,
-beam size, invalid semantic IDs, filtering, temperature, and diversity/coverage
+Цель: проверить эффекты, не требующие переобучения модели: popularity baseline,
+beam size, invalid semantic IDs, filtering, temperature и diversity/coverage
 proxies.
 
-Run all datasets:
+Запуск для всех датасетов:
 
 ```bash
 sbatch scripts/evaluate_inference_experiments.sbatch
 ```
 
-Run one dataset:
+Запуск для одного датасета:
 
 ```bash
 sbatch scripts/evaluate_inference_dataset.sbatch Beauty
@@ -291,7 +299,7 @@ sbatch scripts/evaluate_inference_dataset.sbatch Toys
 sbatch scripts/evaluate_inference_dataset.sbatch Yambda
 ```
 
-Stored outputs:
+Сохраненные результаты:
 
 ```text
 results/inference_experiments_192247_Beauty/
@@ -300,48 +308,23 @@ results/inference_experiments_192249_Toys/
 results/inference_experiments_192250_Yambda/
 ```
 
-### 8. Semantic-ID Utilization Diagnostic
+### 8. Диагностика утилизации semantic IDs
 
-Purpose: measure whether codebooks collapse or distribute items across codes.
+Цель: проверить, не схлопываются ли codebooks и насколько равномерно айтемы
+распределяются по semantic ID токенам.
 
-Run:
+Запуск:
 
 ```bash
 sbatch scripts/analyze_semantic_id_utilization.sbatch
 ```
 
-Metrics: used token count, normalized entropy, effective token count, top-1
-mass, and Gini coefficient per codebook.
+Метрики: число использованных токенов, normalized entropy, effective token
+count, top-1 mass и Gini coefficient по каждому codebook.
 
-Stored outputs:
+Сохраненные результаты:
 
 ```text
 logs/sid_util-192599.*
 results/semantic_id_utilization_192599/
 ```
-
-## Report
-
-Final report:
-
-```text
-reports/tiger_report.pdf
-reports/tiger_report.tex
-```
-
-Rebuild:
-
-```bash
-cd reports
-latexmk -xelatex -interaction=nonstopmode tiger_report.tex
-```
-
-## Omitted Artifacts
-
-The following are intentionally excluded:
-
-- datasets: `data/`
-- model checkpoints: `checkpoints/`
-- Python environments: `.pyuser/`, `.venv/`
-- downloaded archives: `_downloads/`
-- failed smoke-test logs and duplicate intermediate result folders

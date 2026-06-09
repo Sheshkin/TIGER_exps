@@ -19,6 +19,7 @@ mkdir -p logs checkpoints tensorboard_logs
 
 export PYTHONUSERBASE="$HOME/tiger_project/.pyuser"
 export PATH="$PYTHONUSERBASE/bin:$PATH"
+export PYTHONPATH="$HOME/tiger_project:${PYTHONPATH:-}"
 export OMP_NUM_THREADS="${SLURM_CPUS_PER_TASK:-8}"
 export NCCL_DEBUG=WARN
 
@@ -27,4 +28,4 @@ echo "CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES:-unset}"
 nvidia-smi || true
 
 cd "$HOME/tiger_project/tiger"
-torchrun --standalone --nnodes=1 --nproc_per_node=8 train_tiger_ddp.py --params "$CONFIG_PATH"
+torchrun --standalone --nnodes=1 --nproc_per_node=8 --module tiger.train.train_tiger_ddp --params "$CONFIG_PATH"

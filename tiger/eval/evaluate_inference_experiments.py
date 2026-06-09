@@ -10,12 +10,12 @@ import torch
 from torch.utils.data import DataLoader
 from transformers import LogitsProcessor
 
-from modeling import utils
-import modeling.models.tiger as tiger_module
-from modeling.dataloader import BatchProcessor
-from modeling.dataset import Dataset
-from modeling.models import TigerModel, CorrectItemsLogitsProcessor
-from modeling.utils import create_masked_tensor, fix_random_seed
+from tiger.core import utils
+import tiger.core.models.tiger as tiger_module
+from tiger.core.dataloader import BatchProcessor
+from tiger.core.dataset import Dataset
+from tiger.core.models import TigerModel, CorrectItemsLogitsProcessor
+from tiger.core.utils import create_masked_tensor, fix_random_seed
 
 
 TOPKS = (5, 10, 20)
@@ -431,7 +431,7 @@ def write_rows(rows, output_dir):
 
 def main():
     args = parse_args()
-    fix_random_seed(42)
+    fix_random_seed(322)
     device = torch.device(args.device)
     utils.DEVICE = device
     tiger_module.DEVICE = device

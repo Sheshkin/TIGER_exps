@@ -76,7 +76,6 @@ def main():
     item_to_new = {int(item): idx for idx, item in enumerate(catalog_original.tolist())}
     print(f"Catalog after core+embeddings: {len(catalog_original):,}", flush=True)
 
-    flat_item_set = set(catalog_original.tolist())
     train_users = set(
         int(u)
         for u in np.unique(flat_uid[(flat_ts < test_cut) & np.isin(flat_items, catalog_original)])

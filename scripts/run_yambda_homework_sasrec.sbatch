@@ -15,6 +15,7 @@ mkdir -p logs checkpoints tensorboard_logs results
 
 export PYTHONUSERBASE="$HOME/tiger_project/.pyuser"
 export PATH="$PYTHONUSERBASE/bin:$PATH"
+export PYTHONPATH="$HOME/tiger_project:${PYTHONPATH:-}"
 export OMP_NUM_THREADS="${SLURM_CPUS_PER_TASK:-8}"
 
 CONFIG="../configs/yambda/sasrec_homework_likes.json"
@@ -25,6 +26,6 @@ echo "CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES:-unset}"
 nvidia-smi || true
 
 cd "$HOME/tiger_project/tiger"
-python3 train_sasrec_yambda_homework.py \
+python3 -m tiger.train.train_sasrec_yambda_homework \
   --params "$CONFIG" \
   --output-dir "$OUT_DIR"

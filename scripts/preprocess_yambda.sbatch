@@ -14,6 +14,7 @@ mkdir -p logs
 
 export PYTHONUSERBASE="$HOME/tiger_project/.pyuser"
 export PATH="$PYTHONUSERBASE/bin:$PATH"
+export PYTHONPATH="$HOME/tiger_project:${PYTHONPATH:-}"
 
 python3 -m pip install --user pyarrow==20.0.0
 

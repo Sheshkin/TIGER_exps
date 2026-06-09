@@ -8,14 +8,14 @@ import numpy as np
 import torch
 from torch.utils.data import DataLoader, Dataset
 
-from modeling import utils
-from modeling.loss import BCELoss
-from modeling.models import SasRecModel
-from modeling.utils import create_logger, fix_random_seed
+from tiger.core import utils
+from tiger.core.loss import BCELoss
+from tiger.core.models import SasRecModel
+from tiger.core.utils import create_logger, fix_random_seed
 
 
 LOGGER = create_logger(name=__name__)
-SEED_VALUE = 42
+SEED_VALUE = 322
 
 
 class SequenceDataset(Dataset):

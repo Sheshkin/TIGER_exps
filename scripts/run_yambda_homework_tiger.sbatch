@@ -17,6 +17,7 @@ mkdir -p logs checkpoints tensorboard_logs results
 
 export PYTHONUSERBASE="$HOME/tiger_project/.pyuser"
 export PATH="$PYTHONUSERBASE/bin:$PATH"
+export PYTHONPATH="$HOME/tiger_project:${PYTHONPATH:-}"
 export OMP_NUM_THREADS="${SLURM_CPUS_PER_TASK:-8}"
 export NCCL_DEBUG=WARN
 
@@ -34,4 +35,4 @@ python3 scripts/preprocess_yambda_homework.py \
   --max-sequence-length 100
 
 cd "$HOME/tiger_project/tiger"
-torchrun --standalone --nnodes=1 --nproc_per_node=8 train_tiger_yambda_ddp.py --params "$CONFIG"
+torchrun --standalone --nnodes=1 --nproc_per_node=8 --module tiger.train.train_tiger_yambda_ddp --params "$CONFIG"

@@ -13,16 +13,16 @@ from torch.utils.data import DataLoader
 from torch.utils.data.distributed import DistributedSampler
 from torch.utils.tensorboard import SummaryWriter
 
-from modeling import utils
-from modeling.dataloader import BatchProcessor
-from modeling.dataset import Dataset
-from modeling.metric import NDCGSemanticMetric, RecallSemanticMetric
-from modeling.models import CorrectItemsLogitsProcessor, TigerModel
-from modeling.utils import create_logger, fix_random_seed
+from tiger.core import utils
+from tiger.core.dataloader import BatchProcessor
+from tiger.core.dataset import Dataset
+from tiger.core.metric import NDCGSemanticMetric, RecallSemanticMetric
+from tiger.core.models import CorrectItemsLogitsProcessor, TigerModel
+from tiger.core.utils import create_logger, fix_random_seed
 
 
 LOGGER = create_logger(name=__name__)
-SEED_VALUE = 42
+SEED_VALUE = 322
 
 
 def parse_args():

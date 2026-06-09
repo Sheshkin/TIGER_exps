@@ -19,6 +19,7 @@ mkdir -p logs results
 
 export PYTHONUSERBASE="$HOME/tiger_project/.pyuser"
 export PATH="$PYTHONUSERBASE/bin:$PATH"
+export PYTHONPATH="$HOME/tiger_project:${PYTHONPATH:-}"
 export OMP_NUM_THREADS="${SLURM_CPUS_PER_TASK:-8}"
 
 OUT_DIR="$HOME/tiger_project/results/inference_experiments_${SLURM_JOB_ID}_${DATASET}"
@@ -29,7 +30,7 @@ echo "CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES:-unset}"
 nvidia-smi || true
 
 cd "$HOME/tiger_project/tiger"
-python3 evaluate_inference_experiments.py \
+python3 -m tiger.eval.evaluate_inference_experiments \
   --datasets "$DATASET" \
   --output-dir "$OUT_DIR" \
   --batch-size 64 \

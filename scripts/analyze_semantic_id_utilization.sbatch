@@ -17,7 +17,7 @@ mkdir -p logs results
 
 export PYTHONUSERBASE="$HOME/tiger_project/.pyuser"
 export PATH="$PYTHONUSERBASE/bin:$PATH"
-export PYTHONPATH="$HOME/tiger_project/tiger:${PYTHONPATH:-}"
+export PYTHONPATH="$HOME/tiger_project:${PYTHONPATH:-}"
 export OMP_NUM_THREADS="${SLURM_CPUS_PER_TASK:-8}"
 
 echo "Host: $(hostname)"

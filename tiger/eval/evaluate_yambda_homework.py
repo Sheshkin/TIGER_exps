@@ -9,10 +9,10 @@ import torch
 from torch.utils.data import DataLoader, Dataset
 from transformers import LogitsProcessor
 
-from modeling import utils
-import modeling.models.tiger as tiger_module
-from modeling.dataloader import BatchProcessor
-from modeling.models import TigerModel
+from tiger.core import utils
+import tiger.core.models.tiger as tiger_module
+from tiger.core.dataloader import BatchProcessor
+from tiger.core.models import TigerModel
 
 
 class HomeworkTargetDataset(Dataset):

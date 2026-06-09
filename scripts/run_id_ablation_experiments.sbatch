@@ -17,6 +17,7 @@ mkdir -p logs checkpoints tensorboard_logs
 
 export PYTHONUSERBASE="$HOME/tiger_project/.pyuser"
 export PATH="$PYTHONUSERBASE/bin:$PATH"
+export PYTHONPATH="$HOME/tiger_project:${PYTHONPATH:-}"
 export OMP_NUM_THREADS="${SLURM_CPUS_PER_TASK:-8}"
 export NCCL_DEBUG=WARN
 
@@ -41,6 +42,6 @@ CONFIGS=(
 cd "$HOME/tiger_project/tiger"
 for config_path in "${CONFIGS[@]}"; do
   echo "=== START ${config_path} $(date -Is) ==="
-  torchrun --standalone --nnodes=1 --nproc_per_node=8 train_tiger_ddp.py --params "$config_path"
+  torchrun --standalone --nnodes=1 --nproc_per_node=8 --module tiger.train.train_tiger_ddp --params "$config_path"
   echo "=== DONE ${config_path} $(date -Is) ==="
 done

@@ -1,19 +1,20 @@
 import json
+from functools import partial
 
 import torch
 from torch.utils.data import DataLoader
 
-from modeling import utils
-from modeling.dataloader import BatchProcessor
-from modeling.dataset import Dataset
-from modeling.loss import BCELoss
-from modeling.metric import NDCGMetric, RecallMetric
-from modeling.models import SasRecModel
-from modeling.trainer import Trainer
-from modeling.utils import parse_args, create_logger, fix_random_seed
+from tiger.core import utils
+from tiger.core.dataloader import BatchProcessor
+from tiger.core.dataset import Dataset
+from tiger.core.loss import IdentityLoss
+from tiger.core.metric import NDCGSemanticMetric, RecallSemanticMetric
+from tiger.core.models import TigerModel, CorrectItemsLogitsProcessor
+from tiger.core.trainer import Trainer
+from tiger.core.utils import parse_args, create_logger, fix_random_seed
 
 LOGGER = create_logger(name=__name__)
-SEED_VALUE = 42
+SEED_VALUE = 322
 
 
 def main():
@@ -23,13 +24,13 @@ def main():
     LOGGER.debug('Training config: \n{}'.format(json.dumps(config, indent=2)))
     LOGGER.debug('Current DEVICE: {}'.format(utils.DEVICE))
 
-    dataset = Dataset.create(inter_json_path=config['dataset']['inter_json_path'], max_sequence_length=config['dataset']['max_sequence_length'], sampler_type=config['dataset']['sampler_type'], is_extended=False)
-    dataset_num_items = dataset.num_items
-    dataset_max_sequence_length = dataset.max_sequence_length
+    dataset = Dataset.create(inter_json_path=config['dataset']['inter_json_path'], max_sequence_length=config['dataset']['max_sequence_length'], sampler_type=config['dataset']['sampler_type'], is_extended=True)
 
     train_sampler, validation_sampler, test_sampler = dataset.get_samplers()
 
-    batch_processor = BatchProcessor()
+    num_codebooks = config['dataset']['num_codebooks']
+    user_ids_count = config['model']['user_ids_count']
+    batch_processor = BatchProcessor.create(config['dataset']['index_json_path'], num_codebooks, user_ids_count)
 
     train_dataloader = DataLoader(dataset=train_sampler, batch_size=config['dataloader']['train_batch_size'], drop_last=True, shuffle=True, collate_fn=batch_processor)
 
@@ -37,18 +38,24 @@ def main():
 
     eval_dataloader = DataLoader(dataset=test_sampler, batch_size=config['dataloader']['validation_batch_size'], drop_last=False, shuffle=False, collate_fn=batch_processor)
 
-    model = SasRecModel(
-        num_items=dataset_num_items,
-        max_sequence_length=dataset_max_sequence_length,
+    model = TigerModel(
         embedding_dim=config['model']['embedding_dim'],
+        codebook_size=config['model']['codebook_size'],
+        sem_id_len=num_codebooks,
+        user_ids_count=user_ids_count,
+        num_positions=config['model']['num_positions'],
         num_heads=config['model']['num_heads'],
-        num_layers=config['model']['num_layers'],
+        num_encoder_layers=config['model']['num_encoder_layers'],
+        num_decoder_layers=config['model']['num_decoder_layers'],
         dim_feedforward=config['model']['dim_feedforward'],
-        activation=utils.get_activation_function(config['model']['activation']),
-        topk_k=config['model']['top_k'],
+        num_beams=config['model']['num_beams'],
+        num_return_sequences=config['model']['top_k'],
+        activation=config['model']['activation'],
+        d_kv=config['model']['d_kv'],
         dropout=config['model']['dropout'],
         layer_norm_eps=config['model']['layer_norm_eps'],
         initializer_range=config['model']['initializer_range'],
+        logits_processor=partial(CorrectItemsLogitsProcessor, config['dataset']['num_codebooks'], config['model']['codebook_size'], config['dataset']['index_json_path'], config['model']['num_beams']),
     ).to(utils.DEVICE)
 
     total_params = sum(p.numel() for p in model.parameters())
@@ -57,11 +64,19 @@ def main():
     LOGGER.debug(f'Overall parameters: {total_params:,}')
     LOGGER.debug(f'Trainable parameters: {trainable_params:,}')
 
-    loss_function = BCELoss(positive_prefix='positive_scores', negative_prefix='negative_scores', output_prefix='loss')
+    loss_function = IdentityLoss(predictions_prefix='loss', output_prefix='loss')  # Passes through the loss computed inside the model without modification
 
     optimizer = torch.optim.AdamW(model.parameters(), lr=config['optimizer']['lr'])
 
-    ranking_metrics = {'ndcg@5': NDCGMetric(5), 'ndcg@10': NDCGMetric(10), 'ndcg@20': NDCGMetric(20), 'recall@5': RecallMetric(5), 'recall@10': RecallMetric(10), 'recall@20': RecallMetric(20)}
+    codebook_size = config['model']['codebook_size']
+    ranking_metrics = {
+        'ndcg@5': NDCGSemanticMetric(5, codebook_size, num_codebooks),
+        'ndcg@10': NDCGSemanticMetric(10, codebook_size, num_codebooks),
+        'ndcg@20': NDCGSemanticMetric(20, codebook_size, num_codebooks),
+        'recall@5': RecallSemanticMetric(5, codebook_size, num_codebooks),
+        'recall@10': RecallSemanticMetric(10, codebook_size, num_codebooks),
+        'recall@20': RecallSemanticMetric(20, codebook_size, num_codebooks),
+    }
 
     LOGGER.debug('Everything is ready for training process!')
 
@@ -86,6 +101,7 @@ def main():
     trainer.save()
 
     LOGGER.debug('Training finished!')
+    LOGGER.debug('Final evaluation is being performed...')
 
     trainer.load(best_checkpoint)
     trainer.eval()

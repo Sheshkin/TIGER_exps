@@ -10,11 +10,11 @@ import torch
 from torch.utils.data import DataLoader, Dataset as TorchDataset
 from transformers import LogitsProcessor
 
-from modeling import utils
-from modeling.dataloader import BatchProcessor
-from modeling.dataset import Dataset
-from modeling.models import CorrectItemsLogitsProcessor, TigerModel
-import modeling.models.tiger as tiger_module
+from tiger.core import utils
+from tiger.core.dataloader import BatchProcessor
+from tiger.core.dataset import Dataset
+from tiger.core.models import CorrectItemsLogitsProcessor, TigerModel
+import tiger.core.models.tiger as tiger_module
 
 
 DEFAULT_SPECS = {

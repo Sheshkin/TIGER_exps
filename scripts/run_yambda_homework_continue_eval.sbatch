@@ -17,6 +17,7 @@ mkdir -p logs checkpoints tensorboard_logs results
 
 export PYTHONUSERBASE="$HOME/tiger_project/.pyuser"
 export PATH="$PYTHONUSERBASE/bin:$PATH"
+export PYTHONPATH="$HOME/tiger_project:${PYTHONPATH:-}"
 export OMP_NUM_THREADS="${SLURM_CPUS_PER_TASK:-8}"
 export NCCL_DEBUG=WARN
 
@@ -35,7 +36,7 @@ fi
 
 cd "$HOME/tiger_project/tiger"
 echo "Continue training from ${EXPERIMENT}_final_state.pth to epoch 150"
-torchrun --standalone --nnodes=1 --nproc_per_node=8 train_tiger_yambda_ddp.py --params "$CONFIG"
+torchrun --standalone --nnodes=1 --nproc_per_node=8 --module tiger.train.train_tiger_yambda_ddp --params "$CONFIG"
 
 echo "Training finished; evaluating new checkpoints"
 mkdir -p "$OUT_DIR"
@@ -67,7 +68,7 @@ for i in "${!CHECKPOINTS[@]}"; do
   gpu=$((i % 8))
   echo "Starting eval for $name on GPU $gpu"
   (
-    CUDA_VISIBLE_DEVICES="$gpu" python3 evaluate_yambda_homework.py \
+    CUDA_VISIBLE_DEVICES="$gpu" python3 -m tiger.eval.evaluate_yambda_homework \
       --params "$CONFIG" \
       --checkpoint "$checkpoint" \
       --output-dir "$OUT_DIR/$name" \

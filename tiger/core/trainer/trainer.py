@@ -4,8 +4,8 @@ from pathlib import Path
 
 import torch
 
-from modeling.trainer import MetricCallback, InferenceCallback
-from modeling.utils import create_logger, TensorboardWriter, DEVICE
+from tiger.core.trainer import MetricCallback, InferenceCallback
+from tiger.core.utils import create_logger, TensorboardWriter, DEVICE
 
 LOGGER = create_logger(name=__name__)
 

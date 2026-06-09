@@ -8,11 +8,11 @@ import numpy as np
 import torch
 from torch.utils.data import DataLoader
 
-from evaluate_yambda_homework import HomeworkBatchProcessor, HomeworkTargetDataset, build_model as build_tiger_model, checkpoint_state, decode_predictions as decode_tiger_predictions, load_json, load_offset_mapping, move_to_device
-from modeling import utils
-import modeling.models.tiger as tiger_module
-from modeling.models import SasRecModel
-from train_sasrec_yambda_homework import EvalDataset, collate_eval, move_batch
+from tiger.eval.evaluate_yambda_homework import HomeworkBatchProcessor, HomeworkTargetDataset, build_model as build_tiger_model, checkpoint_state, decode_predictions as decode_tiger_predictions, load_json, load_offset_mapping, move_to_device
+from tiger.core import utils
+import tiger.core.models.tiger as tiger_module
+from tiger.core.models import SasRecModel
+from tiger.train.train_sasrec_yambda_homework import EvalDataset, collate_eval, move_batch
 
 
 TOPKS = [20, 100]

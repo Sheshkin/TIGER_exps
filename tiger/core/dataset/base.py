@@ -1,7 +1,7 @@
 import json
 import logging
 
-from modeling.dataset.samplers import TrainSampler, EvalSampler
+from tiger.core.dataset.samplers import TrainSampler, EvalSampler
 
 LOGGER = logging.getLogger(__name__)
 

@@ -17,6 +17,7 @@ mkdir -p logs results
 
 export PYTHONUSERBASE="$HOME/tiger_project/.pyuser"
 export PATH="$PYTHONUSERBASE/bin:$PATH"
+export PYTHONPATH="$HOME/tiger_project:${PYTHONPATH:-}"
 export OMP_NUM_THREADS="${SLURM_CPUS_PER_TASK:-8}"
 
 echo "Host: $(hostname)"
@@ -29,7 +30,7 @@ mkdir -p "$OUT_DIR"
 run_dataset() {
   local dataset="$1"
   srun --exclusive --nodes=1 --ntasks=1 --gres=gpu:1 --cpus-per-task="${SLURM_CPUS_PER_TASK:-8}" \
-    bash -lc "cd '$HOME/tiger_project/tiger' && python3 evaluate_inference_experiments.py --datasets '$dataset' --output-dir '$OUT_DIR/$dataset' --batch-size 64 --num-workers 4"
+    bash -lc "cd '$HOME/tiger_project/tiger' && python3 -m tiger.eval.evaluate_inference_experiments --datasets '$dataset' --output-dir '$OUT_DIR/$dataset' --batch-size 64 --num-workers 4"
 }
 
 run_dataset Beauty &

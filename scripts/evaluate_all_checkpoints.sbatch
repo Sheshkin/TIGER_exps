@@ -17,6 +17,7 @@ mkdir -p logs results
 
 export PYTHONUSERBASE="$HOME/tiger_project/.pyuser"
 export PATH="$PYTHONUSERBASE/bin:$PATH"
+export PYTHONPATH="$HOME/tiger_project:${PYTHONPATH:-}"
 export OMP_NUM_THREADS="${SLURM_CPUS_PER_TASK:-8}"
 
 echo "Host: $(hostname)"
@@ -24,7 +25,7 @@ echo "CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES:-unset}"
 nvidia-smi || true
 
 cd "$HOME/tiger_project/tiger"
-python3 evaluate_checkpoints.py \
+python3 -m tiger.eval.evaluate_checkpoints \
   --checkpoint-dir ../checkpoints \
   --output-dir "../results/checkpoint_metrics_${SLURM_JOB_ID}" \
   --yambda-full-batch-size 8

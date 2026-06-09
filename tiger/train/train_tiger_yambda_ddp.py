@@ -11,14 +11,14 @@ from torch.utils.data import DataLoader, Dataset
 from torch.utils.data.distributed import DistributedSampler
 from torch.utils.tensorboard import SummaryWriter
 
-from modeling import utils
-from modeling.dataloader import BatchProcessor
-from modeling.models import TigerModel
-from modeling.utils import create_logger, fix_random_seed
+from tiger.core import utils
+from tiger.core.dataloader import BatchProcessor
+from tiger.core.models import TigerModel
+from tiger.core.utils import create_logger, fix_random_seed
 
 
 LOGGER = create_logger(name=__name__)
-SEED_VALUE = 42
+SEED_VALUE = 322
 
 
 class YambdaPrefixDataset(Dataset):
